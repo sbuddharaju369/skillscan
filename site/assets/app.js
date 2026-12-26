@@ -241,6 +241,16 @@
       ' <span class="muted">· ' + Number(s.forks || 0).toLocaleString() + " forks</span></span>";
   }
 
+  function sourceUrl(e) {
+    if (!e.source_remote) return REPO;
+    var base = e.source_remote;
+    if (e.source_commit) {
+      base += "/tree/" + e.source_commit;
+      if (e.source_subdir && e.source_subdir !== ".") base += "/" + e.source_subdir;
+    }
+    return base;
+  }
+
   function contestUrl(e) {
     var body =
       "Skill: " + e.slug + "\n" +
@@ -276,6 +286,10 @@
         "<td>" + starsCell(e) + "</td>" +
         '<td><div class="row-actions">' +
           '<button class="row-btn" data-view="' + esc(e.slug) + '">View</button>' +
+          (e.source_remote
+            ? '<button class="row-btn" data-source="' + esc(e.slug) +
+              '" title="Open the source repository at the audited commit">Source ↗</button>'
+            : "") +
           '<button class="row-btn contest" data-contest="' + esc(e.slug) + '">Contest</button>' +
         "</div></td></tr>";
     }).join("");
@@ -361,10 +375,12 @@
     fetchJSON(e.api_url).then(function (report) {
       $("modal-title").innerHTML = esc(e.name) + " " + verdictBadge(e.verdict);
       var ownerRepo = e.source_remote ? e.source_remote.replace("https://github.com/", "") : "";
-      $("modal-sub").textContent = [
-        e.version ? "v" + e.version : "unversioned",
-        ownerRepo,
-        e.type,
+      $("modal-sub").innerHTML = [
+        esc(e.version ? "v" + e.version : "unversioned"),
+        ownerRepo
+          ? '<a href="' + esc(sourceUrl(e)) + '" target="_blank" rel="noopener" title="Open the source repository at the audited commit">' + esc(ownerRepo) + "</a>"
+          : "",
+        esc(e.type),
       ].filter(Boolean).join(" · ");
       $("modal-summary").innerHTML = [
         ["Version", e.version || "unversioned"],
@@ -385,8 +401,7 @@
       tree.innerHTML = "";
       tree.appendChild(jsonTree(report, null, 0));
       $("contest-btn").href = contestUrl(e);
-      $("source-btn").href = e.source_remote && e.source_commit
-        ? e.source_remote + "/tree/" + e.source_commit : e.source_remote || REPO;
+      $("source-btn").href = sourceUrl(e);
       $("raw-json").href = e.api_url;
       $("sig-btn").href = e.sig_url;
       window.__modalReport = report;
@@ -452,9 +467,15 @@
     $("rows").addEventListener("click", function (ev) {
       var view = ev.target.closest("[data-view]");
       var contest = ev.target.closest("[data-contest]");
+      var source = ev.target.closest("[data-source]");
       if (contest) {
         var entry = ENTRIES.find(function (x) { return x.slug === contest.dataset.contest; });
         if (entry) window.open(contestUrl(entry), "_blank");
+        return;
+      }
+      if (source) {
+        var se = ENTRIES.find(function (x) { return x.slug === source.dataset.source; });
+        if (se) window.open(sourceUrl(se), "_blank");
         return;
       }
       if (view) { openModal(view.dataset.view); return; }

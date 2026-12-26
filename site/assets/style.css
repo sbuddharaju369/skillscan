@@ -166,7 +166,7 @@ select, .minstars input {
 .table tbody tr { cursor: pointer; transition: background 0.12s; }
 .table tbody tr:hover, .table tbody tr:focus-visible { background: var(--accent-soft); outline: none; }
 .table tbody tr:last-child td { border-bottom: 0; }
-.th-actions { width: 110px; }
+.th-actions { width: 180px; }
 
 .th-findings .fh { display: inline-grid; grid-template-columns: repeat(3, 30px); gap: 2px; margin-left: 8px; vertical-align: middle; }
 .th-findings .fh span { text-align: center; font-size: 10px; border-radius: 4px; padding: 1px 0; font-family: var(--font-mono); }
