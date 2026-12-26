@@ -4,7 +4,7 @@
     "network": 9
   },
   "declared_capabilities": [],
-  "digest": "sha256:96af1be35660fb02169f8c527dc4bfb196e44afdc094e78dc89ca3b1f352676b",
+  "digest": "sha256:5e9f7e6f80e89833c50f0a71c1cf38708f2207e4faaaee3ba14a4e14e81f72a4",
   "engine": "skillscan 0.1.0",
   "files_scanned": 23,
   "findings": [
@@ -19,18 +19,18 @@
       "snippet": "(root_of(repo) / \".env\").write_text(\"tracked\\n\")"
     },
     {
-      "capability": "network",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'network' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
       "capability": "filesystem-write",
       "file": "",
       "line": 0,
       "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'network' (not listed in manifest)",
       "severity": "high",
       "snippet": ""
     },

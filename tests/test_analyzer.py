@@ -40,6 +40,16 @@ class TestAnalyzer(unittest.TestCase):
         analysis = analyzer.analyze(str(SUSPICIOUS), load_result)
         self.assertIn("network", analysis["undeclared_capabilities"])
 
+    def test_undeclared_findings_order_is_deterministic(self):
+        load_result = loader.load(str(SUSPICIOUS))
+        analysis = analyzer.analyze(str(SUSPICIOUS), load_result)
+        caps = [
+            f["capability"]
+            for f in analysis["findings"]
+            if f["message"].startswith("undeclared capability")
+        ]
+        self.assertEqual(caps, sorted(caps))
+
     def test_benign_skill_passes(self):
         load_result = loader.load(str(BENIGN))
         analysis = analyzer.analyze(str(BENIGN), load_result)

@@ -75,7 +75,7 @@ def analyze(root: str, load_result: dict) -> dict:
                     "snippet": "",
                 }
             )
-    for cap in undeclared:
+    for cap in sorted(undeclared):
         findings.append(
             {
                 "file": "",

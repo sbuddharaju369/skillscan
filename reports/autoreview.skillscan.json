@@ -5,7 +5,7 @@
     "shell": 2
   },
   "declared_capabilities": [],
-  "digest": "sha256:227777832671e7540c0d94920fd42e4fb8511685dfc85f08ac0fa57ef740307f",
+  "digest": "sha256:d55e3e7dd13c5ff845968db020a781cd7d34c7ac60b39a102cd827a3087677ce",
   "engine": "skillscan 0.1.0",
   "files_scanned": 36,
   "findings": [
@@ -120,14 +120,6 @@
       "snippet": "\"private.pem\", \".env\", \"credentials/contracts.md\", \".ssh/index.md\"):"
     },
     {
-      "capability": "shell",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'shell' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
       "capability": "filesystem-write",
       "file": "",
       "line": 0,
@@ -140,6 +132,14 @@
       "file": "",
       "line": 0,
       "message": "undeclared capability 'secrets' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "shell",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'shell' (not listed in manifest)",
       "severity": "high",
       "snippet": ""
     },

@@ -4,7 +4,7 @@
     "network": 2
   },
   "declared_capabilities": [],
-  "digest": "sha256:dc0898dc927891af323bfb3829607b3fde53382acab52ec7f608c9fe7b369f2d",
+  "digest": "sha256:1f41dc436e0a8d40e050755f04575240a517bdc724ee6c12aa97b48968854915",
   "engine": "skillscan 0.1.0",
   "files_scanned": 85,
   "findings": [
@@ -19,18 +19,18 @@
       "snippet": "await fs.writeFile(path.join(dir, \".env\"), \"\");"
     },
     {
-      "capability": "network",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'network' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
       "capability": "filesystem-write",
       "file": "",
       "line": 0,
       "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'network' (not listed in manifest)",
       "severity": "high",
       "snippet": ""
     },

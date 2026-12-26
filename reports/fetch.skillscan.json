@@ -5,15 +5,15 @@
     "shell": 18
   },
   "declared_capabilities": [],
-  "digest": "sha256:173137f0dce3de7acb27ed63114a6beaf6bdc499ba92848da665829698e77ed2",
+  "digest": "sha256:b460569162bfc983620c158549e9207a36f6885762fed22e398f0738e716de5c",
   "engine": "skillscan 0.1.0",
   "files_scanned": 48,
   "findings": [
     {
-      "capability": "shell",
+      "capability": "filesystem-write",
       "file": "",
       "line": 0,
-      "message": "undeclared capability 'shell' (not listed in manifest)",
+      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
       "severity": "high",
       "snippet": ""
     },
@@ -26,10 +26,10 @@
       "snippet": ""
     },
     {
-      "capability": "filesystem-write",
+      "capability": "shell",
       "file": "",
       "line": 0,
-      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
+      "message": "undeclared capability 'shell' (not listed in manifest)",
       "severity": "high",
       "snippet": ""
     },
