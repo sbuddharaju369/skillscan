@@ -39,9 +39,10 @@ PAGE = """<!doctype html>
   Machine feed: <a href="api/index.json"><code>api/index.json</code></a> &middot;
   per-skill: <code>api/report/&lt;slug&gt;.json</code> &middot;
   drift: <a href="api/changes.json"><code>api/changes.json</code></a>.<br>
-  <b>Verdict semantics:</b> <span class="badge" style="background:#dc2626">FAIL</span> = trust gap
-  (capabilities the manifest never declared), not &ldquo;malicious&rdquo;.
-  Authors: add a <code>capabilities:</code> frontmatter block to earn an honest label.
+  <b>Verdict semantics:</b> <span class="badge" style="background:#dc2626">FAIL</span> = risk finding
+  (e.g. an undeclared credential+network pathway). <span class="badge" style="background:#d97706">WARN</span> = declaration gap
+  &mdash; the skill works, but its manifest doesn&rsquo;t mention capabilities it has; declaring them
+  (<code>capabilities: [...]</code> in frontmatter) closes the gap. FAIL is rare by design.
 </div>
 {changes_section}
 <table>

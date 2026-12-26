@@ -14,9 +14,11 @@ trustworthy about its own conduct.
    file:line evidence, produced by a versioned rule set, and reproducible
    by anyone from the pinned source commit. No vibes, no speculation
    about intent.
-3. **Verdict semantics are stated with every label.** `FAIL` means *trust
-   gap* — capabilities the manifest does not declare. It is not an
-   accusation of malice, and we will correct anyone who presents it as one.
+3. **Verdict semantics are stated with every label.** `FAIL` = a risk
+   finding (e.g. an undeclared credential+network pathway) and is rare.
+   `WARN` = declaration gap — informational, closable with one line, never
+   presented as an accusation. We will correct anyone who presents either
+   as "malicious".
 4. **The fix is public and symmetric.** Authors can close the gap in one
    line (`capabilities: [...]` in SKILL.md frontmatter). We re-audit and
    republish the same day, at no charge, no matter who the author is.

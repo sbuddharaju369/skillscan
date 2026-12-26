@@ -9,6 +9,44 @@ Reports are stamped with `engine` and `rules_version` so any label can be
 traced to the exact rule set that produced it, and re-verified by re-running
 the same engine against the pinned `source_commit`.
 
+## Rules v3 — 2026-12-26 (verdict semantics redesign)
+
+**Motivating critique (external review):** "All failures so far are skills
+that did not declare capabilities — but declaration is optional. Failing the
+most popular developer tool (`git`) for missing an optional field destroys
+credibility." Correct. v2 conflated two different questions: *is this skill
+risky?* and *did it fill in our form?* A verdict must answer the first; the
+second is a score, not a punishment.
+
+### Declaration decoupled from risk
+- **Change:** declaration gaps are now `medium` findings ("declaration gap:
+  capability 'X' not declared") driving WARN, not FAIL. FAIL requires a
+  `critical` risk finding. Declaring capabilities suppresses gap findings
+  entirely (network/shell/fs-write/auth emit only when undeclared) — an
+  honest manifest audits back PASS.
+- **Evidence:** `git` MCP server — zero runtime secrets findings, FAILED
+  purely for not declaring `filesystem-write`/`network`. Absurd on its face.
+
+### FAIL reserved for risk shapes; declaration modulates, never erases
+- **Change:** combination rules (secrets+network, eval+secrets) fire on
+  capability presence *regardless* of declaration — declaring "I do
+  exfiltration-shaped things" does not make them safe — but severity is
+  `critical` only when the involved capabilities are undeclared, `high`
+  (review the data flow) when declared.
+- **Effect:** the only v3 FAIL in the corpus is the `everything` server,
+  which documents an environment-variable-exposing tool served over
+  HTTP with no declarations — the one FAIL that is defensible in public.
+
+### Auth-header handling split from credential access
+- **Change:** `Authorization:`/`Bearer` header *construction* is now its own
+  `auth` capability (medium) — every API client constructs auth headers;
+  that is not credential *access*. Credential access (env-var + secret-name,
+  key files, keychain, 1Password, `op read`, dotenv, literal Bearer tokens)
+  remains `secrets` (high).
+- **Evidence:** `everything` server's "critical" partly rested on source
+  *comments* ("// Optional bearer authentication…") matching `Bearer\s`.
+  Comments about auth are not auth.
+
 ## Rules v2 — 2026-12-26 (skillscan 0.1.0 baseline)
 
 Tuning rounds against the first real-world corpus (5 MCP reference servers,

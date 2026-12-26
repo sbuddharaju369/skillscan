@@ -26,17 +26,20 @@ was audited as follows.
   findings (high/critical):
 __FINDINGS__
 
-Important: __VERDICT__ here means "trust gap", not a judgment of intent —
-the skill does things its manifest does not declare. If these capabilities
-are expected, declaring them is a one-line fix:
+What __VERDICT__ means: WARN is a *declaration gap* — the skill does its
+job, but its manifest doesn't mention capabilities the audit found
+(e.g. filesystem-write for a tool that writes files). It is not an
+accusation, and it closes with a one-line fix:
 
     ---
     capabilities: [__CAPS__]
     ---
 
 in your SKILL.md frontmatter. The next audit will show them as declared
-and the label becomes fair. (skillscan can derive this for you:
+and the verdict becomes PASS. (skillscan can derive this for you:
 `skillscan normalize <dir>` emits a manifest from existing code.)
+FAIL is reserved for risk findings — and we re-check any disputed
+finding against its file:line evidence before it stands.
 
 Everything is reproducible — check my work:
 

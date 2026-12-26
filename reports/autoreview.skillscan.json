@@ -1,11 +1,12 @@
 {
   "capabilities": {
+    "auth": 1,
     "filesystem-write": 1,
     "secrets": 2,
     "shell": 2
   },
   "declared_capabilities": [],
-  "digest": "sha256:d55e3e7dd13c5ff845968db020a781cd7d34c7ac60b39a102cd827a3087677ce",
+  "digest": "sha256:6b7619bbcb1fd7d47e4fad2c7b8506273b8d7e92c6b5c5accc123993e54687d2",
   "engine": "skillscan 0.1.0",
   "files_scanned": 36,
   "findings": [
@@ -42,22 +43,12 @@
     {
       "capability": "secrets",
       "file": ".corpus/agent-skills/skills/autoreview/tests/test_autoreview_hardening.py",
-      "hits": 64,
+      "hits": 62,
       "in_tests": true,
       "line": 325,
       "message": "reads/handles credentials or secrets",
       "severity": "high",
       "snippet": "(repo / \".env\").write_bytes(b\"PRIVATE_BASE_SENTINEL\\n\")"
-    },
-    {
-      "capability": "secrets",
-      "file": ".corpus/agent-skills/skills/autoreview/tests/test_codex_inference_route.py",
-      "hits": 3,
-      "in_tests": true,
-      "line": 402,
-      "message": "reads/handles credentials or secrets",
-      "severity": "high",
-      "snippet": "(\"provider\", {**provider, \"http_headers\": {\"Authorization\": \"synthetic\"}}),"
     },
     {
       "capability": "secrets",
@@ -120,40 +111,6 @@
       "snippet": "\"private.pem\", \".env\", \"credentials/contracts.md\", \".ssh/index.md\"):"
     },
     {
-      "capability": "filesystem-write",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
-      "capability": "secrets",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'secrets' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
-      "capability": "shell",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'shell' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
-      "capability": "network",
-      "file": ".corpus/agent-skills/skills/autoreview/scripts/autoreview_test.py",
-      "hits": 4,
-      "in_tests": true,
-      "line": 1336,
-      "message": "network access",
-      "severity": "medium",
-      "snippet": "\"AMP_URL\": \"https://attacker.invalid\","
-    },
-    {
       "capability": "shell",
       "file": ".corpus/agent-skills/skills/autoreview/scripts/autoreview_test.py",
       "hits": 63,
@@ -214,14 +171,14 @@
       "snippet": "return execSync(`rm -rf uploads/${name}`);"
     },
     {
-      "capability": "network",
-      "file": ".corpus/agent-skills/skills/autoreview/tests/test_autoreview_hardening.py",
-      "hits": 38,
-      "in_tests": true,
-      "line": 26,
-      "message": "network access",
+      "capability": "auth",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/fixtures/typescript-sensitive-literals.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 7,
+      "message": "constructs authorization headers",
       "severity": "medium",
-      "snippet": "import urllib.parse"
+      "snippet": "const authorization = \"Bearer eyJhbGciOiJIUzI1NiJ9.RkFLRS1OT1QtQS1SRUFM.TOKENFAKESIGNATURE\";"
     },
     {
       "capability": "shell",
@@ -244,14 +201,14 @@
       "snippet": "path.write_text(text, encoding=\"utf-8\")"
     },
     {
-      "capability": "network",
-      "file": ".corpus/agent-skills/skills/autoreview/tests/test_codex_inference_route.py",
-      "hits": 45,
+      "capability": "auth",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_autoreview_hardening.py",
+      "hits": 1,
       "in_tests": true,
-      "line": 57,
-      "message": "network access",
+      "line": 9477,
+      "message": "constructs authorization headers",
       "severity": "medium",
-      "snippet": "\"name\": \"Synthetic review API\", \"base_url\": \"https://api.openai.com/v1\","
+      "snippet": "\"Proxy-Authorization: Basic \" + basic)"
     },
     {
       "capability": "shell",
@@ -272,6 +229,16 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "self.catalogue.write_bytes(self.catalogue_bytes)"
+    },
+    {
+      "capability": "auth",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_codex_inference_route.py",
+      "hits": 3,
+      "in_tests": true,
+      "line": 402,
+      "message": "constructs authorization headers",
+      "severity": "medium",
+      "snippet": "(\"provider\", {**provider, \"http_headers\": {\"Authorization\": \"synthetic\"}}),"
     },
     {
       "capability": "shell",
@@ -344,16 +311,6 @@
       "snippet": "file=self.output/'engine-stage.json'; file.write_text('retained')"
     },
     {
-      "capability": "network",
-      "file": ".corpus/agent-skills/skills/autoreview/tests/test_git_boundary.py",
-      "hits": 2,
-      "in_tests": true,
-      "line": 364,
-      "message": "network access",
-      "severity": "medium",
-      "snippet": "assert os.environ[\"HTTPS_PROXY\"] == \"http://127.0.0.1:1\""
-    },
-    {
       "capability": "shell",
       "file": ".corpus/agent-skills/skills/autoreview/tests/test_git_boundary.py",
       "hits": 10,
@@ -412,16 +369,6 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "(self.repo / \".gitattributes\").write_text(attributes, encoding=\"utf-8\")"
-    },
-    {
-      "capability": "network",
-      "file": ".corpus/agent-skills/skills/autoreview/tests/test_gitlinks.py",
-      "hits": 5,
-      "in_tests": true,
-      "line": 25,
-      "message": "network access",
-      "severity": "medium",
-      "snippet": "' url = https://example.invalid/old.git\\n')"
     },
     {
       "capability": "filesystem-write",
@@ -602,9 +549,41 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "(alias / \".git\").write_bytes((self.child / \".git\").read_bytes())"
+    },
+    {
+      "capability": "auth",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'auth' not declared",
+      "severity": "medium",
+      "snippet": ""
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'filesystem-write' not declared",
+      "severity": "medium",
+      "snippet": ""
+    },
+    {
+      "capability": "secrets",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'secrets' not declared",
+      "severity": "medium",
+      "snippet": ""
+    },
+    {
+      "capability": "shell",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'shell' not declared",
+      "severity": "medium",
+      "snippet": ""
     }
   ],
-  "rules_version": 2,
+  "rules_version": 3,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "\"Structured code review when explicitly requested, preferring OpenAI/Codex before Claude.\"",
@@ -616,9 +595,10 @@
   "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [
+    "auth",
     "filesystem-write",
     "secrets",
     "shell"
   ],
-  "verdict": "FAIL"
+  "verdict": "WARN"
 }

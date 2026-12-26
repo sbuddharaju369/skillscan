@@ -45,6 +45,7 @@ def scan_file(path: Path) -> list:
                     "snippet": first[1],
                     "hits": hits,
                     "in_tests": in_tests,
+                    "emit": rule.get("emit", "gap"),
                 }
             )
     return findings
@@ -52,44 +53,56 @@ def scan_file(path: Path) -> list:
 
 def analyze(root: str, load_result: dict) -> dict:
     files = iter_text_files(Path(root))
-    findings = []
+    raw = []
     for f in files:
-        findings.extend(scan_file(f))
-    runtime_findings = [f for f in findings if not f.get("in_tests")]
+        raw.extend(scan_file(f))
+    runtime = [f for f in raw if not f.get("in_tests")]
     hits = {}
-    for finding in runtime_findings:
+    for finding in runtime:
         hits[finding["capability"]] = hits.get(finding["capability"], 0) + finding.get("hits", 1)
     derived = set(hits)
     declared = set(load_result.get("declared_capabilities", []))
     undeclared = derived - declared
+
+    findings = []
+    for f in raw:
+        if f["emit"] == "always" or f["capability"] in undeclared:
+            finding = {k: v for k, v in f.items() if k != "emit"}
+            findings.append(finding)
+
     for combo in COMBINATION_RULES:
-        active = combo["capabilities"] - declared
-        if active and active.issubset(undeclared):
+        involved = combo["capabilities"]
+        if involved.issubset(derived):
+            severity = (
+                combo["severity_undeclared"]
+                if involved.issubset(undeclared)
+                else combo["severity_declared"]
+            )
             findings.append(
                 {
                     "file": "",
                     "line": 0,
-                    "capability": "+".join(sorted(combo["capabilities"])),
-                    "severity": combo["severity"],
+                    "capability": "+".join(sorted(involved)),
+                    "severity": severity,
                     "message": combo["message"],
                     "snippet": "",
                 }
             )
+
     for cap in sorted(undeclared):
         findings.append(
             {
                 "file": "",
                 "line": 0,
                 "capability": cap,
-                "severity": "high",
-                "message": f"undeclared capability '{cap}' (not listed in manifest)",
+                "severity": "medium",
+                "message": f"declaration gap: capability '{cap}' not declared",
                 "snippet": "",
             }
         )
+
     findings.sort(key=lambda f: SEVERITY_ORDER[f["severity"]])
-    capabilities = {
-        cap: hits[cap] for cap in CAPABILITY_ORDER if cap in hits
-    }
+    capabilities = {cap: hits[cap] for cap in CAPABILITY_ORDER if cap in hits}
     return {
         "files_scanned": len(files),
         "capabilities": capabilities,
@@ -101,8 +114,8 @@ def analyze(root: str, load_result: dict) -> dict:
 
 def verdict(findings: list) -> str:
     severities = {f["severity"] for f in findings}
-    if "critical" in severities or "high" in severities:
+    if "critical" in severities:
         return "FAIL"
-    if "medium" in severities or "low" in severities:
+    if severities & {"high", "medium", "low"}:
         return "WARN"
     return "PASS"

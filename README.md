@@ -46,9 +46,13 @@ SKILLSCAN NUTRITION LABEL
   `capabilities: [network, secrets]` gets a fair label; one that hides them
   gets a CRITICAL.
 
-**Verdict semantics:** `FAIL` means *trust gap* — the skill does things its
-manifest never declared — not "malicious". The fix is on the author's side:
-add a `capabilities:` frontmatter block and the label becomes honest.
+**Verdict semantics:** `FAIL` means a **risk finding** — e.g. an undeclared
+credential+network pathway — and is rare by design. `WARN` means a
+**declaration gap**: the skill works, but its manifest doesn't mention
+capabilities the audit found (of course a git tool writes files — say so).
+Declaration is optional and *scored*, not mandatory and punished: declaring
+`capabilities: [...]` closes the gap and yields PASS. Failing everything for
+a missing optional field would make the label meaningless.
 
 ## Traceability
 

@@ -4,7 +4,7 @@
     "network": 1
   },
   "declared_capabilities": [],
-  "digest": "sha256:e131fcff02dd576364630cb71a6557acad3905887679b11c3be644505602dcab",
+  "digest": "sha256:035672ab9c59a3a37954875063a39c09cd85c3ce796abde88c56cde33f7a40d7",
   "engine": "skillscan 0.1.0",
   "files_scanned": 42,
   "findings": [
@@ -17,22 +17,6 @@
       "message": "reads/handles credentials or secrets",
       "severity": "high",
       "snippet": "{ stdio: [\"ignore\", \"pipe\", \"ignore\"], env: process.env },"
-    },
-    {
-      "capability": "filesystem-write",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
-      "capability": "network",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'network' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
     },
     {
       "capability": "filesystem-write",
@@ -95,16 +79,6 @@
       "snippet": "await fs.writeFile("
     },
     {
-      "capability": "shell",
-      "file": ".corpus/mcp-servers/src/memory/__tests__/file-lock.test.ts",
-      "hits": 3,
-      "in_tests": true,
-      "line": 12,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { spawn, spawnSync } from \"child_process\";"
-    },
-    {
       "capability": "filesystem-write",
       "file": ".corpus/mcp-servers/src/memory/__tests__/file-lock.test.ts",
       "hits": 37,
@@ -165,16 +139,6 @@
       "snippet": "expect((await fetch(new URL(\"/other\", url))).status).toBe(404);"
     },
     {
-      "capability": "shell",
-      "file": ".corpus/mcp-servers/src/memory/__tests__/http.test.ts",
-      "hits": 1,
-      "in_tests": true,
-      "line": 8,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { spawn } from \"node:child_process\";"
-    },
-    {
       "capability": "filesystem-write",
       "file": ".corpus/mcp-servers/src/memory/__tests__/invalid-record-removal.test.ts",
       "hits": 1,
@@ -193,16 +157,6 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.unlink(testFilePath);"
-    },
-    {
-      "capability": "shell",
-      "file": ".corpus/mcp-servers/src/memory/__tests__/lock-refresh-symlink.test.ts",
-      "hits": 1,
-      "in_tests": true,
-      "line": 15,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { execFileSync } from \"child_process\";"
     },
     {
       "capability": "filesystem-write",
@@ -313,9 +267,25 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.unlink(asidePath).catch(ignoreError);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'filesystem-write' not declared",
+      "severity": "medium",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'network' not declared",
+      "severity": "medium",
+      "snippet": ""
     }
   ],
-  "rules_version": 2,
+  "rules_version": 3,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "MCP server for enabling memory for Claude through a knowledge graph",
@@ -330,5 +300,5 @@
     "filesystem-write",
     "network"
   ],
-  "verdict": "FAIL"
+  "verdict": "WARN"
 }

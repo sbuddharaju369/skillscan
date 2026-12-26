@@ -1,11 +1,11 @@
 {
   "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:dc70c2f6e838371b61bb32aa68195490dbac67871d7d950e540bf79f2be79716",
+  "digest": "sha256:6cdc2d5d682dd19a60a9eeacb9687c6e136ee1d5786fbdef183feb91f76dffb3",
   "engine": "skillscan 0.1.0",
   "files_scanned": 1,
   "findings": [],
-  "rules_version": 2,
+  "rules_version": 3,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "\"Clipboard-ready handoff prompt for another agent to investigate or continue a task.\"",

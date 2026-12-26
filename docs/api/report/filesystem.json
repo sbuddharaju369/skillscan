@@ -4,7 +4,7 @@
     "network": 2
   },
   "declared_capabilities": [],
-  "digest": "sha256:1f41dc436e0a8d40e050755f04575240a517bdc724ee6c12aa97b48968854915",
+  "digest": "sha256:e898c7ce298a7dcbcae6ec8af9ddb5d0b5d290311c80821e3aea547dea72e913",
   "engine": "skillscan 0.1.0",
   "files_scanned": 85,
   "findings": [
@@ -20,22 +20,6 @@
     },
     {
       "capability": "filesystem-write",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
-      "capability": "network",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'network' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
-      "capability": "filesystem-write",
       "file": ".corpus/mcp-servers/src/filesystem/__tests__/alternate-data-streams-host.test.ts",
       "hits": 1,
       "in_tests": true,
@@ -43,16 +27,6 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.writeFile(file, \"visible\");"
-    },
-    {
-      "capability": "shell",
-      "file": ".corpus/mcp-servers/src/filesystem/__tests__/append-file.test.ts",
-      "hits": 1,
-      "in_tests": true,
-      "line": 169,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "const { execFileSync } = await import(\"child_process\");"
     },
     {
       "capability": "filesystem-write",
@@ -63,16 +37,6 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.writeFile(file, \"first\");"
-    },
-    {
-      "capability": "shell",
-      "file": ".corpus/mcp-servers/src/filesystem/__tests__/bin-smoke.test.ts",
-      "hits": 1,
-      "in_tests": true,
-      "line": 9,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { spawn } from \"node:child_process\";"
     },
     {
       "capability": "filesystem-write",
@@ -105,16 +69,6 @@
       "snippet": "await fs.writeFile(path.join(base, \"inner\", \"in.txt\"), \"inside\");"
     },
     {
-      "capability": "shell",
-      "file": ".corpus/mcp-servers/src/filesystem/__tests__/copy-file.test.ts",
-      "hits": 1,
-      "in_tests": true,
-      "line": 156,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "const { execFileSync } = await import(\"child_process\");"
-    },
-    {
       "capability": "filesystem-write",
       "file": ".corpus/mcp-servers/src/filesystem/__tests__/copy-file.test.ts",
       "hits": 13,
@@ -133,16 +87,6 @@
       "message": "network access",
       "severity": "medium",
       "snippet": "const response = await fetch(url, {"
-    },
-    {
-      "capability": "shell",
-      "file": ".corpus/mcp-servers/src/filesystem/__tests__/delete-tools.test.ts",
-      "hits": 1,
-      "in_tests": true,
-      "line": 11,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { execFileSync } from \"child_process\";"
     },
     {
       "capability": "filesystem-write",
@@ -425,16 +369,6 @@
       "snippet": "fs.rmSync(dir, { recursive: true, force: true });"
     },
     {
-      "capability": "shell",
-      "file": ".corpus/mcp-servers/src/filesystem/__tests__/pinned-directory.test.ts",
-      "hits": 1,
-      "in_tests": true,
-      "line": 7,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { execFileSync } from \"child_process\";"
-    },
-    {
       "capability": "filesystem-write",
       "file": ".corpus/mcp-servers/src/filesystem/__tests__/pinned-directory.test.ts",
       "hits": 2,
@@ -443,16 +377,6 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "fs.rmSync(dir, { recursive: true, force: true });"
-    },
-    {
-      "capability": "shell",
-      "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-anchored.test.ts",
-      "hits": 1,
-      "in_tests": true,
-      "line": 13,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { execFileSync } from \"child_process\";"
     },
     {
       "capability": "filesystem-write",
@@ -483,16 +407,6 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.writeFile(path.join(protectedDir, \"keep.txt\"), \"original\\n\");"
-    },
-    {
-      "capability": "shell",
-      "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-only-identity.test.ts",
-      "hits": 1,
-      "in_tests": true,
-      "line": 14,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { execFileSync } from \"child_process\";"
     },
     {
       "capability": "filesystem-write",
@@ -693,9 +607,25 @@
       "message": "network access",
       "severity": "medium",
       "snippet": "const JSON_SCHEMA_DIALECT = \"https://json-schema.org/draft/2020-12/schema\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'filesystem-write' not declared",
+      "severity": "medium",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'network' not declared",
+      "severity": "medium",
+      "snippet": ""
     }
   ],
-  "rules_version": 2,
+  "rules_version": 3,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "MCP server for filesystem access",
@@ -710,5 +640,5 @@
     "filesystem-write",
     "network"
   ],
-  "verdict": "FAIL"
+  "verdict": "WARN"
 }

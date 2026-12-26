@@ -5,34 +5,10 @@
     "shell": 18
   },
   "declared_capabilities": [],
-  "digest": "sha256:b460569162bfc983620c158549e9207a36f6885762fed22e398f0738e716de5c",
+  "digest": "sha256:b2c989e1b49a51d332bf7d3cfc7e45ebfacb2fab2e165882a9be6fcdffec6678",
   "engine": "skillscan 0.1.0",
   "files_scanned": 48,
   "findings": [
-    {
-      "capability": "filesystem-write",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
-      "capability": "network",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'network' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
-      "capability": "shell",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'shell' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
     {
       "capability": "network",
       "file": ".corpus/mcp-servers/src/fetch/src/mcp_server_fetch/allowlist.py",
@@ -452,9 +428,33 @@
       "message": "network access",
       "severity": "medium",
       "snippet": "url = f\"http://[{address}]/admin\""
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'filesystem-write' not declared",
+      "severity": "medium",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'network' not declared",
+      "severity": "medium",
+      "snippet": ""
+    },
+    {
+      "capability": "shell",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'shell' not declared",
+      "severity": "medium",
+      "snippet": ""
     }
   ],
-  "rules_version": 2,
+  "rules_version": 3,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "",
@@ -470,5 +470,5 @@
     "network",
     "shell"
   ],
-  "verdict": "FAIL"
+  "verdict": "WARN"
 }

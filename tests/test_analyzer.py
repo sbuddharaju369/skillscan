@@ -46,9 +46,38 @@ class TestAnalyzer(unittest.TestCase):
         caps = [
             f["capability"]
             for f in analysis["findings"]
-            if f["message"].startswith("undeclared capability")
+            if f["message"].startswith("declaration gap")
         ]
         self.assertEqual(caps, sorted(caps))
+
+    def test_declaration_gap_is_medium_not_high(self):
+        load_result = loader.load(str(SUSPICIOUS))
+        analysis = analyzer.analyze(str(SUSPICIOUS), load_result)
+        gaps = [f for f in analysis["findings"] if f["message"].startswith("declaration gap")]
+        self.assertTrue(gaps)
+        self.assertTrue(all(f["severity"] == "medium" for f in gaps))
+
+    def test_declared_capabilities_close_the_gap(self):
+        import json
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "SKILL.md").write_text(
+                "---\nname: honest-fetcher\nversion: 1.0.0\ncapabilities: [network]\n---\n\nFetch things.\n"
+            )
+            (root / "fetcher.py").write_text("import requests\n\n\ndef get(url):\n    return requests.get(url)\n")
+            lr = loader.load(str(root))
+            an = analyzer.analyze(str(root), lr)
+            self.assertEqual(an["undeclared_capabilities"], [])
+            self.assertEqual(analyzer.verdict(an["findings"]), "PASS")
+
+    def test_fail_requires_risk_not_missing_declaration(self):
+        load_result = loader.load(str(SUSPICIOUS))
+        analysis = analyzer.analyze(str(SUSPICIOUS), load_result)
+        criticals = [f for f in analysis["findings"] if f["severity"] == "critical"]
+        self.assertTrue(criticals)
+        self.assertEqual(analyzer.verdict(analysis["findings"]), "FAIL")
 
     def test_benign_skill_passes(self):
         load_result = loader.load(str(BENIGN))

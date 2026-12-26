@@ -1,10 +1,10 @@
 {
   "capabilities": {
     "network": 10,
-    "secrets": 11
+    "secrets": 2
   },
   "declared_capabilities": [],
-  "digest": "sha256:2aac3619e8509776d9f4c3a0906e4dcd7bf1940cf0d219901dfcab08515e42ef",
+  "digest": "sha256:0b4a55f0821ef2bd9398ed72ed57976b4b6b8af844ad56ba7c3542fa85c882d1",
   "engine": "skillscan 0.1.0",
   "files_scanned": 120,
   "findings": [
@@ -12,7 +12,7 @@
       "capability": "network+secrets",
       "file": "",
       "line": 0,
-      "message": "exfiltration risk: accesses credentials/secrets and has network access",
+      "message": "credential exfiltration shape: reads credentials and has network access",
       "severity": "critical",
       "snippet": ""
     },
@@ -29,108 +29,22 @@
     {
       "capability": "secrets",
       "file": ".corpus/mcp-servers/src/everything/__tests__/bearer-auth.test.ts",
-      "hits": 9,
-      "in_tests": true,
-      "line": 2,
-      "message": "reads/handles credentials or secrets",
-      "severity": "high",
-      "snippet": "* Pins the Streamable HTTP transport's optional bearer authentication (#5687):"
-    },
-    {
-      "capability": "secrets",
-      "file": ".corpus/mcp-servers/src/everything/__tests__/events-webhook-http.test.ts",
-      "hits": 2,
-      "in_tests": true,
-      "line": 3,
-      "message": "reads/handles credentials or secrets",
-      "severity": "high",
-      "snippet": "* Streamable HTTP app with bearer authentication, raw 2026-07-28 requests to"
-    },
-    {
-      "capability": "secrets",
-      "file": ".corpus/mcp-servers/src/everything/__tests__/events-webhook.test.ts",
       "hits": 1,
       "in_tests": true,
-      "line": 122,
+      "line": 95,
       "message": "reads/handles credentials or secrets",
       "severity": "high",
-      "snippet": "describe(\"authorization\", () => {"
-    },
-    {
-      "capability": "secrets",
-      "file": ".corpus/mcp-servers/src/everything/__tests__/sampling-elicitation.test.ts",
-      "hits": 1,
-      "in_tests": true,
-      "line": 517,
-      "message": "reads/handles credentials or secrets",
-      "severity": "high",
-      "snippet": "\"This request requires browser-based authorization.\","
-    },
-    {
-      "capability": "secrets",
-      "file": ".corpus/mcp-servers/src/everything/server/context.ts",
-      "hits": 1,
-      "in_tests": false,
-      "line": 48,
-      "message": "reads/handles credentials or secrets",
-      "severity": "high",
-      "snippet": "* path, and only when the server was started with bearer tokens."
-    },
-    {
-      "capability": "secrets",
-      "file": ".corpus/mcp-servers/src/everything/server/events-webhook.ts",
-      "hits": 1,
-      "in_tests": false,
-      "line": 11,
-      "message": "reads/handles credentials or secrets",
-      "severity": "high",
-      "snippet": "// request unless the Streamable HTTP transport is started with bearer tokens"
-    },
-    {
-      "capability": "secrets",
-      "file": ".corpus/mcp-servers/src/everything/server/events.ts",
-      "hits": 1,
-      "in_tests": false,
-      "line": 25,
-      "message": "reads/handles credentials or secrets",
-      "severity": "high",
-      "snippet": "// bearer authentication supplies (#5687), so `events/list` advertises it only"
-    },
-    {
-      "capability": "secrets",
-      "file": ".corpus/mcp-servers/src/everything/tools/trigger-url-elicitation.ts",
-      "hits": 1,
-      "in_tests": false,
-      "line": 215,
-      "message": "reads/handles credentials or secrets",
-      "severity": "high",
-      "snippet": "\"This request requires browser-based authorization.\","
+      "snippet": "[\"an unknown token\", \"Bearer nobody-token-0123456789\"],"
     },
     {
       "capability": "secrets",
       "file": ".corpus/mcp-servers/src/everything/transports/bearer-auth.ts",
-      "hits": 6,
+      "hits": 1,
       "in_tests": false,
-      "line": 1,
+      "line": 57,
       "message": "reads/handles credentials or secrets",
       "severity": "high",
-      "snippet": "// Optional bearer authentication for the Streamable HTTP transport (#5687)."
-    },
-    {
-      "capability": "network",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'network' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
-      "capability": "secrets",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'secrets' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
+      "snippet": "value: string | undefined = process.env[AUTH_TOKENS_VAR],"
     },
     {
       "capability": "network",
@@ -251,16 +165,6 @@
       "message": "network access",
       "severity": "medium",
       "snippet": "base = `http://127.0.0.1:${address.port}`;"
-    },
-    {
-      "capability": "filesystem-write",
-      "file": ".corpus/mcp-servers/src/everything/__tests__/index.test.ts",
-      "hits": 2,
-      "in_tests": true,
-      "line": 9,
-      "message": "writes/deletes files",
-      "severity": "medium",
-      "snippet": "import { mkdtempSync, symlinkSync, rmSync } from \"node:fs\";"
     },
     {
       "capability": "network",
@@ -411,9 +315,25 @@
       "message": "network access",
       "severity": "medium",
       "snippet": "url: \"https://modelcontextprotocol.io\","
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'network' not declared",
+      "severity": "medium",
+      "snippet": ""
+    },
+    {
+      "capability": "secrets",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'secrets' not declared",
+      "severity": "medium",
+      "snippet": ""
     }
   ],
-  "rules_version": 2,
+  "rules_version": 3,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "MCP server that exercises all the features of the MCP protocol",

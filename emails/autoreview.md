@@ -1,5 +1,5 @@
 To: (maintainer contact for https://github.com/openclaw/agent-skills)
-Subject: skillscan label for autoreview — FAIL — reproducible audit + how to improve it
+Subject: skillscan label for autoreview — WARN — reproducible audit + how to improve it
 
 Hi,
 
@@ -10,8 +10,8 @@ was audited as follows.
 
   skill:        autoreview
   source:       https://github.com/openclaw/agent-skills/skills/autoreview at commit d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8
-  verdict:      FAIL
-  capabilities: filesystem-write, secrets, shell
+  verdict:      WARN
+  capabilities: auth, filesystem-write, secrets, shell
   declared:     (none)
 
   findings (high/critical):
@@ -20,17 +20,20 @@ was audited as follows.
     - [high] reads/handles credentials or secrets
     - [high] reads/handles credentials or secrets
 
-Important: FAIL here means "trust gap", not a judgment of intent —
-the skill does things its manifest does not declare. If these capabilities
-are expected, declaring them is a one-line fix:
+What WARN means: WARN is a *declaration gap* — the skill does its
+job, but its manifest doesn't mention capabilities the audit found
+(e.g. filesystem-write for a tool that writes files). It is not an
+accusation, and it closes with a one-line fix:
 
     ---
-    capabilities: [filesystem-write, secrets, shell]
+    capabilities: [auth, filesystem-write, secrets, shell]
     ---
 
 in your SKILL.md frontmatter. The next audit will show them as declared
-and the label becomes fair. (skillscan can derive this for you:
+and the verdict becomes PASS. (skillscan can derive this for you:
 `skillscan normalize <dir>` emits a manifest from existing code.)
+FAIL is reserved for risk findings — and we re-check any disputed
+finding against its file:line evidence before it stands.
 
 Everything is reproducible — check my work:
 
