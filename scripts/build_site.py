@@ -37,11 +37,13 @@ PAGE = """<!doctype html>
   Every report is Ed25519-signed and reproducible from its pinned source commit.
   Verify any label yourself: <code>skillscan verify report.json --keydir keys</code>.<br>
   Machine feed: <a href="api/index.json"><code>api/index.json</code></a> &middot;
-  per-skill: <code>api/report/&lt;slug&gt;.json</code>.<br>
+  per-skill: <code>api/report/&lt;slug&gt;.json</code> &middot;
+  drift: <a href="api/changes.json"><code>api/changes.json</code></a>.<br>
   <b>Verdict semantics:</b> <span class="badge" style="background:#dc2626">FAIL</span> = trust gap
   (capabilities the manifest never declared), not &ldquo;malicious&rdquo;.
   Authors: add a <code>capabilities:</code> frontmatter block to earn an honest label.
 </div>
+{changes_section}
 <table>
 <thead><tr><th>skill</th><th>verdict</th><th>capabilities (runtime)</th><th>declared</th><th>source</th></tr></thead>
 <tbody>
@@ -108,6 +110,34 @@ def chips(caps, dim=False) -> str:
     return " ".join(f'<span class="{cls}">{c}</span>' for c in caps)
 
 
+def render_changes_section() -> str:
+    path = DOCS / "api" / "changes.json"
+    if not path.exists():
+        return ""
+    events = json.loads(path.read_text()).get("changes", [])
+    if not events:
+        return ""
+    items = []
+    for e in events:
+        if e.get("added"):
+            items.append(
+                f'<li><b>{e["slug"]}</b> added to the corpus '
+                f'(verdict {e.get("verdict_to", "?")})</li>'
+            )
+        else:
+            gained = ", ".join(e.get("gained_capabilities", [])) or "—"
+            lost = ", ".join(e.get("lost_capabilities", [])) or "—"
+            items.append(
+                f'<li><b>{e["slug"]}</b>: {e.get("verdict_from", "?")} → '
+                f'{e.get("verdict_to", "?")}, gained [{gained}], lost [{lost}]</li>'
+            )
+    return (
+        '<div class="note"><b>Capability drift since last audit:</b>'
+        f'<ul>{"".join(items)}</ul>'
+        'Machine feed: <a href="api/changes.json"><code>api/changes.json</code></a></div>'
+    )
+
+
 def render_html(index: dict) -> str:
     rows = []
     for e in index["reports"]:
@@ -140,7 +170,12 @@ def render_html(index: dict) -> str:
         f"engine {index['reports'][0]['engine'] if index['reports'] else '-'} · "
         "labels are informational; verify before trusting"
     )
-    page = PAGE.replace("{summary}", summary).replace("{rows}", "\n".join(rows)).replace("{footer}", footer)
+    page = (
+        PAGE.replace("{summary}", summary)
+        .replace("{rows}", "\n".join(rows))
+        .replace("{footer}", footer)
+        .replace("{changes_section}", render_changes_section())
+    )
     return page
 
 

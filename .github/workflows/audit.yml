@@ -37,6 +37,9 @@ jobs:
       - name: Corpus re-audit
         run: ./scripts/audit_corpus.sh
 
+      - name: Detect capability drift
+        run: python3 scripts/diff_corpus.py
+
       - name: Build registry site
         run: python3 scripts/build_site.py
 

@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 from . import __version__
-from . import analyzer, loader, policy, registry, transpile
+from . import analyzer, diff, loader, policy, registry, transpile
 from . import report as report_mod, signing
 
 EXIT_CODES = {"PASS": 0, "WARN": 1, "FAIL": 2}
@@ -173,6 +173,14 @@ def cmd_install(args) -> int:
     return 0
 
 
+def cmd_diff(args) -> int:
+    old = json.loads(Path(args.old).read_text())
+    new = json.loads(Path(args.new).read_text())
+    d = diff.diff_reports(old, new)
+    print(diff.render(d))
+    return 1 if d["changed"] else 0
+
+
 def cmd_init(args) -> int:
     if not args.name:
         print("error: --name is required", file=sys.stderr)
@@ -233,6 +241,11 @@ def main(argv=None) -> int:
     p_check.add_argument("report", help="path to a .skillscan.json report")
     p_check.add_argument("--policy", help="policy file (default: ./policy.json if present)")
     p_check.set_defaults(func=cmd_check)
+
+    p_diff = sub.add_parser("diff", help="diff two reports (capability drift)")
+    p_diff.add_argument("old", help="path to the older .skillscan.json report")
+    p_diff.add_argument("new", help="path to the newer .skillscan.json report")
+    p_diff.set_defaults(func=cmd_diff)
 
     p_install = sub.add_parser("install", help="verify, policy-check, and install a skill from the registry")
     p_install.add_argument("name", help="skill slug or name from the registry index")

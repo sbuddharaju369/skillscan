@@ -25,11 +25,13 @@
   Every report is Ed25519-signed and reproducible from its pinned source commit.
   Verify any label yourself: <code>skillscan verify report.json --keydir keys</code>.<br>
   Machine feed: <a href="api/index.json"><code>api/index.json</code></a> &middot;
-  per-skill: <code>api/report/&lt;slug&gt;.json</code>.<br>
+  per-skill: <code>api/report/&lt;slug&gt;.json</code> &middot;
+  drift: <a href="api/changes.json"><code>api/changes.json</code></a>.<br>
   <b>Verdict semantics:</b> <span class="badge" style="background:#dc2626">FAIL</span> = trust gap
   (capabilities the manifest never declared), not &ldquo;malicious&rdquo;.
   Authors: add a <code>capabilities:</code> frontmatter block to earn an honest label.
 </div>
+
 <table>
 <thead><tr><th>skill</th><th>verdict</th><th>capabilities (runtime)</th><th>declared</th><th>source</th></tr></thead>
 <tbody>

@@ -113,6 +113,11 @@ The published corpus *is* the registry — a static, signed, reproducible feed:
 - Human front door: **https://sbuddharaju369.github.io/skillscan**
 - Machine feed: `docs/api/index.json` (also served raw from GitHub)
 - Per-skill API: `docs/api/report/<slug>.json`
+- **Capability-drift feed: `docs/api/changes.json`** — every nightly re-audit
+  diffs the new labels against the previous audit; a skill that *gains* a
+  capability (e.g. a benign v1.2 that grows `network` in v1.3) surfaces as a
+  drift event. This is how a benign skill that goes rogue in an update gets
+  caught. Manually: `skillscan diff old.json new.json` (exit 1 on drift).
 
 `skillscan install` performs the full trust pipeline before anything touches
 your machine — signature verification against the published key, policy
@@ -153,6 +158,15 @@ skillscan build my-skill/skill.manifest.json --target mcp   # server.py + config
   plus an `mcp-config.json` client snippet.
 - A skill built from a declared manifest audits back **PASS** — honest by
   construction.
+
+## Disclosure
+
+Labels are about third parties, so conduct is part of the product:
+**DISCLOSURE.md** is the binding policy (notice before amplification,
+reproducible facts only, same-day re-audits, no pay-to-play). Draft
+maintainer notices for every non-PASS label are generated into `emails/`
+via `scripts/draft_disclosure.py` — review, personalize, and send before
+promoting any label further.
 
 ## Roadmap
 
