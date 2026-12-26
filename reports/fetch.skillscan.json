@@ -5,7 +5,7 @@
     "shell": 18
   },
   "declared_capabilities": [],
-  "digest": "sha256:b2c989e1b49a51d332bf7d3cfc7e45ebfacb2fab2e165882a9be6fcdffec6678",
+  "digest": "sha256:5e2da414ad57cdbb9ba1960f0400ef6a14f8591e2bb25606884b5d79aafe5907",
   "engine": "skillscan 0.1.0",
   "files_scanned": 48,
   "findings": [
@@ -457,10 +457,10 @@
   "rules_version": 3,
   "schema": "skillscan.report/v1",
   "skill": {
-    "description": "",
-    "name": "fetch",
+    "description": "A Model Context Protocol server providing tools to fetch and convert web content for usage by LLMs",
+    "name": "mcp-server-fetch",
     "type": "code",
-    "version": ""
+    "version": "2026.12.25"
   },
   "source": ".corpus/mcp-servers/src/fetch",
   "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",

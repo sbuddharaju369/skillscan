@@ -163,14 +163,42 @@ skillscan build my-skill/skill.manifest.json --target mcp   # server.py + config
 - A skill built from a declared manifest audits back **PASS** — honest by
   construction.
 
-## Disclosure
+## Disclosure & contests
 
 Labels are about third parties, so conduct is part of the product:
 **DISCLOSURE.md** is the binding policy (notice before amplification,
-reproducible facts only, same-day re-audits, no pay-to-play). Draft
-maintainer notices for every non-PASS label are generated into `emails/`
-via `scripts/draft_disclosure.py` — review, personalize, and send before
-promoting any label further.
+reproducible facts only, same-day re-audits, no pay-to-play).
+
+Contests don't run over private email — they run through the public issue
+tracker, where **the filer's GitHub identity is the provenance**, the
+exchange is public record, and the re-audited result lands as a linked
+commit. Every report on the registry page carries a **Contest this label**
+button that files a pre-filled issue (template:
+`.github/ISSUE_TEMPLATE/contest-label.md`) with the skill slug, report
+digest, and audited commit.
+
+## Registry front door
+
+**https://sbuddharaju369.github.io/skillscan** — a zero-dependency static
+SPA generated from the corpus by `scripts/build_site.py`:
+
+- dashboard: verdict distribution, capability prevalence, manifest
+  coverage, drift activity, registry stats
+- corpus browser: full-text search, verdict/capability/type filters,
+  minimum-stars filter, "declares capabilities" filter, five sort orders,
+  pagination, URL-hash state (filters survive refresh and share)
+- every skill shows its **version** (or an explicit *unversioned* badge —
+  itself a signal), type, findings counts, and live GitHub signals
+  (stars/forks) sourced from the public GitHub API at build time
+- **View report** opens an in-page modal: verification commands (copyable),
+  the full signed report rendered as a collapsible JSON tree, and links to
+  the raw JSON, signature, and source at the audited commit — no page
+  navigation, no back button
+- engagement metrics are real or absent — stars/forks/issues come from
+  the GitHub API; there are no fabricated view counters, votes, or
+  download numbers, and the registry runs no telemetry of its own. The
+  machine feed (`docs/api/index.json`, schema `skillscan.registry/v2`)
+  carries the same data for programmatic use.
 
 ## Roadmap
 

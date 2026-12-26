@@ -4,7 +4,7 @@
     "network": 9
   },
   "declared_capabilities": [],
-  "digest": "sha256:5e89ba10fdb60852132611b5285455f6b7f5f25f9c4a160821004429f229cdcf",
+  "digest": "sha256:5d710319b3f507ecbe4ca313f072fb4a1686b6f503d9c7b142c47e18f2ed164e",
   "engine": "skillscan 0.1.0",
   "files_scanned": 23,
   "findings": [
@@ -228,10 +228,10 @@
   "rules_version": 3,
   "schema": "skillscan.report/v1",
   "skill": {
-    "description": "",
-    "name": "git",
+    "description": "A Model Context Protocol server providing tools to read, search, and manipulate Git repositories programmatically via LLMs",
+    "name": "mcp-server-git",
     "type": "code",
-    "version": ""
+    "version": "2026.12.25"
   },
   "source": ".corpus/mcp-servers/src/git",
   "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",

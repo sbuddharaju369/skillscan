@@ -3,51 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>skillscan registry</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font-family: ui-sans-serif, system-ui, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-  h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
-  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
-  th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); vertical-align: top; }
-  .badge { color: #fff; border-radius: 999px; padding: 0.1rem 0.55rem; font-size: 0.75rem; font-weight: 600; }
-  .chip { border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 999px; padding: 0 0.4rem; font-size: 0.72rem; margin-right: 0.2rem; white-space: nowrap; display: inline-block; margin-bottom: 0.15rem; }
-  .dim { opacity: 0.6; font-size: 0.78rem; }
-  code { background: color-mix(in srgb, currentColor 8%, transparent); padding: 0.05rem 0.3rem; border-radius: 4px; }
-  .note { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 8px; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.85rem; }
-  a { color: inherit; }
-</style>
+<title>skillscan registry — independent security labels for agent skills</title>
+<meta name="description" content="Independent, reproducible, signed security labels for agent skills, plugins, and MCP servers. Every verdict is derived from code and reproducible from a pinned commit.">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<h1>skillscan registry</h1>
-<p class="dim">10 skills · 3 PASS · 6 WARN · 1 FAIL</p>
-<div class="note">
-  Every report is Ed25519-signed and reproducible from its pinned source commit.
-  Verify any label yourself: <code>skillscan verify report.json --keydir keys</code>.<br>
-  Machine feed: <a href="api/index.json"><code>api/index.json</code></a> &middot;
-  per-skill: <code>api/report/&lt;slug&gt;.json</code> &middot;
-  drift: <a href="api/changes.json"><code>api/changes.json</code></a>.<br>
-  <b>Verdict semantics:</b> <span class="badge" style="background:#dc2626">FAIL</span> = risk finding
-  (e.g. an undeclared credential+network pathway). <span class="badge" style="background:#d97706">WARN</span> = declaration gap
-  &mdash; the skill works, but its manifest doesn&rsquo;t mention capabilities it has; declaring them
-  (<code>capabilities: [...]</code> in frontmatter) closes the gap. FAIL is rare by design.
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark">ss</span>
+      <span class="brand-text">skillscan<strong>registry</strong></span>
+    </a>
+    <nav class="topnav">
+      <a href="https://github.com/sbuddharaju369/skillscan">GitHub</a>
+      <a href="api/index.json">API</a>
+      <a href="https://github.com/sbuddharaju369/skillscan/blob/main/DISCLOSURE.md">Policy</a>
+      <a href="https://github.com/sbuddharaju369/skillscan/blob/main/RULES_CHANGELOG.md">Rules</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Independent security labels for the agent ecosystem.</h1>
+      <p class="lede">
+        Every skill here is audited from its actual code, signed with Ed25519, and
+        reproducible from a pinned source commit. No pay-to-play. No self-review.
+        <span class="muted">Verify everything yourself.</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#corpus">Browse the corpus</a>
+        <a class="btn ghost" href="https://github.com/sbuddharaju369/skillscan#readme">Run an audit yourself</a>
+      </div>
+    </div>
+    <div id="stat-cards" class="stat-cards" aria-label="Registry statistics"></div>
+  </section>
+
+  <section class="dash">
+    <div class="card chart-card">
+      <h2>Verdict distribution</h2>
+      <div class="chart-flex">
+        <svg id="donut" viewBox="0 0 120 120" class="donut" role="img" aria-label="Verdict distribution"></svg>
+        <ul id="donut-legend" class="legend"></ul>
+      </div>
+      <p class="chart-note" id="verdict-note"></p>
+    </div>
+    <div class="card chart-card">
+      <h2>Capability prevalence</h2>
+      <div id="cap-bars" class="bars"></div>
+      <p class="chart-note">Derived from code, not from claims.</p>
+    </div>
+    <div class="card chart-card">
+      <h2>Manifest coverage</h2>
+      <div class="coverage">
+        <div class="coverage-track"><div id="coverage-fill" class="coverage-fill"></div></div>
+        <p class="chart-note" id="coverage-note"></p>
+      </div>
+      <h2 class="mt">Recent audit activity</h2>
+      <ul id="activity" class="activity"></ul>
+    </div>
+  </section>
+
+  <section id="corpus" class="corpus">
+    <div class="controls">
+      <div class="controls-row">
+        <input id="q" class="search" type="search" placeholder="Search skills, descriptions, sources…" aria-label="Search">
+        <select id="type" aria-label="Type">
+          <option value="">All types</option>
+          <option value="skill">skill</option>
+          <option value="mcp-server">mcp-server</option>
+          <option value="package">package</option>
+          <option value="plugin">plugin</option>
+        </select>
+        <select id="sort" aria-label="Sort">
+          <option value="risk">Sort: risk (worst first)</option>
+          <option value="name">Sort: name</option>
+          <option value="stars">Sort: GitHub stars</option>
+          <option value="findings">Sort: findings</option>
+          <option value="caps">Sort: capabilities</option>
+        </select>
+        <select id="page-size" aria-label="Rows per page">
+          <option value="10">10 / page</option>
+          <option value="25">25 / page</option>
+          <option value="50">50 / page</option>
+        </select>
+      </div>
+      <div class="controls-row">
+        <div id="verdict-chips" class="chips" role="group" aria-label="Verdict filter"></div>
+        <div id="cap-chips" class="chips scroll" role="group" aria-label="Capability filter"></div>
+        <label class="minstars">★ ≥ <input id="min-stars" type="number" min="0" step="100" value="0" aria-label="Minimum stars"></label>
+        <label class="check"><input id="declared-only" type="checkbox"> declares capabilities</label>
+        <button id="reset" class="btn ghost sm">Reset</button>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <div id="table-info" class="table-info"></div>
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Skill</th>
+              <th>Verdict</th>
+              <th>Capabilities (runtime)</th>
+              <th>Findings</th>
+              <th>GitHub</th>
+              <th class="th-actions">Report</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty" hidden>
+        <p>No skills match the current filters.</p>
+        <button class="btn sm" id="clear-filters">Clear filters</button>
+      </div>
+      <div id="pager" class="pager"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>skillscan</strong> — labels are informational and reproducible; verify before trusting.
+      Not affiliated with any listed project. Engagement signals (stars, forks, issues) are sourced live
+      from the public GitHub API; this registry runs no telemetry of its own.</p>
+      <p class="muted" id="footer-meta"></p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/sbuddharaju369/skillscan/blob/main/DISCLOSURE.md">Disclosure policy</a>
+      <a href="https://github.com/sbuddharaju369/skillscan/blob/main/RULES_CHANGELOG.md">Rules changelog</a>
+      <a href="api/changes.json">Drift feed</a>
+      <a href="https://github.com/sbuddharaju369/skillscan/issues/new?template=contest-label.md">Contest a label</a>
+    </div>
+  </div>
+</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="modal-title"></h2>
+        <p id="modal-sub" class="muted"></p>
+      </div>
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="modal-summary"></div>
+      <div class="verify-box">
+        <div class="verify-head">
+          <span>Verify this report yourself</span>
+          <button id="copy-verify" class="btn ghost sm">Copy</button>
+        </div>
+        <pre id="verify-cmd" class="code"></pre>
+      </div>
+      <div class="json-head">
+        <span>Signed report</span>
+        <div class="json-head-actions">
+          <button id="copy-json" class="btn ghost sm">Copy JSON</button>
+          <a id="raw-json" class="btn ghost sm" target="_blank" rel="noopener">Raw</a>
+        </div>
+      </div>
+      <div id="json-tree" class="json-tree"></div>
+      <div class="modal-actions">
+        <a id="contest-btn" class="btn warn" target="_blank" rel="noopener">Contest this label</a>
+        <a id="source-btn" class="btn ghost" target="_blank" rel="noopener">Source @ commit</a>
+        <a id="sig-btn" class="btn ghost" target="_blank" rel="noopener">Signature</a>
+      </div>
+      <p class="modal-note">Contesting files a public GitHub issue under your identity; disputes are
+      re-checked against file:line evidence and resolved by re-audit. See the
+      <a href="https://github.com/sbuddharaju369/skillscan/blob/main/DISCLOSURE.md" target="_blank" rel="noopener">disclosure policy</a>.</p>
+    </div>
+  </div>
 </div>
 
-<table>
-<thead><tr><th>skill</th><th>verdict</th><th>capabilities (runtime)</th><th>declared</th><th>source</th></tr></thead>
-<tbody>
-<tr><td><a href="https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/autoreview.skillscan.json"><b>autoreview</b></a><div class="dim">autoreview </div></td><td><span class="badge" style="background:#d97706">WARN</span></td><td><span class="chip">auth</span> <span class="chip">filesystem-write</span> <span class="chip">secrets</span> <span class="chip">shell</span></td><td><span class="dim">—</span></td><td><a href="https://github.com/openclaw/agent-skills/tree/d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8">d8a6b692d3</a></td></tr>
-<tr><td><a href="https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/beam.skillscan.json"><b>beam</b></a><div class="dim">beam </div></td><td><span class="badge" style="background:#d97706">WARN</span></td><td><span class="chip">shell</span></td><td><span class="dim">—</span></td><td><a href="https://github.com/openclaw/agent-skills/tree/d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8">d8a6b692d3</a></td></tr>
-<tr><td><a href="https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/crabbox.skillscan.json"><b>crabbox</b></a><div class="dim">crabbox </div></td><td><span class="badge" style="background:#16a34a">PASS</span></td><td><span class="dim">—</span></td><td><span class="dim">—</span></td><td><a href="https://github.com/openclaw/agent-skills/tree/d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8">d8a6b692d3</a></td></tr>
-<tr><td><a href="https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/everything.skillscan.json"><b>everything</b></a><div class="dim">@modelcontextprotocol/server-everything 2.5.1</div></td><td><span class="badge" style="background:#dc2626">FAIL</span></td><td><span class="chip">network</span> <span class="chip">secrets</span></td><td><span class="dim">—</span></td><td><a href="https://github.com/modelcontextprotocol/servers/tree/aeb33c4a7f9761f1428760579209344cbb7cb997">aeb33c4a7f</a></td></tr>
-<tr><td><a href="https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/fetch.skillscan.json"><b>fetch</b></a><div class="dim">fetch </div></td><td><span class="badge" style="background:#d97706">WARN</span></td><td><span class="chip">filesystem-write</span> <span class="chip">network</span> <span class="chip">shell</span></td><td><span class="dim">—</span></td><td><a href="https://github.com/modelcontextprotocol/servers/tree/aeb33c4a7f9761f1428760579209344cbb7cb997">aeb33c4a7f</a></td></tr>
-<tr><td><a href="https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/filesystem.skillscan.json"><b>filesystem</b></a><div class="dim">@modelcontextprotocol/server-filesystem 2.6.0</div></td><td><span class="badge" style="background:#d97706">WARN</span></td><td><span class="chip">filesystem-write</span> <span class="chip">network</span></td><td><span class="dim">—</span></td><td><a href="https://github.com/modelcontextprotocol/servers/tree/aeb33c4a7f9761f1428760579209344cbb7cb997">aeb33c4a7f</a></td></tr>
-<tr><td><a href="https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/git.skillscan.json"><b>git</b></a><div class="dim">git </div></td><td><span class="badge" style="background:#d97706">WARN</span></td><td><span class="chip">filesystem-write</span> <span class="chip">network</span></td><td><span class="dim">—</span></td><td><a href="https://github.com/modelcontextprotocol/servers/tree/aeb33c4a7f9761f1428760579209344cbb7cb997">aeb33c4a7f</a></td></tr>
-<tr><td><a href="https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/handoff.skillscan.json"><b>handoff</b></a><div class="dim">handoff </div></td><td><span class="badge" style="background:#16a34a">PASS</span></td><td><span class="dim">—</span></td><td><span class="dim">—</span></td><td><a href="https://github.com/openclaw/agent-skills/tree/d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8">d8a6b692d3</a></td></tr>
-<tr><td><a href="https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/memory.skillscan.json"><b>memory</b></a><div class="dim">@modelcontextprotocol/server-memory 2.2.4</div></td><td><span class="badge" style="background:#d97706">WARN</span></td><td><span class="chip">filesystem-write</span> <span class="chip">network</span></td><td><span class="dim">—</span></td><td><a href="https://github.com/modelcontextprotocol/servers/tree/aeb33c4a7f9761f1428760579209344cbb7cb997">aeb33c4a7f</a></td></tr>
-<tr><td><a href="https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/proof-video.skillscan.json"><b>proof-video</b></a><div class="dim">proof-video </div></td><td><span class="badge" style="background:#16a34a">PASS</span></td><td><span class="dim">—</span></td><td><span class="dim">—</span></td><td><a href="https://github.com/openclaw/agent-skills/tree/d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8">d8a6b692d3</a></td></tr>
-</tbody>
-</table>
-<p class="dim">corpus revision sha256:0b3e49af72f0… · engine skillscan 0.1.0 · labels are informational; verify before trusting</p>
+<script src="assets/app.js"></script>
 </body>
 </html>

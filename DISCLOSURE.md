@@ -9,7 +9,7 @@ trustworthy about its own conduct.
 1. **Notice before amplification.** Before any label about a skill is
    promoted beyond this repository (social media, registries, press), the
    maintainers receive a direct heads-up with their full report and the
-   one-command reproduction steps. Draft notices live in `emails/`.
+   one-command reproduction steps.
 2. **Facts, reproducibly derived.** Every finding is mechanical, tied to
    file:line evidence, produced by a versioned rule set, and reproducible
    by anyone from the pinned source commit. No vibes, no speculation
@@ -19,7 +19,7 @@ trustworthy about its own conduct.
    `WARN` = declaration gap — informational, closable with one line, never
    presented as an accusation. We will correct anyone who presents either
    as "malicious".
-4. **The fix is public and symmetric.** Authors can close the gap in one
+4. **The fix is public and symmetric.** Authors can close a gap in one
    line (`capabilities: [...]` in SKILL.md frontmatter). We re-audit and
    republish the same day, at no charge, no matter who the author is.
 5. **Corrections are first-class.** Wrong finding? File an issue or PR
@@ -31,6 +31,29 @@ trustworthy about its own conduct.
    better manifest or better code.
 7. **PASS labels are not spammed.** Skills that pass receive no unsolicited
    email; their labels are simply published.
+
+## Contest process
+
+Private, unverifiable channels (email drafts, DMs) are the wrong instrument
+for a trust product: the sender's identity can't be verified, the exchange
+is invisible to the public, and outcomes leave no record. Contests therefore
+run entirely through this repository's public issue tracker:
+
+1. **File:** every report on the registry page carries a **Contest this
+   label** button. It opens a GitHub issue pre-filled with the skill slug,
+   report digest, and audited commit, using the `contest-label` template.
+   **Provenance is the filer's GitHub identity** — including maintainers
+   contesting their own skills, which is explicitly welcomed.
+2. **Review:** contested findings are re-checked against the pinned commit
+   and the exact rule that produced them, in public, on the issue thread.
+3. **Resolve:** the outcome is one of — a rule fix (documented in
+   `RULES_CHANGELOG.md` with the contesting evidence, followed by a full
+   corpus re-audit), a report correction, or the finding upheld with
+   rationale. The closing re-audit commit is linked from the issue, so the
+   *re-audited result* is itself public record.
+
+Target resolution: 7 days from filing. Every contest, regardless of
+outcome, improves the rule set — a contested label is a contribution.
 
 ## Scope
 

@@ -101,6 +101,17 @@ def load(path: str) -> dict:
             meta.setdefault("description", data.get("description", ""))
         except json.JSONDecodeError:
             pass
+    pyproject = resolved / "pyproject.toml" if resolved.is_dir() else None
+    if pyproject and pyproject.is_file():
+        try:
+            import tomllib
+
+            project = tomllib.loads(pyproject.read_text()).get("project", {})
+            meta.setdefault("name", project.get("name", ""))
+            meta.setdefault("version", project.get("version", ""))
+            meta.setdefault("description", project.get("description", ""))
+        except Exception:
+            pass
     return {
         "type": skill_type,
         "name": meta.get("name", root.name),

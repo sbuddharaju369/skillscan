@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skillscan registry — independent security labels for agent skills</title>
+<meta name="description" content="Independent, reproducible, signed security labels for agent skills, plugins, and MCP servers. Every verdict is derived from code and reproducible from a pinned commit.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark">ss</span>
+      <span class="brand-text">skillscan<strong>registry</strong></span>
+    </a>
+    <nav class="topnav">
+      <a href="https://github.com/sbuddharaju369/skillscan">GitHub</a>
+      <a href="api/index.json">API</a>
+      <a href="https://github.com/sbuddharaju369/skillscan/blob/main/DISCLOSURE.md">Policy</a>
+      <a href="https://github.com/sbuddharaju369/skillscan/blob/main/RULES_CHANGELOG.md">Rules</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Independent security labels for the agent ecosystem.</h1>
+      <p class="lede">
+        Every skill here is audited from its actual code, signed with Ed25519, and
+        reproducible from a pinned source commit. No pay-to-play. No self-review.
+        <span class="muted">Verify everything yourself.</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#corpus">Browse the corpus</a>
+        <a class="btn ghost" href="https://github.com/sbuddharaju369/skillscan#readme">Run an audit yourself</a>
+      </div>
+    </div>
+    <div id="stat-cards" class="stat-cards" aria-label="Registry statistics"></div>
+  </section>
+
+  <section class="dash">
+    <div class="card chart-card">
+      <h2>Verdict distribution</h2>
+      <div class="chart-flex">
+        <svg id="donut" viewBox="0 0 120 120" class="donut" role="img" aria-label="Verdict distribution"></svg>
+        <ul id="donut-legend" class="legend"></ul>
+      </div>
+      <p class="chart-note" id="verdict-note"></p>
+    </div>
+    <div class="card chart-card">
+      <h2>Capability prevalence</h2>
+      <div id="cap-bars" class="bars"></div>
+      <p class="chart-note">Derived from code, not from claims.</p>
+    </div>
+    <div class="card chart-card">
+      <h2>Manifest coverage</h2>
+      <div class="coverage">
+        <div class="coverage-track"><div id="coverage-fill" class="coverage-fill"></div></div>
+        <p class="chart-note" id="coverage-note"></p>
+      </div>
+      <h2 class="mt">Recent audit activity</h2>
+      <ul id="activity" class="activity"></ul>
+    </div>
+  </section>
+
+  <section id="corpus" class="corpus">
+    <div class="controls">
+      <div class="controls-row">
+        <input id="q" class="search" type="search" placeholder="Search skills, descriptions, sources…" aria-label="Search">
+        <select id="type" aria-label="Type">
+          <option value="">All types</option>
+          <option value="skill">skill</option>
+          <option value="mcp-server">mcp-server</option>
+          <option value="package">package</option>
+          <option value="plugin">plugin</option>
+        </select>
+        <select id="sort" aria-label="Sort">
+          <option value="risk">Sort: risk (worst first)</option>
+          <option value="name">Sort: name</option>
+          <option value="stars">Sort: GitHub stars</option>
+          <option value="findings">Sort: findings</option>
+          <option value="caps">Sort: capabilities</option>
+        </select>
+        <select id="page-size" aria-label="Rows per page">
+          <option value="10">10 / page</option>
+          <option value="25">25 / page</option>
+          <option value="50">50 / page</option>
+        </select>
+      </div>
+      <div class="controls-row">
+        <div id="verdict-chips" class="chips" role="group" aria-label="Verdict filter"></div>
+        <div id="cap-chips" class="chips scroll" role="group" aria-label="Capability filter"></div>
+        <label class="minstars">★ ≥ <input id="min-stars" type="number" min="0" step="100" value="0" aria-label="Minimum stars"></label>
+        <label class="check"><input id="declared-only" type="checkbox"> declares capabilities</label>
+        <button id="reset" class="btn ghost sm">Reset</button>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <div id="table-info" class="table-info"></div>
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Skill</th>
+              <th>Verdict</th>
+              <th>Capabilities (runtime)</th>
+              <th>Findings</th>
+              <th>GitHub</th>
+              <th class="th-actions">Report</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty" hidden>
+        <p>No skills match the current filters.</p>
+        <button class="btn sm" id="clear-filters">Clear filters</button>
+      </div>
+      <div id="pager" class="pager"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>skillscan</strong> — labels are informational and reproducible; verify before trusting.
+      Not affiliated with any listed project. Engagement signals (stars, forks, issues) are sourced live
+      from the public GitHub API; this registry runs no telemetry of its own.</p>
+      <p class="muted" id="footer-meta"></p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/sbuddharaju369/skillscan/blob/main/DISCLOSURE.md">Disclosure policy</a>
+      <a href="https://github.com/sbuddharaju369/skillscan/blob/main/RULES_CHANGELOG.md">Rules changelog</a>
+      <a href="api/changes.json">Drift feed</a>
+      <a href="https://github.com/sbuddharaju369/skillscan/issues/new?template=contest-label.md">Contest a label</a>
+    </div>
+  </div>
+</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="modal-title"></h2>
+        <p id="modal-sub" class="muted"></p>
+      </div>
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="modal-summary"></div>
+      <div class="verify-box">
+        <div class="verify-head">
+          <span>Verify this report yourself</span>
+          <button id="copy-verify" class="btn ghost sm">Copy</button>
+        </div>
+        <pre id="verify-cmd" class="code"></pre>
+      </div>
+      <div class="json-head">
+        <span>Signed report</span>
+        <div class="json-head-actions">
+          <button id="copy-json" class="btn ghost sm">Copy JSON</button>
+          <a id="raw-json" class="btn ghost sm" target="_blank" rel="noopener">Raw</a>
+        </div>
+      </div>
+      <div id="json-tree" class="json-tree"></div>
+      <div class="modal-actions">
+        <a id="contest-btn" class="btn warn" target="_blank" rel="noopener">Contest this label</a>
+        <a id="source-btn" class="btn ghost" target="_blank" rel="noopener">Source @ commit</a>
+        <a id="sig-btn" class="btn ghost" target="_blank" rel="noopener">Signature</a>
+      </div>
+      <p class="modal-note">Contesting files a public GitHub issue under your identity; disputes are
+      re-checked against file:line evidence and resolved by re-audit. See the
+      <a href="https://github.com/sbuddharaju369/skillscan/blob/main/DISCLOSURE.md" target="_blank" rel="noopener">disclosure policy</a>.</p>
+    </div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
