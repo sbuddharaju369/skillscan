@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>skillscan registry — independent security labels for agent skills</title>
 <meta name="description" content="Independent, reproducible, signed security labels for agent skills, plugins, and MCP servers. Every verdict is derived from code and reproducible from a pinned commit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oxygen:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -16,7 +19,7 @@
     </a>
     <nav class="topnav">
       <a href="https://github.com/sbuddharaju369/skillscan">GitHub</a>
-      <a href="api/index.json">API</a>
+      <a href="api/index.json" target="_blank" rel="noopener">API</a>
       <a href="https://github.com/sbuddharaju369/skillscan/blob/main/DISCLOSURE.md">Policy</a>
       <a href="https://github.com/sbuddharaju369/skillscan/blob/main/RULES_CHANGELOG.md">Rules</a>
     </nav>
@@ -68,7 +71,7 @@
   <section id="corpus" class="corpus">
     <div class="controls">
       <div class="controls-row">
-        <input id="q" class="search" type="search" placeholder="Search skills, descriptions, sources…" aria-label="Search">
+        <input id="q" class="search" type="search" placeholder="Search packages, descriptions, sources…" aria-label="Search">
         <select id="type" aria-label="Type">
           <option value="">All types</option>
           <option value="skill">skill</option>
@@ -99,15 +102,21 @@
     </div>
 
     <div class="card table-card">
-      <div id="table-info" class="table-info"></div>
+      <div id="table-info" class="table-info">Loading corpus…</div>
       <div class="table-scroll">
         <table class="table">
           <thead>
             <tr>
-              <th>Skill</th>
+              <th>Package</th>
               <th>Verdict</th>
               <th>Capabilities (runtime)</th>
-              <th>Findings</th>
+              <th class="th-findings">Findings
+                <span class="fh" title="Critical / High / Medium findings">
+                  <span class="fh-c" title="Critical findings">C</span>
+                  <span class="fh-h" title="High findings">H</span>
+                  <span class="fh-m" title="Medium findings">M</span>
+                </span>
+              </th>
               <th>GitHub</th>
               <th class="th-actions">Report</th>
             </tr>
@@ -116,7 +125,7 @@
         </table>
       </div>
       <div id="empty" class="empty" hidden>
-        <p>No skills match the current filters.</p>
+        <p>No packages match the current filters.</p>
         <button class="btn sm" id="clear-filters">Clear filters</button>
       </div>
       <div id="pager" class="pager"></div>
@@ -135,7 +144,7 @@
     <div class="footer-links">
       <a href="https://github.com/sbuddharaju369/skillscan/blob/main/DISCLOSURE.md">Disclosure policy</a>
       <a href="https://github.com/sbuddharaju369/skillscan/blob/main/RULES_CHANGELOG.md">Rules changelog</a>
-      <a href="api/changes.json">Drift feed</a>
+      <a href="api/changes.json" target="_blank" rel="noopener">Drift feed</a>
       <a href="https://github.com/sbuddharaju369/skillscan/issues/new?template=contest-label.md">Contest a label</a>
     </div>
   </div>
@@ -163,8 +172,9 @@
       <div class="json-head">
         <span>Signed report</span>
         <div class="json-head-actions">
+          <button id="expand-all" class="btn ghost sm">Expand all</button>
           <button id="copy-json" class="btn ghost sm">Copy JSON</button>
-          <a id="raw-json" class="btn ghost sm" target="_blank" rel="noopener">Raw</a>
+          <a id="raw-json" class="btn ghost sm" target="_blank" rel="noopener">Raw ↗</a>
         </div>
       </div>
       <div id="json-tree" class="json-tree"></div>

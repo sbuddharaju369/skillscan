@@ -64,7 +64,7 @@
     var repos = {};
     ENTRIES.forEach(function (e) { if (e.source_remote) repos[e.source_remote] = 1; });
     var cards = [
-      ["Audited skills", ENTRIES.length],
+      ["Audited packages", ENTRIES.length],
       ["Source repos", Object.keys(repos).length],
       ["PASS", verdicts.filter(function (v) { return v === "PASS"; }).length, "pass"],
       ["WARN", verdicts.filter(function (v) { return v === "WARN"; }).length, "warn"],
@@ -206,16 +206,20 @@
   }
 
   function verdictBadge(v) {
-    return '<span class="badge ' + v.toLowerCase() + '">' + v + "</span>";
+    var meaning = {
+      PASS: "PASS — clean: no risk findings",
+      WARN: "WARN — declaration gap: capabilities the manifest doesn't declare yet; closable with one line",
+      FAIL: "FAIL — risk finding (e.g. an undeclared credential+network pathway)",
+    };
+    return '<span class="badge ' + v.toLowerCase() + '" title="' + esc(meaning[v]) + '">' + v + "</span>";
   }
 
   function findingsCell(fc) {
-    function chip(k) {
-      return fc[k] > 0
-        ? '<span class="fc ' + k + '">' + fc[k] + "</span>"
-        : '<span class="fc zero">' + k[0].toUpperCase() + " 0</span>";
+    function n(k) {
+      return '<span class="fn fn-' + k + (fc[k] ? "" : " zero") + '" title="' +
+        fc[k] + " " + k + ' findings">' + fc[k] + "</span>";
     }
-    return '<div class="fstack">' + chip("critical") + chip("high") + chip("medium") + "</div>";
+    return '<div class="fnums">' + n("critical") + n("high") + n("medium") + "</div>";
   }
 
   function capsCell(e) {
@@ -232,7 +236,8 @@
   function starsCell(e) {
     var s = e.repo_stats;
     if (!s || s.stars == null) return '<span class="muted">—</span>';
-    return '<span class="stars"><b>★</b> ' + Number(s.stars).toLocaleString() +
+    return '<span class="stars" title="Live from the public GitHub API at build time"><b>★</b> ' +
+      Number(s.stars).toLocaleString() +
       ' <span class="muted">· ' + Number(s.forks || 0).toLocaleString() + " forks</span></span>";
   }
 
@@ -254,15 +259,15 @@
     var slice = rows.slice((state.page - 1) * state.pageSize, state.page * state.pageSize);
 
     $("table-info").textContent =
-      rows.length + " of " + ENTRIES.length + " skills · page " + state.page + " of " + totalPages +
+      rows.length + " of " + ENTRIES.length + " packages · page " + state.page + " of " + totalPages +
       " · corpus " + (window.__index ? window.__index.corpus_revision.slice(7, 19) + "…" : "");
 
     $("rows").innerHTML = slice.map(function (e) {
       var version = e.version
         ? '<span class="skill-version">v' + esc(e.version) + "</span>"
-        : '<span class="skill-version none">unversioned</span>';
+        : '<span class="skill-version none" title="This package publishes no version metadata">unversioned</span>';
       var desc = e.description ? '<div class="skill-desc">' + esc(e.description) + "</div>" : "";
-      return "<tr data-slug=\"" + esc(e.slug) + '">' +
+      return '<tr data-slug="' + esc(e.slug) + '" tabindex="0" role="button" aria-label="View report for ' + esc(e.name) + '">' +
         '<td class="cell-skill"><span class="skill-name">' + esc(e.name) + "</span>" + version +
           '<span class="type-badge">' + esc(e.type) + "</span>" + desc + "</td>" +
         "<td>" + verdictBadge(e.verdict) + "</td>" +
@@ -297,6 +302,13 @@
     el.innerHTML = html;
   }
 
+  function shortVal(v) {
+    if (v === null) return "null";
+    if (typeof v === "object") return Array.isArray(v) ? "[…]" : "{…}";
+    var s = String(v);
+    return s.length > 24 ? s.slice(0, 22) + "…" : s;
+  }
+
   function jsonTree(value, key, depth) {
     var row = document.createElement("div");
     row.className = "jt-row";
@@ -304,23 +316,34 @@
     if (value !== null && typeof value === "object") {
       var isArr = Array.isArray(value);
       var keys = isArr ? value.map(function (_, i) { return i; }) : Object.keys(value);
-      var summary = document.createElement("div");
+      var collapsed = depth >= 2;
+      row.className += " has-kids" + (collapsed ? " jt-collapsed" : "");
       var label = isArr ? "[]" : "{}";
+      var preview = "";
+      if (keys.length && !isArr) {
+        var fk = keys[0];
+        preview = '<span class="jt-collapse-summary">' + esc(fk) + ": " +
+          esc(typeof value[fk] === "string" ? '"' + shortVal(value[fk]) + '"' : shortVal(value[fk])) +
+          (keys.length > 1 ? ", …" : "") + "</span>";
+      } else if (keys.length && isArr) {
+        preview = '<span class="jt-collapse-summary">' +
+          esc(typeof value[0] === "string" ? '"' + shortVal(value[0]) + '"' : shortVal(value[0])) +
+          (keys.length > 1 ? ", …" : "") + "</span>";
+      }
+      var summary = document.createElement("div");
       summary.innerHTML =
-        '<span class="jt-toggle">▾</span>' + prefix + esc(label) +
-        '<span class="jt-count">' + keys.length + (isArr ? " items" : " keys") + "</span>";
+        '<span class="jt-toggle">' + (collapsed ? "▸" : "▾") + "</span>" + prefix + esc(label) +
+        '<span class="jt-count">' + keys.length + (isArr ? " items" : " keys") + "</span>" + preview;
       row.appendChild(summary);
       var kids = document.createElement("ul");
       keys.forEach(function (k) {
         kids.appendChild(jsonTree(value[k], String(k), depth + 1));
       });
+      kids.hidden = collapsed;
       row.appendChild(kids);
-      if (depth >= 2) {
-        kids.hidden = true;
-        summary.querySelector(".jt-toggle").textContent = "▸";
-      }
       summary.addEventListener("click", function () {
         kids.hidden = !kids.hidden;
+        row.classList.toggle("jt-collapsed", kids.hidden);
         summary.querySelector(".jt-toggle").textContent = kids.hidden ? "▸" : "▾";
       });
     } else {
@@ -337,7 +360,12 @@
     if (!e) return;
     fetchJSON(e.api_url).then(function (report) {
       $("modal-title").innerHTML = esc(e.name) + " " + verdictBadge(e.verdict);
-      $("modal-sub").textContent = e.source_remote ? e.source_remote.replace("https://github.com/", "") + " · " + e.type : e.type;
+      var ownerRepo = e.source_remote ? e.source_remote.replace("https://github.com/", "") : "";
+      $("modal-sub").textContent = [
+        e.version ? "v" + e.version : "unversioned",
+        ownerRepo,
+        e.type,
+      ].filter(Boolean).join(" · ");
       $("modal-summary").innerHTML = [
         ["Version", e.version || "unversioned"],
         ["Engine", e.engine + " · rules v" + e.rules_version],
@@ -362,10 +390,11 @@
       $("raw-json").href = e.api_url;
       $("sig-btn").href = e.sig_url;
       window.__modalReport = report;
-      var modal = $("modal");
-      modal.hidden = false;
-      document.body.style.overflow = "hidden";
-      document.querySelector(".modal-close").focus();
+    var modal = $("modal");
+    modal.hidden = false;
+    $("expand-all").textContent = "Expand all";
+    document.body.style.overflow = "hidden";
+    document.querySelector(".modal-close").focus();
     }).catch(function () {
       alert("Could not load the report for " + slug + ".");
     });
@@ -432,6 +461,22 @@
       var tr = ev.target.closest("tr[data-slug]");
       if (tr) openModal(tr.dataset.slug);
     });
+    $("rows").addEventListener("keydown", function (ev) {
+      if (ev.key !== "Enter") return;
+      var tr = ev.target.closest("tr[data-slug]");
+      if (tr) { ev.preventDefault(); openModal(tr.dataset.slug); }
+    });
+    $("expand-all").addEventListener("click", function () {
+      var tree = $("json-tree");
+      var expanding = this.textContent.indexOf("Expand") === 0;
+      tree.querySelectorAll("ul").forEach(function (ul) { ul.hidden = !expanding; });
+      tree.querySelectorAll(".jt-row.has-kids").forEach(function (r) {
+        r.classList.toggle("jt-collapsed", !expanding);
+        var t = r.querySelector(":scope > div > .jt-toggle");
+        if (t) t.textContent = expanding ? "▾" : "▸";
+      });
+      this.textContent = expanding ? "Collapse all" : "Expand all";
+    });
     $("modal").addEventListener("click", function (ev) {
       if (ev.target.closest("[data-close]")) closeModal();
     });
@@ -468,11 +513,12 @@
     renderCoverage();
     renderActivity();
     renderTable();
+    var idx = window.__index || {};
     var meta = [];
-    if (index_meta().corpus_revision) meta.push("corpus " + index_meta().corpus_revision.slice(0, 19) + "…");
-    if (index_meta().key_id) meta.push("signing key " + index_meta().key_id);
-    $("footer-meta").textContent = meta.join(" · ") + " · labels derived mechanically by skillscan";
-    function index_meta() { return window.__index || {}; }
+    if (idx.corpus_revision) meta.push("corpus " + idx.corpus_revision.slice(0, 19) + "…");
+    if (idx.key_id) meta.push("signing key " + idx.key_id);
+    meta.push("labels derived mechanically by skillscan");
+    $("footer-meta").textContent = meta.join(" · ");
     bind();
   }).catch(function (err) {
     document.querySelector(".hero-copy").insertAdjacentHTML(
