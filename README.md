@@ -106,18 +106,69 @@ capabilities, per-finding evidence (file:line + snippet), a canonical
 `sha256` digest over the report body, and the verdict. The signature is a
 detached Ed25519 signature over the report file.
 
+## Registry, policy engine, and install
+
+The published corpus *is* the registry — a static, signed, reproducible feed:
+
+- Human front door: **https://sbuddharaju369.github.io/skillscan**
+- Machine feed: `docs/api/index.json` (also served raw from GitHub)
+- Per-skill API: `docs/api/report/<slug>.json`
+
+`skillscan install` performs the full trust pipeline before anything touches
+your machine — signature verification against the published key, policy
+evaluation, then a clone pinned to the exact audited commit:
+
+```bash
+skillscan install handoff --to openclaw            # boss preset or a raw path
+skillscan install handoff --to ~/.openclaw/skills --yes
+skillscan policy init                              # writes ./policy.json
+skillscan check reports/autoreview.skillscan.json  # report vs policy, CI-friendly
+```
+
+Policies are simple and enforceable: `{"deny": ["eval"], "allow": []}` —
+deny always wins; an allow-list, when non-empty, restricts to it. Installs
+are recorded in a `skillscan.lock` (slug → remote, commit, digest, verdict)
+for reproducibility, like package-lock.json. Preset paths
+(`openclaw` → `~/.openclaw/skills`, `claude` → `~/.claude/skills`,
+`opencode` → `~/.config/opencode/skill`) follow each harness's conventions —
+adjust to your setup or pass any directory.
+
+## Transpiler: write once, run on any boss
+
+Author in a neutral manifest (`skillscan.manifest/v1`); compile to each
+boss's native format. Bosses adopt nothing; authors get reach:
+
+```bash
+skillscan init ./my-skill --name my-skill --description "..."
+skillscan normalize path/to/existing-skill          # import: derive a manifest
+skillscan build my-skill/skill.manifest.json --target openclaw
+skillscan build my-skill/skill.manifest.json --target mcp   # server.py + config
+```
+
+- `normalize` is the backdoor to critical mass: it ingests *existing* skills,
+  derives their real capabilities from code (via the same analyzer), and
+  emits an honest manifest — the whole ecosystem can be re-labeled and
+  re-targeted.
+- `build --target mcp` emits a FastMCP server wrapping the manifest's tools,
+  plus an `mcp-config.json` client snippet.
+- A skill built from a declared manifest audits back **PASS** — honest by
+  construction.
+
 ## Roadmap
 
 This is **Step 1 (the auditor)** of a three-step plan:
 
 1. **Auditor** *(this repo)* — trust reports for any skill format, no
-   permissions or partnerships needed.
+   permissions or partnerships needed. **Done.**
 2. **Registry** — host audited, signed skills; `skillscan install --to=openclaw`.
-   Free public, paid private/enterprise (the npm model).
+   Free public, paid private/enterprise (the npm model). **MVP shipped**
+   (static feed + verified install + policy engine); private/enterprise
+   registry hosting is the next increment.
 3. **Transpiler** — author once in a neutral manifest, compile to every boss's
    native format (OpenClaw plugin, Claude/opencode skill, MCP server wrapper,
    App Intents binding). Bosses adopt nothing; authors get reach; the format
-   becomes the source of truth.
+   becomes the source of truth. **MVP shipped**; App Intents binding and
+   permission-model translation are the next increments.
 
 Later: dynamic sandboxed execution traces (`sandbox-exec` / containers),
 behavioral baselines across versions, and an aggregator feed (the "CVE

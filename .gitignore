@@ -3,3 +3,4 @@ __pycache__/
 .corpus/
 .DS_Store
 *.egg-info/
+policy.json
