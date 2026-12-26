@@ -538,6 +538,8 @@
     var meta = [];
     if (idx.corpus_revision) meta.push("corpus " + idx.corpus_revision.slice(0, 19) + "…");
     if (idx.key_id) meta.push("signing key " + idx.key_id);
+    var build = document.body.getAttribute("data-build");
+    if (build) meta.push("site build " + build);
     meta.push("labels derived mechanically by skillscan");
     $("footer-meta").textContent = meta.join(" · ");
     bind();

@@ -119,6 +119,21 @@ def build_index() -> dict:
     }
 
 
+def bust_asset_cache() -> str:
+    html_path = DOCS / "index.html"
+    html = html_path.read_text()
+    hashes = []
+    for name in ("app.js", "style.css"):
+        asset = DOCS / "assets" / name
+        digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:10]
+        hashes.append(digest)
+        html = html.replace(f"assets/{name}", f"assets/{name}?v={digest}")
+    build = hashlib.sha256("".join(hashes).encode()).hexdigest()[:10]
+    html = html.replace("<body>", f'<body data-build="{build}">')
+    html_path.write_text(html)
+    return build
+
+
 def main() -> None:
     index = build_index()
     api = DOCS / "api"
@@ -130,9 +145,10 @@ def main() -> None:
 
     if SITE.is_dir():
         shutil.copytree(SITE, DOCS, dirs_exist_ok=True)
+    build = bust_asset_cache()
     print(
         f"site built: {len(index['reports'])} reports indexed, "
-        f"static assets from site/ -> docs/"
+        f"static assets from site/ -> docs/ (build {build})"
     )
 
 
