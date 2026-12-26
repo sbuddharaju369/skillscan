@@ -4,7 +4,7 @@
     "shell": 4
   },
   "declared_capabilities": [],
-  "digest": "sha256:30f96c0deb15efbbc55d47a68ea4c23609ea2a3c312e2fc51ef55aea58c0c8ae",
+  "digest": "sha256:de3e2f13e5224b5b074d4933fd817f7e49329aa71f054b47cff10abd7dd5d488",
   "engine": "skillscan 0.1.0",
   "files_scanned": 12,
   "findings": [
@@ -29,18 +29,18 @@
       "snippet": "env: { ...process.env, BEAM_ACCESS_TOKEN: \"\", BEAM_AUTH_TOKEN: \"\", BEAM_STATE: path.join(tempDir(), \"handoffs.sqlite\"), "
     },
     {
-      "capability": "shell",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'shell' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
       "capability": "secrets",
       "file": "",
       "line": 0,
       "message": "undeclared capability 'secrets' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "shell",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'shell' (not listed in manifest)",
       "severity": "high",
       "snippet": ""
     },

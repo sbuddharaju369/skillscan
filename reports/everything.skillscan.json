@@ -4,7 +4,7 @@
     "secrets": 11
   },
   "declared_capabilities": [],
-  "digest": "sha256:61c905e2a61e9480de3ab06e0e59318b3bea83195c3696524936b5611601837e",
+  "digest": "sha256:2aac3619e8509776d9f4c3a0906e4dcd7bf1940cf0d219901dfcab08515e42ef",
   "engine": "skillscan 0.1.0",
   "files_scanned": 120,
   "findings": [
@@ -117,18 +117,18 @@
       "snippet": "// Optional bearer authentication for the Streamable HTTP transport (#5687)."
     },
     {
-      "capability": "secrets",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'secrets' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
       "capability": "network",
       "file": "",
       "line": 0,
       "message": "undeclared capability 'network' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "secrets",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'secrets' (not listed in manifest)",
       "severity": "high",
       "snippet": ""
     },

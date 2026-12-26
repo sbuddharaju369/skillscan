@@ -5,7 +5,7 @@
     "shell": 18
   },
   "declared_capabilities": [],
-  "digest": "sha256:906efd405316c07ae2757a45e4ffaa6084e2380c538afee73d7f40f9885f2aee",
+  "digest": "sha256:173137f0dce3de7acb27ed63114a6beaf6bdc499ba92848da665829698e77ed2",
   "engine": "skillscan 0.1.0",
   "files_scanned": 48,
   "findings": [
@@ -18,18 +18,18 @@
       "snippet": ""
     },
     {
-      "capability": "filesystem-write",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
       "capability": "network",
       "file": "",
       "line": 0,
       "message": "undeclared capability 'network' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
       "severity": "high",
       "snippet": ""
     },
