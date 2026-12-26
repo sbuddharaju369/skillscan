@@ -1,25 +1,4 @@
 {
-  "changes": [
-    {
-      "changed": true,
-      "from_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
-      "gained_capabilities": [],
-      "lost_capabilities": [],
-      "slug": "fetch",
-      "to_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
-      "verdict_from": "WARN",
-      "verdict_to": "WARN"
-    },
-    {
-      "changed": true,
-      "from_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
-      "gained_capabilities": [],
-      "lost_capabilities": [],
-      "slug": "git",
-      "to_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
-      "verdict_from": "WARN",
-      "verdict_to": "WARN"
-    }
-  ],
+  "changes": [],
   "schema": "skillscan.changes/v1"
 }
