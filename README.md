@@ -1,0 +1,127 @@
+# skillscan
+
+**A signed "nutrition label" for agent skills, plugins, and MCP servers.**
+
+Installing a third-party agent skill means handing over shell access, your
+filesystem, and your credentials — usually with no idea what the skill actually
+does. `skillscan` derives what a skill *really* does from its code, flags the
+dangerous parts, and emits a tamper-proof, cryptographically signed report that
+any boss agent (or its human supervisor) can check before trusting it.
+
+```
+$ skillscan audit path/to/skill
+SKILLSCAN NUTRITION LABEL
+  skill      invoice-whisperer 1.2.0 (skill)
+  verdict    FAIL
+
+  CAPABILITIES (derived from code)
+    network            5 hit(s)
+    secrets            4 hit(s)
+    eval               1 hit(s)
+  declared     (none)
+  undeclared   eval, filesystem-write, network, secrets, shell
+
+  FINDINGS
+    [!! CRITICAL] exfiltration risk: accesses credentials/secrets and has network access
+```
+
+## How it scans
+
+- **Code files** (`.py`, `.ts`, `.js`, `.sh`, ...) are matched against precise
+  capability patterns — e.g. secrets require an actual credential-*access*
+  form (`os.environ[...API_KEY]`, `Bearer`, `id_rsa`), not the bare word
+  "token".
+- **Docs** (`.md`) are scanned only for embedded dangerous commands
+  (`curl`, `rm -rf`, `eval(`, key-file paths) — prose mentioning an
+  API key is *declared usage*, which the label surfaces as signal, not noise.
+- **Configs/lockfiles** are ignored; repeated matches are deduplicated into
+  hit counts.
+- **Test files** are demoted: visible in the report as `[in tests]`, but they
+  don't drive capability derivation or risk escalation — tests aren't runtime
+  behavior.
+- **Declarations are honored**: combination risks (e.g. secrets+network)
+  escalate only for *undeclared* capabilities. A skill that declares
+  `capabilities: [network, secrets]` gets a fair label; one that hides them
+  gets a CRITICAL.
+
+**Verdict semantics:** `FAIL` means *trust gap* — the skill does things its
+manifest never declared — not "malicious". The fix is on the author's side:
+add a `capabilities:` frontmatter block and the label becomes honest.
+
+## Traceability
+
+- Every report is stamped with the `engine` version and `rules_version` that
+  produced it, plus the audited skill's `source_commit` — so any label can be
+  reproduced by cloning that commit and re-running the same engine.
+- Rule changes are governed by the policy in **RULES_CHANGELOG.md**: one rule
+  change = one commit = one re-audit of the full corpus, with the offending
+  evidence recorded. `scripts/audit_corpus.sh` re-runs the batch and re-signs
+  every report.
+- Two audit trails, two guarantees: **Ed25519 signatures** make reports
+  tamper-evident; **git history + the changelog** make the rule engine itself
+  auditable. A trust product must be trustworthy about its own mutations.
+
+## What it detects
+
+- **Capabilities** derived from code: `network`, `shell`, `filesystem-write`,
+  `secrets`, `eval` — regardless of what the manifest claims.
+- **Undeclared capabilities** — the skill does things its manifest never
+  mentioned (the #1 red flag).
+- **Combination risks** — e.g. `secrets` + `network` = exfiltration risk
+  (critical); `eval` + `secrets` = credentials through dynamic code.
+- **Tampering** — reports are signed (Ed25519 via openssl) and digest-locked;
+  `verify` catches any edit after signing.
+
+## Usage
+
+Requires Python 3.9+ and an `openssl` binary. No third-party packages.
+
+```bash
+python3 -m skillscan keys generate                 # one-time: keypair in ~/.skillscan
+python3 -m skillscan audit path/to/skill           # print the label
+python3 -m skillscan audit path/to/skill --json    # machine-readable report
+python3 -m skillscan audit path/to/skill --out r.json --sign
+python3 -m skillscan verify r.json                 # check a signed report
+```
+
+Exit codes are CI-friendly: `0` PASS, `1` WARN, `2` FAIL.
+
+Supported inputs: skill directories with a `SKILL.md` (OpenClaw / Claude /
+opencode style), MCP server packages (`package.json` with `mcpServers`),
+plugin manifests, or a plain directory of code.
+
+## Report schema
+
+Reports are `skillscan.report/v1` JSON: skill metadata, derived vs declared
+capabilities, per-finding evidence (file:line + snippet), a canonical
+`sha256` digest over the report body, and the verdict. The signature is a
+detached Ed25519 signature over the report file.
+
+## Roadmap
+
+This is **Step 1 (the auditor)** of a three-step plan:
+
+1. **Auditor** *(this repo)* — trust reports for any skill format, no
+   permissions or partnerships needed.
+2. **Registry** — host audited, signed skills; `skillscan install --to=openclaw`.
+   Free public, paid private/enterprise (the npm model).
+3. **Transpiler** — author once in a neutral manifest, compile to every boss's
+   native format (OpenClaw plugin, Claude/opencode skill, MCP server wrapper,
+   App Intents binding). Bosses adopt nothing; authors get reach; the format
+   becomes the source of truth.
+
+Later: dynamic sandboxed execution traces (`sandbox-exec` / containers),
+behavioral baselines across versions, and an aggregator feed (the "CVE
+database" of skills).
+
+## Why this and not a store
+
+Stores need traffic and a toll. Formats win by being *the neutral layer every
+runtime can consume for free*. Trust is the scarce good in an ecosystem where
+`install` means "run strangers' code with my credentials" — and trust, once
+established as reputation data, is a moat no late-arriving platform can
+spec-and-fund its way past.
+
+## License
+
+MIT

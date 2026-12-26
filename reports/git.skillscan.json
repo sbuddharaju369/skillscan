@@ -1,0 +1,274 @@
+{
+  "capabilities": {
+    "filesystem-write": 6,
+    "network": 9
+  },
+  "declared_capabilities": [],
+  "digest": "sha256:c4fbb6b7ab15bb419382b422513089117174adcca08390edbfaa6255baf65c98",
+  "engine": "skillscan 0.1.0",
+  "files_scanned": 23,
+  "findings": [
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/git/tests/test_merge.py",
+      "hits": 13,
+      "in_tests": true,
+      "line": 281,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "(root_of(repo) / \".env\").write_text(\"tracked\\n\")"
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'network' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/git/src/mcp_server_git/server.py",
+      "hits": 8,
+      "in_tests": false,
+      "line": 1037,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "# (`https::https://user:token@host/...`, gitremote-helpers(7)). The address"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/src/mcp_server_git/server.py",
+      "hits": 1,
+      "in_tests": false,
+      "line": 458,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(git_dir / name).unlink(missing_ok=True)"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/git/src/mcp_server_git/transport.py",
+      "hits": 1,
+      "in_tests": false,
+      "line": 19,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "from urllib.parse import urlsplit"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/conftest.py",
+      "hits": 5,
+      "in_tests": false,
+      "line": 36,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "Path(repo_path / \"test.txt\").write_text(\"test\")"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_commit_dates.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 31,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(root / \"new.txt\").write_text(\"new\\n\", newline=\"\\n\")"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/git/tests/test_diff_summary.py",
+      "hits": 1,
+      "in_tests": true,
+      "line": 222,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "subprocess.run("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_diff_summary.py",
+      "hits": 4,
+      "in_tests": true,
+      "line": 58,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(root_of(repo) / name).write_text(content, newline=\"\\n\", encoding=\"utf-8\")"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/git/tests/test_entrypoints.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 297,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "proc = subprocess.run("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_entrypoints.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 110,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(fake / \"HEAD\").write_text(\"ref: refs/heads/main\\n\")"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_eras.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 130,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(repo_dir(repo) / \"new.txt\").write_text(\"untracked\\n\")"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/git/tests/test_error_redaction.py",
+      "hits": 32,
+      "in_tests": true,
+      "line": 139,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "partial_clone, f\"http://{SECRET}@127.0.0.1:{unauthorized_port}/r.git\""
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_error_redaction.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 46,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "empty.write_text(\"\")"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/git/tests/test_http.py",
+      "hits": 6,
+      "in_tests": true,
+      "line": 60,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "yield f\"http://127.0.0.1:{port}/mcp\""
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_identity.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 39,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(root / \"new.txt\").write_text(\"new\\n\", newline=\"\\n\")"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/git/tests/test_merge.py",
+      "hits": 1,
+      "in_tests": true,
+      "line": 301,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "subprocess.run("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_merge.py",
+      "hits": 9,
+      "in_tests": true,
+      "line": 41,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(root_of(repo) / name).write_text(content, newline=\"\\n\")"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_prompts.py",
+      "hits": 10,
+      "in_tests": true,
+      "line": 106,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(repo_dir(repo) / \"feature.txt\").write_text(\"hello prompt world\\n\")"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_protocol.py",
+      "hits": 58,
+      "in_tests": true,
+      "line": 206,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(root / \"test.txt\").write_text(\"changed\\n\", newline=\"\\n\")"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/git/tests/test_remote.py",
+      "hits": 89,
+      "in_tests": true,
+      "line": 4,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "(`https://user:token@host/...`), so most of these pin `redact_url`'s rule: the"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_remote.py",
+      "hits": 1,
+      "in_tests": true,
+      "line": 365,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "global_config.write_text("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_root_identity.py",
+      "hits": 1,
+      "in_tests": true,
+      "line": 25,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(path / \"f.txt\").write_text(text, newline=\"\\n\")"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_server.py",
+      "hits": 48,
+      "in_tests": true,
+      "line": 112,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "Path(test_repository.working_dir / Path(\"feature.txt\")).write_text("
+    }
+  ],
+  "rules_version": 2,
+  "schema": "skillscan.report/v1",
+  "skill": {
+    "description": "",
+    "name": "git",
+    "type": "code",
+    "version": ""
+  },
+  "source": "/Users/shiva/Documents/vscode/personal/projects/skillscan/.corpus/mcp-servers/src/git",
+  "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+  "source_remote": "https://github.com/modelcontextprotocol/servers",
+  "undeclared_capabilities": [
+    "filesystem-write",
+    "network"
+  ],
+  "verdict": "FAIL"
+}

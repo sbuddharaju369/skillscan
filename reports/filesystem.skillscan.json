@@ -1,0 +1,714 @@
+{
+  "capabilities": {
+    "filesystem-write": 2,
+    "network": 2
+  },
+  "declared_capabilities": [],
+  "digest": "sha256:4751a1724ca96d6ac2f15b7c4b87fd67a37f13fd67b36087a30b25ff03034277",
+  "engine": "skillscan 0.1.0",
+  "files_scanned": 85,
+  "findings": [
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/server-tools.test.ts",
+      "hits": 5,
+      "in_tests": true,
+      "line": 1447,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "await fs.writeFile(path.join(dir, \".env\"), \"\");"
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'network' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/alternate-data-streams-host.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 39,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, \"visible\");"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/append-file.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 169,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "const { execFileSync } = await import(\"child_process\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/append-file.test.ts",
+      "hits": 9,
+      "in_tests": true,
+      "line": 56,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, \"first\");"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/bin-smoke.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 9,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "import { spawn } from \"node:child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/bounded-walk.test.ts",
+      "hits": 3,
+      "in_tests": true,
+      "line": 45,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"local\", \"a.txt\"), \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/compact-tree.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 43,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"a\", \"two  spaces.txt\"), \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/confine-roots.test.ts",
+      "hits": 3,
+      "in_tests": true,
+      "line": 40,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(base, \"inner\", \"in.txt\"), \"inside\");"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/copy-file.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 156,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "const { execFileSync } = await import(\"child_process\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/copy-file.test.ts",
+      "hits": 13,
+      "in_tests": true,
+      "line": 57,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(source, \"alpha\\r\\nbeta\");"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/delete-tools.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 495,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "const response = await fetch(url, {"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/delete-tools.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 11,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "import { execFileSync } from \"child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/delete-tools.test.ts",
+      "hits": 21,
+      "in_tests": true,
+      "line": 56,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, \"notes\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/directory-tree-depth.test.ts",
+      "hits": 4,
+      "in_tests": true,
+      "line": 54,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"top.txt\"), \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/edit-empty-oldtext.test.ts",
+      "hits": 6,
+      "in_tests": true,
+      "line": 57,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, original);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/edit-file-concurrent.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 33,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, before);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/edit-file-mismatch.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 37,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, original);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/edit-mixed-indent.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 215,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(target, file);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/edit-mixed-line-endings.test.ts",
+      "hits": 30,
+      "in_tests": true,
+      "line": 58,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, \"a\\nb\\r\\nc\\nd\\n\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/edit-non-utf8.test.ts",
+      "hits": 7,
+      "in_tests": true,
+      "line": 83,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, bytes);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/edit-oldtext-description.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 69,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, \"def f():\\n    x = 1\\n    y = 2\\n\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/edit-trailing-newline.test.ts",
+      "hits": 10,
+      "in_tests": true,
+      "line": 52,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, tabbed);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/eras.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 39,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(other, \"secret.txt\"), \"secret\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/exclude-glob-prunes-dir.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 54,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, file), \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/file-resources.test.ts",
+      "hits": 10,
+      "in_tests": true,
+      "line": 42,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(other, \"secret.txt\"), \"secret\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/head-tail-linear.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 115,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(target, content);"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/http.test.ts",
+      "hits": 7,
+      "in_tests": true,
+      "line": 156,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "expect((await fetch(new URL(\"/other\", url))).status).toBe(404);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/http.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 55,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await writeFile(path.join(dir, \"hello.txt\"), \"hello over http\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/input-descriptions.test.ts",
+      "hits": 3,
+      "in_tests": true,
+      "line": 94,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"node_modules\", \"top.txt\"), \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/list-anchored-windows.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 56,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "fsSync.rmSync(dir, { recursive: true, force: true });"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/list-anchored.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 48,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(flip, INSIDE_NAME), \"inside\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/list-directory-descriptions.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 71,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"sub\", \"nested.txt\"), \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/list-symlink-labels.test.ts",
+      "hits": 5,
+      "in_tests": true,
+      "line": 64,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"real\", \"inner.txt\"), \"hello\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/missing-parent-error.test.ts",
+      "hits": 4,
+      "in_tests": true,
+      "line": 85,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(source, \"a\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/move-into-own-subtree.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 46,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "fs.rmSync(dir, { recursive: true, force: true });"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/move-symlink-source.test.ts",
+      "hits": 4,
+      "in_tests": true,
+      "line": 90,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(target, \"TARGET\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/outside-path-errors.test.ts",
+      "hits": 9,
+      "in_tests": true,
+      "line": 43,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(outside, \"secret.txt\"), \"secret\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/overwrite-no-space.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 76,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "fs.rmSync(dir, { recursive: true, force: true });"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/path-validation.test.ts",
+      "hits": 22,
+      "in_tests": true,
+      "line": 19,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(targetFile, \"test\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/permission-model.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 50,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "fs.rmSync(dir, { recursive: true, force: true });"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/pinned-directory.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 7,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "import { execFileSync } from \"child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/pinned-directory.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 48,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "fs.rmSync(dir, { recursive: true, force: true });"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-anchored.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 13,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "import { execFileSync } from \"child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-anchored.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 48,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(target, INSIDE);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-media-file-types.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 82,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, bytes);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-only-dirs.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 63,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(protectedDir, \"keep.txt\"), \"original\\n\");"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-only-identity.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 14,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "import { execFileSync } from \"child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-only-identity.test.ts",
+      "hits": 3,
+      "in_tests": true,
+      "line": 121,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(protectedDir, \"config\"), \"trusted\\n\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-only-renamed-in.test.ts",
+      "hits": 4,
+      "in_tests": true,
+      "line": 41,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"notes.txt\"), \"old\\n\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-only.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 46,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"note.txt\"), \"original\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-size-limit.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 46,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, content);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/roots-utils.test.ts",
+      "hits": 5,
+      "in_tests": true,
+      "line": 12,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "rmSync,"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/search-exclude-patterns.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 57,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, file), \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/search-files-description.test.ts",
+      "hits": 4,
+      "in_tests": true,
+      "line": 35,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"notes.md\"), \"needle\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/search-smb-links.test.ts",
+      "hits": 3,
+      "in_tests": true,
+      "line": 98,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(outside, \"outside\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/search-swapped-subdirectory.test.ts",
+      "hits": 4,
+      "in_tests": true,
+      "line": 47,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"a\", \"a.txt\"), \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/search-unreadable.test.ts",
+      "hits": 3,
+      "in_tests": true,
+      "line": 37,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"open\", \"a.txt\"), \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/server-paths.test.ts",
+      "hits": 20,
+      "in_tests": true,
+      "line": 68,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(outside, \"secret.txt\"), \"secret\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/server-roots.test.ts",
+      "hits": 11,
+      "in_tests": true,
+      "line": 93,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(rootDir, \"note.txt\"), \"inside the root\");"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/server-tools.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 200,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "\"https://json-schema.org/draft/2020-12/schema\","
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/server-tools.test.ts",
+      "hits": 82,
+      "in_tests": true,
+      "line": 337,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"a.txt\"), \"alpha\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/stdio.test.ts",
+      "hits": 3,
+      "in_tests": true,
+      "line": 170,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/unrepresentable-request-paths.test.ts",
+      "hits": 5,
+      "in_tests": true,
+      "line": 49,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(root, \"plain.txt\"), \"plain\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/windows-reserved-names-host.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 46,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"notes.txt\"), \"visible\");"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/filesystem/http.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 56,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "return `http://${host}:${port}${MCP_PATH}`;"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/pinned-directory.ts",
+      "hits": 2,
+      "in_tests": false,
+      "line": 80,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "fs.writeFile(fd, content, \"utf-8\", (error) =>"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/filesystem/server.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 68,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "const JSON_SCHEMA_DIALECT = \"https://json-schema.org/draft/2020-12/schema\";"
+    }
+  ],
+  "rules_version": 2,
+  "schema": "skillscan.report/v1",
+  "skill": {
+    "description": "MCP server for filesystem access",
+    "name": "@modelcontextprotocol/server-filesystem",
+    "type": "package",
+    "version": "2.6.0"
+  },
+  "source": "/Users/shiva/Documents/vscode/personal/projects/skillscan/.corpus/mcp-servers/src/filesystem",
+  "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+  "source_remote": "https://github.com/modelcontextprotocol/servers",
+  "undeclared_capabilities": [
+    "filesystem-write",
+    "network"
+  ],
+  "verdict": "FAIL"
+}

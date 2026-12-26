@@ -1,0 +1,432 @@
+{
+  "capabilities": {
+    "network": 10,
+    "secrets": 11
+  },
+  "declared_capabilities": [],
+  "digest": "sha256:88e6d33087338d423383e3cbac9e9e32a0b2cc5bb8047bef18c5954603e09c4d",
+  "engine": "skillscan 0.1.0",
+  "files_scanned": 120,
+  "findings": [
+    {
+      "capability": "network+secrets",
+      "file": "",
+      "line": 0,
+      "message": "exfiltration risk: accesses credentials/secrets and has network access",
+      "severity": "critical",
+      "snippet": ""
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/everything/README.md",
+      "hits": 1,
+      "in_tests": false,
+      "line": 20,
+      "message": "credential/secret access described",
+      "severity": "high",
+      "snippet": "The `get-env` tool returns the server's environment variables, but masks the value of any credential-like name (one with"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/bearer-auth.test.ts",
+      "hits": 9,
+      "in_tests": true,
+      "line": 2,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "* Pins the Streamable HTTP transport's optional bearer authentication (#5687):"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/events-webhook-http.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 3,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "* Streamable HTTP app with bearer authentication, raw 2026-07-28 requests to"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/events-webhook.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 122,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "describe(\"authorization\", () => {"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/sampling-elicitation.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 517,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "\"This request requires browser-based authorization.\","
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/everything/server/context.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 48,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "* path, and only when the server was started with bearer tokens."
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/everything/server/events-webhook.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 11,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "// request unless the Streamable HTTP transport is started with bearer tokens"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/everything/server/events.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 25,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "// bearer authentication supplies (#5687), so `events/list` advertises it only"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/everything/tools/trigger-url-elicitation.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 215,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "\"This request requires browser-based authorization.\","
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/everything/transports/bearer-auth.ts",
+      "hits": 6,
+      "in_tests": false,
+      "line": 1,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "// Optional bearer authentication for the Streamable HTTP transport (#5687)."
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'network' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "secrets",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'secrets' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/bearer-auth.test.ts",
+      "hits": 5,
+      "in_tests": true,
+      "line": 84,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "mcp = `http://127.0.0.1:${(http.address() as AddressInfo).port}/mcp`;"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/error-path-secret-hygiene.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 36,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "const LOOPBACK_URL = \"http://127.0.0.1:9/secret\";"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/events-http.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 37,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "mcp = `http://127.0.0.1:${address.port}/mcp`;"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/events-webhook-http.test.ts",
+      "hits": 3,
+      "in_tests": true,
+      "line": 57,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/events-webhook.test.ts",
+      "hits": 11,
+      "in_tests": true,
+      "line": 45,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "const HOOK = \"https://receiver.example/hook\";"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/gzip-fetch-buffering.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 59,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "// The path names the body's length: http://drip.example/<length>"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/gzip-fetch-deadline.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 39,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "url = `http://127.0.0.1:${address.port}/hang`;"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/gzip-file-as-resource.test.ts",
+      "hits": 3,
+      "in_tests": true,
+      "line": 63,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "base = `http://127.0.0.1:${address.port}`;"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/gzip-limits.test.ts",
+      "hits": 5,
+      "in_tests": true,
+      "line": 42,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "res.writeHead(307, { location: `http://127.0.0.1:${port}/file` }).end();"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/gzip-private-addresses.test.ts",
+      "hits": 15,
+      "in_tests": true,
+      "line": 75,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "headers: { location: `http://127.0.0.1:${port}/secret` },"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/gzip-size-boundary.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 57,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "base = `http://127.0.0.1:${address.port}`;"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/gzip-unusable-limits.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 79,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "base = `http://127.0.0.1:${address.port}`;"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/index.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 9,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "import { mkdtempSync, symlinkSync, rmSync } from \"node:fs\";"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/modern.test.ts",
+      "hits": 3,
+      "in_tests": true,
+      "line": 286,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "\"\u2705 User completed the URL elicitation flow.\\nURL: https://example.com/auth\","
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/sampling-elicitation.test.ts",
+      "hits": 4,
+      "in_tests": true,
+      "line": 345,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "homepage: \"https://example.com\","
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/sse.test.ts",
+      "hits": 13,
+      "in_tests": true,
+      "line": 29,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "base = `http://127.0.0.1:${address.port}`;"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/streamable-http.test.ts",
+      "hits": 28,
+      "in_tests": true,
+      "line": 58,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "mcp = `http://127.0.0.1:${address.port}/mcp`;"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/surface.test.ts",
+      "hits": 23,
+      "in_tests": true,
+      "line": 432,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "\"$schema\": \"https://json-schema.org/draft/2020-12/schema\","
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/webhook-outbox.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 52,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "url: new URL(\"https://receiver.example/hook\"),"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/__tests__/webhook-sender.test.ts",
+      "hits": 26,
+      "in_tests": true,
+      "line": 86,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "expect(await send(requestTo(\"https://rebind.example/hook\"))).toEqual("
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/resources/session.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 51,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "// See https://modelcontextprotocol.io/specification/2025-11-25/server/resources#resource-contents"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/resources/templates.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 50,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "* https://modelcontextprotocol.io/specification/2025-11-25/schema#promptargument"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/server/icons.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 37,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" ` +"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/server/webhook-sender.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 101,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "`${where} is not an origin such as https://receiver.internal or http://127.0.0.1:4000`,"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/server/webhook-signature.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 5,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "// (https://github.com/standard-webhooks/standard-webhooks), so an"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/tools/get-header-params.ts",
+      "hits": 2,
+      "in_tests": false,
+      "line": 32,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "$schema: \"https://json-schema.org/draft/2020-12/schema\","
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/tools/gzip-file-as-resource.ts",
+      "hits": 2,
+      "in_tests": false,
+      "line": 118,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "\"https://raw.githubusercontent.com/modelcontextprotocol/servers/refs/heads/main/README.md\","
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/everything/tools/trigger-url-elicitation.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 208,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "url: \"https://modelcontextprotocol.io\","
+    }
+  ],
+  "rules_version": 2,
+  "schema": "skillscan.report/v1",
+  "skill": {
+    "description": "MCP server that exercises all the features of the MCP protocol",
+    "name": "@modelcontextprotocol/server-everything",
+    "type": "package",
+    "version": "2.5.1"
+  },
+  "source": "/Users/shiva/Documents/vscode/personal/projects/skillscan/.corpus/mcp-servers/src/everything",
+  "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+  "source_remote": "https://github.com/modelcontextprotocol/servers",
+  "undeclared_capabilities": [
+    "network",
+    "secrets"
+  ],
+  "verdict": "FAIL"
+}
