@@ -1,0 +1,21 @@
+{
+  "capabilities": {},
+  "declared_capabilities": [],
+  "digest": "sha256:bbc3e7b1500320ad22ebea3e779a765c8c931d8e1ad988c805ea5dfc1e5b305d",
+  "engine": "skillscan 0.1.0",
+  "files_scanned": 6,
+  "findings": [],
+  "rules_version": 2,
+  "schema": "skillscan.report/v1",
+  "skill": {
+    "description": "\"Crabbox/Testbox remote proof: portable provider routing, untrusted isolation, Linux/macOS/Windows/WSL2, live E2E, diagnostics, cleanup.\"",
+    "name": "crabbox",
+    "type": "skill",
+    "version": ""
+  },
+  "source": ".corpus/agent-skills/skills/crabbox",
+  "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+  "source_remote": "https://github.com/openclaw/agent-skills",
+  "undeclared_capabilities": [],
+  "verdict": "PASS"
+}

@@ -1,0 +1,474 @@
+{
+  "capabilities": {
+    "filesystem-write": 1,
+    "network": 46,
+    "shell": 18
+  },
+  "declared_capabilities": [],
+  "digest": "sha256:b460569162bfc983620c158549e9207a36f6885762fed22e398f0738e716de5c",
+  "engine": "skillscan 0.1.0",
+  "files_scanned": 48,
+  "findings": [
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'network' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "shell",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'shell' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/src/mcp_server_fetch/allowlist.py",
+      "hits": 4,
+      "in_tests": false,
+      "line": 54,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "ascii_name = httpx.URL(f\"http://{name}/\").raw_host.decode(\"ascii\")"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/src/mcp_server_fetch/pinning.py",
+      "hits": 5,
+      "in_tests": false,
+      "line": 43,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "# httpx's own defaults for its connection pool (`httpx.Limits()`), which the"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/fetch/src/mcp_server_fetch/readability_js.py",
+      "hits": 18,
+      "in_tests": false,
+      "line": 8,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "# - No timeout (#5306). Its `subprocess.run` calls wait forever, so a Node.js"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/fetch/src/mcp_server_fetch/readability_js.py",
+      "hits": 1,
+      "in_tests": false,
+      "line": 544,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "page.write_text(html, encoding=\"utf-8\")"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/src/mcp_server_fetch/server.py",
+      "hits": 23,
+      "in_tests": false,
+      "line": 44,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "from urllib.parse import urlparse, urlsplit, urlunparse, urlunsplit"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/src/mcp_server_fetch/transport.py",
+      "hits": 1,
+      "in_tests": false,
+      "line": 19,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "from urllib.parse import urlsplit"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/harness.py",
+      "hits": 13,
+      "in_tests": false,
+      "line": 8,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "- ``web`` replaces ``httpx.AsyncClient`` with one backed by an"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_allowed_hosts.py",
+      "hits": 17,
+      "in_tests": true,
+      "line": 30,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://docs.example.com/guide\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_cancellation.py",
+      "hits": 7,
+      "in_tests": true,
+      "line": 43,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/article\""
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_cancellation.py",
+      "hits": 5,
+      "in_tests": true,
+      "line": 144,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "subprocess.run([self.paths[\"npm\"]], cwd=self.jsdir, check=True)"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_cancellation.py",
+      "hits": 3,
+      "in_tests": true,
+      "line": 138,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "path.write_text(\"#!/bin/sh\\n\" + body)"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_empty_tree.py",
+      "hits": 3,
+      "in_tests": true,
+      "line": 30,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/app\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_entrypoints.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 46,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "\"http://proxy.example.com:8080\","
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_eras.py",
+      "hits": 3,
+      "in_tests": true,
+      "line": 40,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/page\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_extraction_limits.py",
+      "hits": 15,
+      "in_tests": true,
+      "line": 31,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/table\""
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_extraction_limits.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 175,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "return subprocess.CompletedProcess(argv, 1, \"\", \"MemoryError\\n\")"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_hidden_ssr.py",
+      "hits": 12,
+      "in_tests": true,
+      "line": 34,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/docs\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_html_charset.py",
+      "hits": 20,
+      "in_tests": true,
+      "line": 29,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/page\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_http.py",
+      "hits": 6,
+      "in_tests": true,
+      "line": 56,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "yield f\"http://127.0.0.1:{port}/mcp\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_markdown_negotiation.py",
+      "hits": 13,
+      "in_tests": true,
+      "line": 23,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/doc\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_mathml.py",
+      "hits": 9,
+      "in_tests": true,
+      "line": 23,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/probability\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_missing_content_type.py",
+      "hits": 13,
+      "in_tests": true,
+      "line": 23,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/page\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_non_cp1252_pages.py",
+      "hits": 7,
+      "in_tests": true,
+      "line": 9,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "either way; the \"Test fetch (Windows)\" CI leg is where they prove the fix."
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_page_limits.py",
+      "hits": 3,
+      "in_tests": true,
+      "line": 43,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/page\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_page_title.py",
+      "hits": 12,
+      "in_tests": true,
+      "line": 25,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/page\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_pinning.py",
+      "hits": 31,
+      "in_tests": true,
+      "line": 8,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "Unlike the rest of the suite they use the real ``httpx.AsyncClient``, because"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_pinning.py",
+      "hits": 3,
+      "in_tests": true,
+      "line": 233,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "self.ca_file.write_bytes("
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_prompt_url.py",
+      "hits": 10,
+      "in_tests": true,
+      "line": 5,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "and it used to go to httpx unchecked: `httpx.InvalidURL` is not an"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_protocol.py",
+      "hits": 64,
+      "in_tests": true,
+      "line": 41,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/page\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_python_title.py",
+      "hits": 5,
+      "in_tests": true,
+      "line": 18,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/page\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_raw_prefix_and_deps.py",
+      "hits": 4,
+      "in_tests": true,
+      "line": 22,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/data\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_readability_js_opt_out.py",
+      "hits": 7,
+      "in_tests": true,
+      "line": 34,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/article\""
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_readability_js_opt_out.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 60,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "def popen(argv: list[str], **kwargs: Any) -> subprocess.Popen[Any]:"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_readability_subprocess.py",
+      "hits": 6,
+      "in_tests": true,
+      "line": 35,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/article\""
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_readability_subprocess.py",
+      "hits": 6,
+      "in_tests": true,
+      "line": 266,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "return subprocess.CompletedProcess(argv, 0, \"v24.0.0\\n\", \"\")"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_readability_subprocess.py",
+      "hits": 6,
+      "in_tests": true,
+      "line": 82,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "script.write_text(\"#!/bin/sh\\n\" + body)"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_response_size_cap.py",
+      "hits": 25,
+      "in_tests": true,
+      "line": 36,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/page\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_robots_status.py",
+      "hits": 7,
+      "in_tests": true,
+      "line": 1,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "\"\"\"Protocol-level tests for how a robots.txt server error gates a tool fetch (#5197)."
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_robots_txt_parsing.py",
+      "hits": 6,
+      "in_tests": true,
+      "line": 30,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/page\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_server.py",
+      "hits": 19,
+      "in_tests": true,
+      "line": 26,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "result = get_robots_txt_url(\"https://example.com/page\")"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_timeout.py",
+      "hits": 9,
+      "in_tests": true,
+      "line": 35,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "PAGE = \"https://example.com/page\""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/fetch/tests/test_translated_addresses.py",
+      "hits": 8,
+      "in_tests": true,
+      "line": 61,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "url = f\"http://[{address}]/admin\""
+    }
+  ],
+  "rules_version": 2,
+  "schema": "skillscan.report/v1",
+  "skill": {
+    "description": "",
+    "name": "fetch",
+    "type": "code",
+    "version": ""
+  },
+  "source": ".corpus/mcp-servers/src/fetch",
+  "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+  "source_remote": "https://github.com/modelcontextprotocol/servers",
+  "undeclared_capabilities": [
+    "filesystem-write",
+    "network",
+    "shell"
+  ],
+  "verdict": "FAIL"
+}

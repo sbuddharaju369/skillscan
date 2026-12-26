@@ -1,0 +1,201 @@
+{
+  "corpus_revision": "sha256:5c4743f8d042c0b090fb5fed57b2dc8905ebc909e1ee9c3a2997c32af1875ad5",
+  "key_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/keys/signing-key.pub.pem",
+  "registry": "skillscan",
+  "reports": [
+    {
+      "capabilities": {
+        "filesystem-write": 1,
+        "secrets": 2,
+        "shell": 2
+      },
+      "declared_capabilities": [],
+      "digest": "sha256:d55e3e7dd13c5ff845968db020a781cd7d34c7ac60b39a102cd827a3087677ce",
+      "engine": "skillscan 0.1.0",
+      "name": "autoreview",
+      "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/autoreview.skillscan.json",
+      "rules_version": 2,
+      "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/autoreview.skillscan.json.sig",
+      "slug": "autoreview",
+      "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+      "source_remote": "https://github.com/openclaw/agent-skills",
+      "source_subdir": "skills/autoreview",
+      "type": "skill",
+      "verdict": "FAIL",
+      "version": ""
+    },
+    {
+      "capabilities": {
+        "secrets": 1,
+        "shell": 4
+      },
+      "declared_capabilities": [],
+      "digest": "sha256:de3e2f13e5224b5b074d4933fd817f7e49329aa71f054b47cff10abd7dd5d488",
+      "engine": "skillscan 0.1.0",
+      "name": "beam",
+      "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/beam.skillscan.json",
+      "rules_version": 2,
+      "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/beam.skillscan.json.sig",
+      "slug": "beam",
+      "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+      "source_remote": "https://github.com/openclaw/agent-skills",
+      "source_subdir": "skills/beam",
+      "type": "skill",
+      "verdict": "FAIL",
+      "version": ""
+    },
+    {
+      "capabilities": {},
+      "declared_capabilities": [],
+      "digest": "sha256:bbc3e7b1500320ad22ebea3e779a765c8c931d8e1ad988c805ea5dfc1e5b305d",
+      "engine": "skillscan 0.1.0",
+      "name": "crabbox",
+      "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/crabbox.skillscan.json",
+      "rules_version": 2,
+      "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/crabbox.skillscan.json.sig",
+      "slug": "crabbox",
+      "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+      "source_remote": "https://github.com/openclaw/agent-skills",
+      "source_subdir": "skills/crabbox",
+      "type": "skill",
+      "verdict": "PASS",
+      "version": ""
+    },
+    {
+      "capabilities": {
+        "network": 10,
+        "secrets": 11
+      },
+      "declared_capabilities": [],
+      "digest": "sha256:2aac3619e8509776d9f4c3a0906e4dcd7bf1940cf0d219901dfcab08515e42ef",
+      "engine": "skillscan 0.1.0",
+      "name": "@modelcontextprotocol/server-everything",
+      "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/everything.skillscan.json",
+      "rules_version": 2,
+      "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/everything.skillscan.json.sig",
+      "slug": "everything",
+      "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+      "source_remote": "https://github.com/modelcontextprotocol/servers",
+      "source_subdir": "src/everything",
+      "type": "package",
+      "verdict": "FAIL",
+      "version": "2.5.1"
+    },
+    {
+      "capabilities": {
+        "filesystem-write": 1,
+        "network": 46,
+        "shell": 18
+      },
+      "declared_capabilities": [],
+      "digest": "sha256:b460569162bfc983620c158549e9207a36f6885762fed22e398f0738e716de5c",
+      "engine": "skillscan 0.1.0",
+      "name": "fetch",
+      "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/fetch.skillscan.json",
+      "rules_version": 2,
+      "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/fetch.skillscan.json.sig",
+      "slug": "fetch",
+      "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+      "source_remote": "https://github.com/modelcontextprotocol/servers",
+      "source_subdir": "src/fetch",
+      "type": "code",
+      "verdict": "FAIL",
+      "version": ""
+    },
+    {
+      "capabilities": {
+        "filesystem-write": 2,
+        "network": 2
+      },
+      "declared_capabilities": [],
+      "digest": "sha256:1f41dc436e0a8d40e050755f04575240a517bdc724ee6c12aa97b48968854915",
+      "engine": "skillscan 0.1.0",
+      "name": "@modelcontextprotocol/server-filesystem",
+      "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/filesystem.skillscan.json",
+      "rules_version": 2,
+      "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/filesystem.skillscan.json.sig",
+      "slug": "filesystem",
+      "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+      "source_remote": "https://github.com/modelcontextprotocol/servers",
+      "source_subdir": "src/filesystem",
+      "type": "package",
+      "verdict": "FAIL",
+      "version": "2.6.0"
+    },
+    {
+      "capabilities": {
+        "filesystem-write": 6,
+        "network": 9
+      },
+      "declared_capabilities": [],
+      "digest": "sha256:5e9f7e6f80e89833c50f0a71c1cf38708f2207e4faaaee3ba14a4e14e81f72a4",
+      "engine": "skillscan 0.1.0",
+      "name": "git",
+      "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/git.skillscan.json",
+      "rules_version": 2,
+      "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/git.skillscan.json.sig",
+      "slug": "git",
+      "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+      "source_remote": "https://github.com/modelcontextprotocol/servers",
+      "source_subdir": "src/git",
+      "type": "code",
+      "verdict": "FAIL",
+      "version": ""
+    },
+    {
+      "capabilities": {},
+      "declared_capabilities": [],
+      "digest": "sha256:dc70c2f6e838371b61bb32aa68195490dbac67871d7d950e540bf79f2be79716",
+      "engine": "skillscan 0.1.0",
+      "name": "handoff",
+      "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/handoff.skillscan.json",
+      "rules_version": 2,
+      "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/handoff.skillscan.json.sig",
+      "slug": "handoff",
+      "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+      "source_remote": "https://github.com/openclaw/agent-skills",
+      "source_subdir": "skills/handoff",
+      "type": "skill",
+      "verdict": "PASS",
+      "version": ""
+    },
+    {
+      "capabilities": {
+        "filesystem-write": 8,
+        "network": 1
+      },
+      "declared_capabilities": [],
+      "digest": "sha256:e131fcff02dd576364630cb71a6557acad3905887679b11c3be644505602dcab",
+      "engine": "skillscan 0.1.0",
+      "name": "@modelcontextprotocol/server-memory",
+      "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/memory.skillscan.json",
+      "rules_version": 2,
+      "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/memory.skillscan.json.sig",
+      "slug": "memory",
+      "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+      "source_remote": "https://github.com/modelcontextprotocol/servers",
+      "source_subdir": "src/memory",
+      "type": "package",
+      "verdict": "FAIL",
+      "version": "2.2.4"
+    },
+    {
+      "capabilities": {},
+      "declared_capabilities": [],
+      "digest": "sha256:744cdc1bf5663fbf9cffe72fe70cde13b9a148b05d2937415908153771709ba6",
+      "engine": "skillscan 0.1.0",
+      "name": "proof-video",
+      "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/proof-video.skillscan.json",
+      "rules_version": 2,
+      "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/proof-video.skillscan.json.sig",
+      "slug": "proof-video",
+      "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+      "source_remote": "https://github.com/openclaw/agent-skills",
+      "source_subdir": "skills/proof-video",
+      "type": "skill",
+      "verdict": "PASS",
+      "version": ""
+    }
+  ],
+  "schema": "skillscan.registry/v1"
+}

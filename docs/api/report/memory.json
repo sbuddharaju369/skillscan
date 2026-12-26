@@ -1,0 +1,334 @@
+{
+  "capabilities": {
+    "filesystem-write": 8,
+    "network": 1
+  },
+  "declared_capabilities": [],
+  "digest": "sha256:e131fcff02dd576364630cb71a6557acad3905887679b11c3be644505602dcab",
+  "engine": "skillscan 0.1.0",
+  "files_scanned": 42,
+  "findings": [
+    {
+      "capability": "secrets",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/http.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 336,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "{ stdio: [\"ignore\", \"pipe\", \"ignore\"], env: process.env },"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'network' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/README.md",
+      "hits": 1,
+      "in_tests": false,
+      "line": 446,
+      "message": "destructive file command",
+      "severity": "medium",
+      "snippet": "-c 'rm -f /volume/*.js && cp /app/dist/*.js /volume/ && chown -R node:node /volume'"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/atomic-save.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 10,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "* saveGraph() previously called fs.writeFile() directly on the memory file."
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/create-reporting.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 38,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.unlink(testFilePath);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/entry-point.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 94,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(modulePath, \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/external-destruction.test.ts",
+      "hits": 4,
+      "in_tests": true,
+      "line": 66,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.unlink(filePath);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/extra-fields.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 49,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile("
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/file-lock.test.ts",
+      "hits": 3,
+      "in_tests": true,
+      "line": 12,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "import { spawn, spawnSync } from \"child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/file-lock.test.ts",
+      "hits": 37,
+      "in_tests": true,
+      "line": 100,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/file-path.test.ts",
+      "hits": 6,
+      "in_tests": true,
+      "line": 113,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(oldMemoryPath, '{\"test\":\"data\"}');"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/graph-path-symlink-mode.test.ts",
+      "hits": 4,
+      "in_tests": true,
+      "line": 41,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/graph-path-symlink.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 34,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/guard-clearing.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 28,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(guardPath, \"\");"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/http.test.ts",
+      "hits": 9,
+      "in_tests": true,
+      "line": 136,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "expect((await fetch(new URL(\"/other\", url))).status).toBe(404);"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/http.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 8,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "import { spawn } from \"node:child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/invalid-record-removal.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 69,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(filePath, fileOf(seedLines));"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/knowledge-graph.test.ts",
+      "hits": 5,
+      "in_tests": true,
+      "line": 23,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.unlink(testFilePath);"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/lock-refresh-symlink.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 15,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "import { execFileSync } from \"child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/lock-refresh-symlink.test.ts",
+      "hits": 6,
+      "in_tests": true,
+      "line": 36,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(lockPath, token);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/missing-directory.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 95,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(path.join(dir, \"not-a-dir\"), \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/noop-delete-save.test.ts",
+      "hits": 6,
+      "in_tests": true,
+      "line": 95,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(filePath, seed);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/persistence.test.ts",
+      "hits": 6,
+      "in_tests": true,
+      "line": 104,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/server-version.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 50,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile("
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/tools.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 12,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "const JSON_SCHEMA_2020_12 = \"https://json-schema.org/draft/2020-12/schema\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/tools.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 461,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/write-limits.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 277,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(filePath, record);"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/__tests__/write-lookups.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 187,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(tmp.filePath, jsonl(startingGraph()));"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/memory/http.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 59,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "return `http://${host}:${port}${MCP_PATH}`;"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/memory/index.ts",
+      "hits": 7,
+      "in_tests": false,
+      "line": 518,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.unlink(asidePath).catch(ignoreError);"
+    }
+  ],
+  "rules_version": 2,
+  "schema": "skillscan.report/v1",
+  "skill": {
+    "description": "MCP server for enabling memory for Claude through a knowledge graph",
+    "name": "@modelcontextprotocol/server-memory",
+    "type": "package",
+    "version": "2.2.4"
+  },
+  "source": ".corpus/mcp-servers/src/memory",
+  "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+  "source_remote": "https://github.com/modelcontextprotocol/servers",
+  "undeclared_capabilities": [
+    "filesystem-write",
+    "network"
+  ],
+  "verdict": "FAIL"
+}

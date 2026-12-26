@@ -1,0 +1,624 @@
+{
+  "capabilities": {
+    "filesystem-write": 1,
+    "secrets": 2,
+    "shell": 2
+  },
+  "declared_capabilities": [],
+  "digest": "sha256:d55e3e7dd13c5ff845968db020a781cd7d34c7ac60b39a102cd827a3087677ce",
+  "engine": "skillscan 0.1.0",
+  "files_scanned": 36,
+  "findings": [
+    {
+      "capability": "secrets",
+      "file": ".corpus/agent-skills/skills/autoreview/references/engines.md",
+      "hits": 1,
+      "in_tests": false,
+      "line": 181,
+      "message": "credential/secret access described",
+      "severity": "high",
+      "snippet": "| Amp             | `AMP_API_KEY` for a plugin-free account; local POSIX execution, no custom endpoint or cloud/orb agen"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/agent-skills/skills/autoreview/scripts/autoreview_test.py",
+      "hits": 5,
+      "in_tests": true,
+      "line": 1249,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "with mock.patch.dict(os.environ, {\"AMP_API_KEY\": \"\"}, clear=False), mock.patch.object("
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/fixtures/typescript-sensitive-literals.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 7,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "const authorization = \"Bearer eyJhbGciOiJIUzI1NiJ9.RkFLRS1OT1QtQS1SRUFM.TOKENFAKESIGNATURE\";"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_autoreview_hardening.py",
+      "hits": 64,
+      "in_tests": true,
+      "line": 325,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "(repo / \".env\").write_bytes(b\"PRIVATE_BASE_SENTINEL\\n\")"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_codex_inference_route.py",
+      "hits": 3,
+      "in_tests": true,
+      "line": 402,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "(\"provider\", {**provider, \"http_headers\": {\"Authorization\": \"synthetic\"}}),"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_git_boundary.py",
+      "hits": 1,
+      "in_tests": true,
+      "line": 362,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "assert os.environ[\"GH_TOKEN\"] == \"synthetic-gh-test\""
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_git_line_endings.py",
+      "hits": 1,
+      "in_tests": true,
+      "line": 31,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "self.env = FIXTURE_TOOLS[\"fixture_git_env\"](str(self.home), roots)"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_native_handoff.py",
+      "hits": 1,
+      "in_tests": true,
+      "line": 35,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "self.env = {key: value for key, value in os.environ.items()"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_openclaw_exec.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 71,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "\"provider_key_present\": os.environ.get(\"OPENAI_API_KEY\") == \"fixture-key\","
+    },
+    {
+      "capability": "eval",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_output_readiness.py",
+      "hits": 1,
+      "in_tests": true,
+      "line": 23,
+      "message": "executes dynamically-generated code",
+      "severity": "high",
+      "snippet": "exec(compile(SUBJECT.read_bytes(), str(SUBJECT), 'exec'), module.__dict__)"
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_review_batches.py",
+      "hits": 4,
+      "in_tests": true,
+      "line": 534,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "\"private.pem\", \".env\", \"credentials/contracts.md\", \".ssh/index.md\"):"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "secrets",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'secrets' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "shell",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'shell' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/agent-skills/skills/autoreview/scripts/autoreview_test.py",
+      "hits": 4,
+      "in_tests": true,
+      "line": 1336,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "\"AMP_URL\": \"https://attacker.invalid\","
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/scripts/autoreview_test.py",
+      "hits": 63,
+      "in_tests": true,
+      "line": 139,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "result = subprocess.run(["
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/scripts/autoreview_test.py",
+      "hits": 44,
+      "in_tests": true,
+      "line": 135,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "path.write_text(\"preserved fixture\\n\", encoding=\"utf-8\")"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/scripts/measure_capture.py",
+      "hits": 2,
+      "in_tests": false,
+      "line": 34,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "return subprocess.check_output([\"git\", *args], cwd=repo, env=env, text=True).strip()"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/scripts/measure_capture.py",
+      "hits": 1,
+      "in_tests": false,
+      "line": 44,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(repo / \"evidence.txt\").write_text(\"Synthetic contract: preserve every changed source line.\\n\")"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/scripts/test-review-harness.py",
+      "hits": 7,
+      "in_tests": true,
+      "line": 55,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "MALICIOUS_CHANGED = \"\"\"import { execSync } from \"node:child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/scripts/test-review-harness.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 62,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "return execSync(`rm -rf uploads/${name}`);"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_autoreview_hardening.py",
+      "hits": 38,
+      "in_tests": true,
+      "line": 26,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "import urllib.parse"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_autoreview_hardening.py",
+      "hits": 53,
+      "in_tests": true,
+      "line": 194,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "stdout=subprocess.PIPE,"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_autoreview_hardening.py",
+      "hits": 366,
+      "in_tests": true,
+      "line": 39,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "path.write_text(text, encoding=\"utf-8\")"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_codex_inference_route.py",
+      "hits": 45,
+      "in_tests": true,
+      "line": 57,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "\"name\": \"Synthetic review API\", \"base_url\": \"https://api.openai.com/v1\","
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_codex_inference_route.py",
+      "hits": 20,
+      "in_tests": true,
+      "line": 128,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "return subprocess.CompletedProcess(command, 0, \"\", \"\")"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_codex_inference_route.py",
+      "hits": 26,
+      "in_tests": true,
+      "line": 47,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "self.catalogue.write_bytes(self.catalogue_bytes)"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_codex_sandbox.py",
+      "hits": 6,
+      "in_tests": true,
+      "line": 26,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "subprocess.CompletedProcess([], 0, \"codex test\", \"\"),"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_codex_sandbox.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 78,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "inside.write_text(\"owned inside\\n\")"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_compressed_json.py",
+      "hits": 5,
+      "in_tests": true,
+      "line": 34,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "target.write_bytes(content)"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_compressed_sql.py",
+      "hits": 4,
+      "in_tests": true,
+      "line": 137,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "lambda *a, **k: subprocess.CompletedProcess([], 0, b'20')"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_compressed_sql.py",
+      "hits": 25,
+      "in_tests": true,
+      "line": 29,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "target.write_bytes(gzip.compress(old, mtime=1))"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_engine_stage.py",
+      "hits": 4,
+      "in_tests": true,
+      "line": 33,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "REAL_POPEN = subprocess.Popen"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_engine_stage.py",
+      "hits": 9,
+      "in_tests": true,
+      "line": 315,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "file=self.output/'engine-stage.json'; file.write_text('retained')"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_git_boundary.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 364,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "assert os.environ[\"HTTPS_PROXY\"] == \"http://127.0.0.1:1\""
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_git_boundary.py",
+      "hits": 10,
+      "in_tests": true,
+      "line": 82,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "return subprocess.check_output("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_git_boundary.py",
+      "hits": 19,
+      "in_tests": true,
+      "line": 23,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "path.write_text("
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_git_filter_collection.py",
+      "hits": 1,
+      "in_tests": true,
+      "line": 200,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "except subprocess.CalledProcessError as exc:"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_git_filter_collection.py",
+      "hits": 36,
+      "in_tests": true,
+      "line": 56,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "self.cleaner.write_text("
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_git_line_endings.py",
+      "hits": 1,
+      "in_tests": true,
+      "line": 45,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "return subprocess.run("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_git_line_endings.py",
+      "hits": 8,
+      "in_tests": true,
+      "line": 56,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(self.repo / \".gitattributes\").write_text(attributes, encoding=\"utf-8\")"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_gitlinks.py",
+      "hits": 5,
+      "in_tests": true,
+      "line": 25,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "' url = https://example.invalid/old.git\\n')"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_gitlinks.py",
+      "hits": 9,
+      "in_tests": true,
+      "line": 19,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(repo / 'source').write_text('base\\n')"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_native_handoff.py",
+      "hits": 8,
+      "in_tests": true,
+      "line": 61,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "return subprocess.check_output([\"git\", *args], cwd=self.repo, env=self.env, text=True)"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_native_handoff.py",
+      "hits": 16,
+      "in_tests": true,
+      "line": 41,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(self.repo / \"shipping.py\").write_text(\"def shipping(total): return 0 if total >= 100 else 5\\n\")"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_openclaw_exec.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 105,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "self.process = subprocess.Popen(["
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_openclaw_exec.py",
+      "hits": 12,
+      "in_tests": true,
+      "line": 27,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(self.home / \"auth.json\").write_text('{\"fixture\":\"stored-login\"}')"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_output_path_interpretation.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 143,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "result=subprocess.CompletedProcess([], 7, \"\", \"\"),"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_output_path_interpretation.py",
+      "hits": 29,
+      "in_tests": true,
+      "line": 50,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(self.repo / \"~\" / name).write_bytes("
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_output_readiness.py",
+      "hits": 10,
+      "in_tests": true,
+      "line": 83,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "report.write_text('previous public report\\n', encoding='utf-8')"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_prompt_budget.py",
+      "hits": 1,
+      "in_tests": true,
+      "line": 37,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.strip()"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_prompt_budget.py",
+      "hits": 6,
+      "in_tests": true,
+      "line": 50,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(repo / \"owner.py\").write_bytes(content)"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_review_batches.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 287,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "real_popen = subprocess.Popen"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_review_batches.py",
+      "hits": 18,
+      "in_tests": true,
+      "line": 403,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(repo / \".gitignore\").write_bytes(b\".review/\\n\")"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_review_harness.py",
+      "hits": 11,
+      "in_tests": true,
+      "line": 136,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "subprocess.CalledProcessError(review_status, \"review\") if review_status else None"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_review_harness.py",
+      "hits": 12,
+      "in_tests": true,
+      "line": 67,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "plan.write_text(json.dumps(inputs), encoding=\"utf-8\")"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_source_context_batch.py",
+      "hits": 5,
+      "in_tests": true,
+      "line": 24,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "return fixture_git(repo, *args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_source_context_batch.py",
+      "hits": 5,
+      "in_tests": true,
+      "line": 41,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(repo / path).write_bytes(data)"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_worktree_compatibility.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 34,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "return subprocess.CompletedProcess(args, code, \"\", \"nicht unterst\u00fctzte Option\")"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/autoreview/tests/test_worktree_compatibility.py",
+      "hits": 2,
+      "in_tests": true,
+      "line": 63,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "(alias / \".git\").write_bytes((self.child / \".git\").read_bytes())"
+    }
+  ],
+  "rules_version": 2,
+  "schema": "skillscan.report/v1",
+  "skill": {
+    "description": "\"Structured code review when explicitly requested, preferring OpenAI/Codex before Claude.\"",
+    "name": "autoreview",
+    "type": "skill",
+    "version": ""
+  },
+  "source": ".corpus/agent-skills/skills/autoreview",
+  "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+  "source_remote": "https://github.com/openclaw/agent-skills",
+  "undeclared_capabilities": [
+    "filesystem-write",
+    "secrets",
+    "shell"
+  ],
+  "verdict": "FAIL"
+}
