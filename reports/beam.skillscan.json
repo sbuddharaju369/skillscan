@@ -4,7 +4,7 @@
     "shell": 4
   },
   "declared_capabilities": [],
-  "digest": "sha256:6d937d51ff312013942b91594ed009475d44eb22ef8f7c199b09ab806737934c",
+  "digest": "sha256:30f96c0deb15efbbc55d47a68ea4c23609ea2a3c312e2fc51ef55aea58c0c8ae",
   "engine": "skillscan 0.1.0",
   "files_scanned": 12,
   "findings": [
@@ -183,7 +183,7 @@
     "type": "skill",
     "version": ""
   },
-  "source": "/Users/shiva/Documents/vscode/personal/projects/skillscan/.corpus/agent-skills/skills/beam",
+  "source": ".corpus/agent-skills/skills/beam",
   "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [

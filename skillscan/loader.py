@@ -81,18 +81,18 @@ def iter_text_files(root: Path):
 
 
 def load(path: str) -> dict:
-    root = Path(path).resolve()
-    if not root.exists():
+    root = Path(path)
+    resolved = root.resolve()
+    if not resolved.exists():
         raise FileNotFoundError(f"no such path: {path}")
-    files = iter_text_files(root)
-    skill_type = detect_type(root) if root.is_dir() else "file"
+    files = iter_text_files(resolved)
+    skill_type = detect_type(resolved) if resolved.is_dir() else "file"
     meta = {}
-    gitdir = root if root.is_dir() else root.parent
-    git = git_meta(gitdir)
-    skill_md = root / "SKILL.md" if root.is_dir() else root
+    git = git_meta(resolved if resolved.is_dir() else resolved.parent)
+    skill_md = resolved / "SKILL.md" if resolved.is_dir() else resolved
     if skill_md.is_file():
         meta = parse_frontmatter(skill_md.read_text(errors="replace"))
-    pkg = root / "package.json" if root.is_dir() else None
+    pkg = resolved / "package.json" if resolved.is_dir() else None
     if pkg and pkg.is_file():
         try:
             data = json.loads(pkg.read_text())

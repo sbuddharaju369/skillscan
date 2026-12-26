@@ -37,7 +37,8 @@ def cmd_verify(args) -> int:
     if not path.exists() or not sig.exists():
         print("report or signature file missing", file=sys.stderr)
         return 2
-    ok = signing.verify_file(path, sig)
+    keydir = Path(args.keydir) if args.keydir else signing.DEFAULT_KEYDIR
+    ok = signing.verify_file(path, sig, keydir)
     if ok:
         body = json.loads(path.read_text())
         digest_ok = report_mod.digest_of(body) == body.get("digest")
@@ -75,6 +76,7 @@ def main(argv=None) -> int:
     p_verify = sub.add_parser("verify", help="verify a signed report")
     p_verify.add_argument("report", help="path to a .skillscan.json report")
     p_verify.add_argument("sig", nargs="?", help="signature path (default: <report>.sig)")
+    p_verify.add_argument("--keydir", help="directory holding signing-key.pub.pem (default: ~/.skillscan)")
     p_verify.set_defaults(func=cmd_verify)
 
     p_keys = sub.add_parser("keys", help="manage signing keys")

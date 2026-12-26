@@ -1,7 +1,7 @@
 {
   "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:efc0779186261bf87978d58020e765b681483d758a616fd9f441d1dfc80694aa",
+  "digest": "sha256:bbc3e7b1500320ad22ebea3e779a765c8c931d8e1ad988c805ea5dfc1e5b305d",
   "engine": "skillscan 0.1.0",
   "files_scanned": 6,
   "findings": [],
@@ -13,7 +13,7 @@
     "type": "skill",
     "version": ""
   },
-  "source": "/Users/shiva/Documents/vscode/personal/projects/skillscan/.corpus/agent-skills/skills/crabbox",
+  "source": ".corpus/agent-skills/skills/crabbox",
   "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [],

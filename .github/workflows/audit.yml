@@ -1,0 +1,50 @@
+name: corpus-reaudit
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore signing key
+        env:
+          SKILLSCAN_SIGNING_KEY: ${{ secrets.SKILLSCAN_SIGNING_KEY }}
+        run: |
+          if [ -n "$SKILLSCAN_SIGNING_KEY" ]; then
+            mkdir -p ~/.skillscan
+            printf '%s\n' "$SKILLSCAN_SIGNING_KEY" > ~/.skillscan/signing-key.pem
+            chmod 600 ~/.skillscan/signing-key.pem
+            openssl pkey -in ~/.skillscan/signing-key.pem -pubout -out ~/.skillscan/signing-key.pub.pem
+          else
+            echo "warning: SKILLSCAN_SIGNING_KEY secret not set; reports will be unsigned"
+          fi
+
+      - name: Tests
+        run: python3 -m unittest discover -s tests -t .
+
+      - name: Corpus re-audit
+        run: ./scripts/audit_corpus.sh
+
+      - name: Commit updated reports
+        run: |
+          git config user.name "sbuddharaju369"
+          git config user.email "shiv.buddharaju@gmail.com"
+          git add reports/
+          if git diff --cached --quiet; then
+            echo "no report changes; corpus stable"
+          else
+            git commit -m "Nightly corpus re-audit [skip ci]"
+            git push
+          fi

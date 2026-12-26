@@ -1,5 +1,7 @@
 # skillscan
 
+[![corpus-reaudit](https://github.com/sbuddharaju369/skillscan/actions/workflows/audit.yml/badge.svg)](https://github.com/sbuddharaju369/skillscan/actions/workflows/audit.yml)
+
 **A signed "nutrition label" for agent skills, plugins, and MCP servers.**
 
 Installing a third-party agent skill means handing over shell access, your
@@ -60,6 +62,13 @@ add a `capabilities:` frontmatter block and the label becomes honest.
 - Two audit trails, two guarantees: **Ed25519 signatures** make reports
   tamper-evident; **git history + the changelog** make the rule engine itself
   auditable. A trust product must be trustworthy about its own mutations.
+- The public verification key is published in **`keys/signing-key.pub.pem`** —
+  anyone can verify any report in `reports/` without trusting us:
+  ```bash
+  python3 -m skillscan verify reports/everything.skillscan.json --keydir keys
+  ```
+- A scheduled GitHub Action re-audits and re-signs the full corpus nightly;
+  upstream skill updates show up as report commits you can diff.
 
 ## What it detects
 

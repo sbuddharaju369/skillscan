@@ -5,7 +5,7 @@
     "shell": 2
   },
   "declared_capabilities": [],
-  "digest": "sha256:76802d5bad3949721313fb72e338ef0f30d5535ba254f80db7283121891d881b",
+  "digest": "sha256:4b96f1042a2e77a7cc1b0cc390bd0db580257ccf2024b55133915988f47b35fb",
   "engine": "skillscan 0.1.0",
   "files_scanned": 36,
   "findings": [
@@ -120,14 +120,6 @@
       "snippet": "\"private.pem\", \".env\", \"credentials/contracts.md\", \".ssh/index.md\"):"
     },
     {
-      "capability": "filesystem-write",
-      "file": "",
-      "line": 0,
-      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
-      "severity": "high",
-      "snippet": ""
-    },
-    {
       "capability": "secrets",
       "file": "",
       "line": 0,
@@ -140,6 +132,14 @@
       "file": "",
       "line": 0,
       "message": "undeclared capability 'shell' (not listed in manifest)",
+      "severity": "high",
+      "snippet": ""
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "undeclared capability 'filesystem-write' (not listed in manifest)",
       "severity": "high",
       "snippet": ""
     },
@@ -612,7 +612,7 @@
     "type": "skill",
     "version": ""
   },
-  "source": "/Users/shiva/Documents/vscode/personal/projects/skillscan/.corpus/agent-skills/skills/autoreview",
+  "source": ".corpus/agent-skills/skills/autoreview",
   "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [
