@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -99,8 +100,121 @@ def _install_target(args) -> Path:
     return Path(os.path.expanduser(args.to))
 
 
+def cmd_registry(args) -> int:
+    if args.action == "list":
+        config = registry.load_config()
+        names = config.get("registries", {})
+        print(f"default (public): {registry.DEFAULT_REGISTRY}")
+        for name, base in sorted(names.items()):
+            print(f"{name}: {base}")
+        return 0
+    if args.action == "init":
+        reg_dir = Path(args.dir).resolve()
+        (reg_dir / "reports").mkdir(parents=True, exist_ok=True)
+        (reg_dir / "packages").mkdir(exist_ok=True)
+        priv, pub = signing.generate_keys(reg_dir / "keys")
+        index = {
+            "registry": reg_dir.name,
+            "schema": "skillscan.registry/v2",
+            "key_url": "keys/signing-key.pub.pem",
+            "reports": [],
+        }
+        (reg_dir / "index.json").write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
+        print(f"private registry initialized: {reg_dir}")
+        print(f"  signing key: {priv}")
+        print(f"  public key:  {pub} (key id {signing.fingerprint(reg_dir / 'keys')})")
+        print("  publish skills:  skillscan publish <dir> --registry <this-dir>")
+        print("  install from it: skillscan install <slug> --from <this-dir>")
+        print("  host it anywhere static (internal git repo, S3 bucket, Pages)")
+        return 0
+    return 2
+
+
+def _publish_entry(reg_dir: Path, slug: str, report: dict, package_dir=None) -> dict:
+    entry = {
+        "slug": slug,
+        "name": report["skill"]["name"],
+        "version": report["skill"]["version"],
+        "type": report["skill"]["type"],
+        "description": report["skill"]["description"],
+        "verdict": report["verdict"],
+        "capabilities": report["capabilities"],
+        "declared_capabilities": report["declared_capabilities"],
+        "undeclared_capabilities": report["undeclared_capabilities"],
+        "findings_counts": {
+            sev: sum(1 for f in report["findings"] if f["severity"] == sev)
+            for sev in ("critical", "high", "medium")
+        },
+        "digest": report["digest"],
+        "engine": report["engine"],
+        "rules_version": report["rules_version"],
+        "source_remote": report.get("source_remote"),
+        "source_commit": report.get("source_commit"),
+        "source_subdir": report.get("source_subdir") or ".",
+        "report_url": f"reports/{slug}.skillscan.json",
+        "sig_url": f"reports/{slug}.skillscan.json.sig",
+        "api_url": f"reports/{slug}.skillscan.json",
+    }
+    if package_dir:
+        entry["package_dir"] = package_dir
+    return entry
+
+
+def cmd_publish(args) -> int:
+    reg_dir = Path(registry.resolve_registry(args.registry)).resolve()
+    index_path = reg_dir / "index.json"
+    if not index_path.exists():
+        print(f"error: {reg_dir} is not an initialized registry (run 'skillscan registry init')", file=sys.stderr)
+        return 2
+    lr = loader.load(args.path)
+    an = analyzer.analyze(args.path, lr)
+    rep = report_mod.build_report(lr, an)
+    slug = args.slug or registry.slugify(lr["name"])
+    reports_dir = reg_dir / "reports"
+    reports_dir.mkdir(exist_ok=True)
+    report_path = reports_dir / f"{slug}.skillscan.json"
+    report_path.write_text(report_mod.to_json(rep) + "\n")
+    try:
+        signing.sign_file(report_path, reg_dir / "keys")
+    except (RuntimeError, FileNotFoundError) as exc:
+        print(f"error signing: {exc}", file=sys.stderr)
+        return 2
+
+    package_dir = None
+    if rep.get("source_remote") and rep.get("source_commit"):
+        pass
+    else:
+        package_dir = f"packages/{slug}"
+        dest_pkg = reg_dir / package_dir
+        if dest_pkg.exists():
+            shutil.rmtree(dest_pkg)
+        shutil.copytree(Path(args.path).resolve(), dest_pkg)
+
+    index = json.loads(index_path.read_text())
+    entry = _publish_entry(reg_dir, slug, rep, package_dir)
+    index["reports"] = [e for e in index.get("reports", []) if e["slug"] != slug] + [entry]
+    digests = "".join(e.get("digest", "") for e in index["reports"])
+    index["corpus_revision"] = "sha256:" + hashlib.sha256(digests.encode()).hexdigest()
+    index_path.write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
+
+    caps = ", ".join(rep["capabilities"]) or "(none)"
+    source = "git-pinned" if not package_dir else f"package copied to {package_dir}"
+    print(f"published:  {slug} [{rep['verdict']}] -> {reg_dir}")
+    print(f"  digest:   {rep['digest']}")
+    print(f"  caps:     {caps}")
+    print(f"  package:  {source}")
+    print(f"  signed:   yes (registry key)")
+    return 0
+
+
 def cmd_install(args) -> int:
-    reg = registry.Registry(args.registry)
+    if args.registry_name:
+        base = registry.resolve_registry(args.registry_name)
+    elif args.registry:
+        base = args.registry
+    else:
+        base = registry.resolve_registry(None)
+    reg = registry.Registry(base)
     entry = reg.find(args.name)
     if entry is None:
         print(f"no registry entry for {args.name!r}; available:", file=sys.stderr)
@@ -141,20 +255,30 @@ def cmd_install(args) -> int:
             print("aborted")
             return 1
     with tempfile.TemporaryDirectory() as tmp:
-        repo = Path(tmp) / "repo"
-        clone = subprocess.run(
-            ["git", "clone", "--quiet", entry["source_remote"], str(repo)],
-            capture_output=True, text=True,
-        )
-        if clone.returncode != 0:
-            print(f"clone failed: {clone.stderr.strip()}", file=sys.stderr)
-            return 2
-        subprocess.run(
-            ["git", "-C", str(repo), "checkout", "--quiet", entry["source_commit"]],
-            check=True, capture_output=True,
-        )
-        src = repo if entry.get("source_subdir", ".") == "." else repo / entry["source_subdir"]
-        shutil.copytree(src, target)
+        if entry.get("package_dir"):
+            if not reg.local_root:
+                print("error: package_dir installs require a local registry or a git-published package", file=sys.stderr)
+                return 2
+            src = Path(reg.resolve(entry["package_dir"]))
+            if not src.is_dir():
+                print(f"error: package missing at {src}", file=sys.stderr)
+                return 2
+            shutil.copytree(src, target)
+        else:
+            repo = Path(tmp) / "repo"
+            clone = subprocess.run(
+                ["git", "clone", "--quiet", entry["source_remote"], str(repo)],
+                capture_output=True, text=True,
+            )
+            if clone.returncode != 0:
+                print(f"clone failed: {clone.stderr.strip()}", file=sys.stderr)
+                return 2
+            subprocess.run(
+                ["git", "-C", str(repo), "checkout", "--quiet", entry["source_commit"]],
+                check=True, capture_output=True,
+            )
+            src = repo if entry.get("source_subdir", ".") == "." else repo / entry["source_subdir"]
+            shutil.copytree(src, target)
     lock_path = dest_root / "skillscan.lock"
     lock = json.loads(lock_path.read_text()) if lock_path.exists() else {}
     lock[entry["slug"]] = {
@@ -167,7 +291,10 @@ def cmd_install(args) -> int:
     lock_path.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n")
     caps = ", ".join(report["capabilities"]) or "(none)"
     print(f"installed:   {target}")
-    print(f"pinned at:   {entry['source_commit'][:12]} ({entry['source_remote']})")
+    if entry.get("package_dir"):
+        print(f"package:     {entry['package_dir']} (registry copy)")
+    else:
+        print(f"pinned at:   {entry['source_commit'][:12]} ({entry['source_remote']})")
     print(f"capabilities: {caps}")
     print(f"lock file:   {lock_path}")
     return 0
@@ -231,6 +358,20 @@ def main(argv=None) -> int:
     p_keys.add_argument("--dir", help="key directory (default: ~/.skillscan)")
     p_keys.set_defaults(func=cmd_keys)
 
+    p_registry = sub.add_parser("registry", help="manage registries")
+    p_registry_sub = p_registry.add_subparsers(dest="action", required=True)
+    p_registry_init = p_registry_sub.add_parser("init", help="initialize a private registry")
+    p_registry_init.add_argument("dir", help="directory to initialize")
+    p_registry_init.set_defaults(func=cmd_registry)
+    p_registry_list = p_registry_sub.add_parser("list", help="list configured registries")
+    p_registry_list.set_defaults(func=cmd_registry)
+
+    p_publish = sub.add_parser("publish", help="audit, sign, and publish a skill to a registry")
+    p_publish.add_argument("path", help="path to the skill directory")
+    p_publish.add_argument("--registry", default="./registry", help="registry dir or named registry (default: ./registry)")
+    p_publish.add_argument("--slug", help="registry slug (default: derived from the skill name)")
+    p_publish.set_defaults(func=cmd_publish)
+
     p_policy = sub.add_parser("policy", help="manage install policies")
     p_policy_sub = p_policy.add_subparsers(dest="action", required=True)
     p_policy_init = p_policy_sub.add_parser("init", help="write a starter policy.json")
@@ -250,7 +391,8 @@ def main(argv=None) -> int:
     p_install = sub.add_parser("install", help="verify, policy-check, and install a skill from the registry")
     p_install.add_argument("name", help="skill slug or name from the registry index")
     p_install.add_argument("--to", required=True, help="boss preset (openclaw|claude|opencode) or a directory path")
-    p_install.add_argument("--registry", default=registry.DEFAULT_REGISTRY, help="registry index URL or local dir")
+    p_install.add_argument("--from", dest="registry_name", help="named registry from skillscan.config.json")
+    p_install.add_argument("--registry", default=None, help="explicit registry index URL or local dir")
     p_install.add_argument("--policy", help="policy file (default: ./policy.json if present)")
     p_install.add_argument("--yes", action="store_true", help="skip the confirmation prompt")
     p_install.set_defaults(func=cmd_install)

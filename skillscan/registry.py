@@ -1,10 +1,41 @@
 import json
+import re
 import urllib.request
 from pathlib import Path
 
 DEFAULT_REGISTRY = (
     "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/docs/api/index.json"
 )
+
+CONFIG_PATHS = [Path("skillscan.config.json"), Path.home() / ".skillscan" / "config.json"]
+
+
+def slugify(name: str) -> str:
+    return re.sub(r"[^a-z0-9-]+", "-", (name or "").lower()).strip("-") or "skill"
+
+
+def load_config() -> dict:
+    for path in CONFIG_PATHS:
+        if path.exists():
+            try:
+                return json.loads(path.read_text())
+            except json.JSONDecodeError:
+                pass
+    return {}
+
+
+def resolve_registry(ref: str = None) -> str:
+    config = load_config()
+    registries = config.get("registries", {})
+    ref = ref or "default"
+    if ref in registries:
+        return registries[ref]
+    if ref == "default":
+        return DEFAULT_REGISTRY
+    if ref.startswith(("http://", "https://")) or Path(ref).exists():
+        return ref
+    known = ", ".join(sorted(registries)) or "(none configured)"
+    raise FileNotFoundError(f"unknown registry {ref!r}; configured: {known}")
 
 
 def _fetch_http(url: str) -> bytes:

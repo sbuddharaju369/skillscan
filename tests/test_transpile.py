@@ -53,6 +53,28 @@ class TestBuild(unittest.TestCase):
         config = json.loads((out / "mcp-config.json").read_text())
         self.assertIn("greeter", config["mcpServers"])
 
+    def test_mcp_annotations_from_capabilities(self):
+        manifest = json.loads(self.manifest_path.read_text())
+        manifest["capabilities"] = ["filesystem-write", "network"]
+        self.manifest_path.write_text(json.dumps(manifest, indent=2))
+        annotations = transpile.derive_annotations(manifest)
+        self.assertTrue(annotations["destructiveHint"])
+        self.assertFalse(annotations["readOnlyHint"])
+        self.assertTrue(annotations["openWorldHint"])
+        out = transpile.build(str(self.manifest_path), "mcp", str(self.root / "dist"))
+        server = (out / "server.py").read_text()
+        self.assertIn("destructiveHint", server)
+
+    def test_appintents_scaffold(self):
+        out = transpile.build(str(self.manifest_path), "appintents", str(self.root / "dist"))
+        swift_files = list(out.glob("*Intents.swift"))
+        self.assertEqual(len(swift_files), 1)
+        swift = swift_files[0].read_text()
+        self.assertIn("AppIntent", swift)
+        self.assertIn("SayHelloIntent", swift)
+        readme = (out / "README.md").read_text()
+        self.assertIn("Permission translation", readme)
+
     def test_build_rejects_unknown_target(self):
         with self.assertRaises(ValueError):
             transpile.build(str(self.manifest_path), "blackberry", str(self.root / "dist"))
