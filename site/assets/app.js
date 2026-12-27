@@ -235,9 +235,27 @@
   function starsCell(e) {
     var s = e.repo_stats;
     if (!s || s.stars == null) return '<span class="muted">—</span>';
-    return '<span class="stars" title="Live from the public GitHub API at build time"><b>★</b> ' +
-      Number(s.stars).toLocaleString() +
-      ' <span class="muted">· ' + Number(s.forks || 0).toLocaleString() + " forks</span></span>";
+    return '<div class="gh-stats" title="Live from the public GitHub API at build time">' +
+      '<div><b>★</b> ' + Number(s.stars).toLocaleString() + "</div>" +
+      '<div class="muted">' + Number(s.forks || 0).toLocaleString() + " forks</div></div>";
+  }
+
+  function showPopover(target, entry) {
+    var pop = $("popover");
+    var ownerRepo = entry.source_remote ? entry.source_remote.replace("https://github.com/", "") : "";
+    pop.innerHTML = '<div class="pop-title">' + esc(entry.name) +
+      (entry.version ? ' <span class="pop-ver">v' + esc(entry.version) + "</span>" : "") + "</div>" +
+      (entry.description ? "<p>" + esc(entry.description) + "</p>" : "<p><em>No description published.</em></p>") +
+      '<div class="pop-meta">' + esc(entry.type) + (ownerRepo ? " · " + esc(ownerRepo) : "") + "</div>";
+    pop.hidden = false;
+    var r = target.getBoundingClientRect();
+    var left = Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - 340);
+    pop.style.left = Math.max(8, left) + "px";
+    pop.style.top = (r.bottom + window.scrollY + 8) + "px";
+  }
+
+  function closePopover() {
+    $("popover").hidden = true;
   }
 
   function sourceUrl(e) {
@@ -274,12 +292,11 @@
 
     $("rows").innerHTML = slice.map(function (e) {
       var version = e.version
-        ? '<span class="skill-version">v' + esc(e.version) + "</span>"
-        : '<span class="skill-version none" title="This package publishes no version metadata">unversioned</span>';
-      var desc = e.description ? '<div class="skill-desc">' + esc(e.description) + "</div>" : "";
+        ? '<div class="pkg-version">v' + esc(e.version) + "</div>"
+        : '<div class="pkg-version none" title="This package publishes no version metadata">unversioned</div>';
       return '<tr data-slug="' + esc(e.slug) + '">' +
-        '<td class="cell-skill"><span class="skill-name">' + esc(e.name) + "</span>" + version +
-          '<span class="type-badge">' + esc(e.type) + "</span>" + desc + "</td>" +
+        '<td class="cell-skill"><div class="pkg-name" data-desc="' + esc(e.slug) +
+          '" title="Click for details">' + esc(e.name) + "</div>" + version + "</td>" +
         "<td>" + verdictBadge(e.verdict) + "</td>" +
         "<td>" + capsCell(e) + "</td>" +
         "<td>" + findingsCell(e.findings_counts) + "</td>" +
@@ -477,6 +494,13 @@
       update();
     });
     $("rows").addEventListener("click", function (ev) {
+      var desc = ev.target.closest("[data-desc]");
+      if (desc) {
+        ev.stopPropagation();
+        var de = ENTRIES.find(function (x) { return x.slug === desc.dataset.desc; });
+        if (de) showPopover(desc, de);
+        return;
+      }
       var view = ev.target.closest("[data-view]");
       var contest = ev.target.closest("[data-contest]");
       var source = ev.target.closest("[data-source]");
@@ -507,8 +531,15 @@
       if (ev.target.closest("[data-close]")) closeModal();
     });
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && !$("modal").hidden) closeModal();
+      if (ev.key === "Escape") {
+        closeModal();
+        closePopover();
+      }
     });
+    document.addEventListener("click", function (ev) {
+      if (!ev.target.closest("#popover") && !ev.target.closest("[data-desc]")) closePopover();
+    });
+    window.addEventListener("scroll", closePopover, { passive: true });
     $("copy-verify").addEventListener("click", function () {
       navigator.clipboard && navigator.clipboard.writeText($("verify-cmd").textContent);
       this.textContent = "Copied";

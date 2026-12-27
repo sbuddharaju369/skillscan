@@ -126,8 +126,8 @@
       "name": "@modelcontextprotocol/server-everything",
       "repo_stats": {
         "forks": 12094,
-        "open_issues": 14,
-        "stars": 93210
+        "open_issues": 15,
+        "stars": 93228
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/everything.skillscan.json",
       "rules_version": 3,
@@ -163,8 +163,8 @@
       "name": "mcp-server-fetch",
       "repo_stats": {
         "forks": 12094,
-        "open_issues": 14,
-        "stars": 93210
+        "open_issues": 15,
+        "stars": 93228
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/fetch.skillscan.json",
       "rules_version": 3,
@@ -200,8 +200,8 @@
       "name": "@modelcontextprotocol/server-filesystem",
       "repo_stats": {
         "forks": 12094,
-        "open_issues": 14,
-        "stars": 93210
+        "open_issues": 15,
+        "stars": 93228
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/filesystem.skillscan.json",
       "rules_version": 3,
@@ -236,8 +236,8 @@
       "name": "mcp-server-git",
       "repo_stats": {
         "forks": 12094,
-        "open_issues": 14,
-        "stars": 93210
+        "open_issues": 15,
+        "stars": 93228
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/git.skillscan.json",
       "rules_version": 3,
@@ -302,8 +302,8 @@
       "name": "@modelcontextprotocol/server-memory",
       "repo_stats": {
         "forks": 12094,
-        "open_issues": 14,
-        "stars": 93210
+        "open_issues": 15,
+        "stars": 93228
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/memory.skillscan.json",
       "rules_version": 3,
