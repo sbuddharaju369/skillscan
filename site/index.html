@@ -7,7 +7,7 @@
 <meta name="description" content="Independent, reproducible, signed security labels for agent skills, plugins, and MCP servers. Every verdict is derived from code and reproducible from a pinned commit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oxygen:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Oxygen:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -86,11 +86,6 @@
           <option value="findings">Sort: findings</option>
           <option value="caps">Sort: capabilities</option>
         </select>
-        <select id="page-size" aria-label="Rows per page">
-          <option value="10">10 / page</option>
-          <option value="25">25 / page</option>
-          <option value="50">50 / page</option>
-        </select>
       </div>
       <div class="controls-row">
         <div id="verdict-chips" class="chips" role="group" aria-label="Verdict filter"></div>
@@ -139,7 +134,7 @@
       <p><strong>skillscan</strong> — labels are informational and reproducible; verify before trusting.
       Not affiliated with any listed project. Engagement signals (stars, forks, issues) are sourced live
       from the public GitHub API; this registry runs no telemetry of its own.</p>
-      <p class="muted" id="footer-meta"></p>
+      <p class="muted" id="footer-meta" title="The corpus revision is the content hash of every signed report in the registry — change any label and this identifier changes. Use it to cite an exact audit snapshot."></p>
     </div>
     <div class="footer-links">
       <a href="https://github.com/sbuddharaju369/skillscan/blob/main/DISCLOSURE.md">Disclosure policy</a>

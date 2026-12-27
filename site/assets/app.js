@@ -167,7 +167,6 @@
     $("q").value = state.q;
     $("type").value = state.type;
     $("sort").value = state.sort;
-    $("page-size").value = String(state.pageSize);
     $("min-stars").value = state.minStars;
     $("declared-only").checked = state.declaredOnly;
     renderChips();
@@ -268,16 +267,17 @@
     if (state.page > totalPages) state.page = totalPages;
     var slice = rows.slice((state.page - 1) * state.pageSize, state.page * state.pageSize);
 
-    $("table-info").textContent =
-      rows.length + " of " + ENTRIES.length + " packages · page " + state.page + " of " + totalPages +
-      " · corpus " + (window.__index ? window.__index.corpus_revision.slice(7, 19) + "…" : "");
+    var start = rows.length ? (state.page - 1) * state.pageSize + 1 : 0;
+    var end = Math.min(state.page * state.pageSize, rows.length);
+    $("table-info").textContent = "Showing " + start + "–" + end + " of " + rows.length +
+      " packages" + (totalPages > 1 ? " · page " + state.page + " of " + totalPages : "");
 
     $("rows").innerHTML = slice.map(function (e) {
       var version = e.version
         ? '<span class="skill-version">v' + esc(e.version) + "</span>"
         : '<span class="skill-version none" title="This package publishes no version metadata">unversioned</span>';
       var desc = e.description ? '<div class="skill-desc">' + esc(e.description) + "</div>" : "";
-      return '<tr data-slug="' + esc(e.slug) + '" tabindex="0" role="button" aria-label="View report for ' + esc(e.name) + '">' +
+      return '<tr data-slug="' + esc(e.slug) + '">' +
         '<td class="cell-skill"><span class="skill-name">' + esc(e.name) + "</span>" + version +
           '<span class="type-badge">' + esc(e.type) + "</span>" + desc + "</td>" +
         "<td>" + verdictBadge(e.verdict) + "</td>" +
@@ -299,21 +299,28 @@
   }
 
   function renderPager(total, totalPages) {
-    var el = $("pager");
-    if (totalPages <= 1) { el.innerHTML = ""; return; }
+    var start = total ? (state.page - 1) * state.pageSize + 1 : 0;
+    var end = Math.min(state.page * state.pageSize, total);
+    var bar = '<span class="pager-info">Showing ' + start + "–" + end + " of " + total + " packages</span>";
+    bar += '<span class="pager-size">Per page <select id="page-size" aria-label="Rows per page">' +
+      [10, 25, 50].map(function (n) {
+        return '<option value="' + n + '"' + (n === state.pageSize ? " selected" : "") + ">" + n + "</option>";
+      }).join("") + "</select></span>";
     var pages = [];
     var from = Math.max(1, state.page - 2), to = Math.min(totalPages, state.page + 2);
     for (var i = from; i <= to; i++) pages.push(i);
-    var html = '<button data-page="1"' + (state.page === 1 ? " disabled" : "") + ">«</button>";
-    html += '<button data-page="' + (state.page - 1) + '"' + (state.page === 1 ? " disabled" : "") + ">‹</button>";
-    if (from > 1) html += "<button disabled>…</button>";
+    bar += '<span class="pager-group">';
+    bar += '<button data-page="1"' + (state.page === 1 ? " disabled" : "") + ' title="First page">«</button>';
+    bar += '<button data-page="' + (state.page - 1) + '"' + (state.page === 1 ? " disabled" : "") + ' title="Previous page">‹</button>';
+    if (from > 1) bar += "<button disabled>…</button>";
     pages.forEach(function (p) {
-      html += '<button data-page="' + p + '"' + (p === state.page ? ' class="cur"' : "") + ">" + p + "</button>";
+      bar += '<button data-page="' + p + '"' + (p === state.page ? ' class="cur"' : "") + ">" + p + "</button>";
     });
-    if (to < totalPages) html += '<button disabled>…</button>';
-    html += '<button data-page="' + (state.page + 1) + '"' + (state.page === totalPages ? " disabled" : "") + ">›</button>";
-    html += '<button data-page="' + totalPages + '"' + (state.page === totalPages ? " disabled" : "") + ">»</button>";
-    el.innerHTML = html;
+    if (to < totalPages) bar += "<button disabled>…</button>";
+    bar += '<button data-page="' + (state.page + 1) + '"' + (state.page === totalPages ? " disabled" : "") + ' title="Next page">›</button>';
+    bar += '<button data-page="' + totalPages + '"' + (state.page === totalPages ? " disabled" : "") + ' title="Last page">»</button>';
+    bar += "</span>";
+    $("pager").innerHTML = bar;
   }
 
   function shortVal(v) {
@@ -429,7 +436,6 @@
     $("q").addEventListener("input", function () { state.q = this.value; state.page = 1; update(); });
     $("type").addEventListener("change", function () { state.type = this.value; state.page = 1; update(); });
     $("sort").addEventListener("change", function () { state.sort = this.value; state.page = 1; update(); });
-    $("page-size").addEventListener("change", function () { state.pageSize = parseInt(this.value, 10); state.page = 1; update(); });
     $("min-stars").addEventListener("input", function () { state.minStars = parseInt(this.value, 10) || 0; state.page = 1; update(); });
     $("declared-only").addEventListener("change", function () { state.declaredOnly = this.checked; state.page = 1; update(); });
     $("reset").addEventListener("click", function () {
@@ -464,6 +470,12 @@
       var y = $("corpus").getBoundingClientRect().top + window.scrollY - 70;
       window.scrollTo({ top: y, behavior: "smooth" });
     });
+    $("pager").addEventListener("change", function (ev) {
+      if (ev.target.id !== "page-size") return;
+      state.pageSize = parseInt(ev.target.value, 10);
+      state.page = 1;
+      update();
+    });
     $("rows").addEventListener("click", function (ev) {
       var view = ev.target.closest("[data-view]");
       var contest = ev.target.closest("[data-contest]");
@@ -479,13 +491,6 @@
         return;
       }
       if (view) { openModal(view.dataset.view); return; }
-      var tr = ev.target.closest("tr[data-slug]");
-      if (tr) openModal(tr.dataset.slug);
-    });
-    $("rows").addEventListener("keydown", function (ev) {
-      if (ev.key !== "Enter") return;
-      var tr = ev.target.closest("tr[data-slug]");
-      if (tr) { ev.preventDefault(); openModal(tr.dataset.slug); }
     });
     $("expand-all").addEventListener("click", function () {
       var tree = $("json-tree");
@@ -536,7 +541,7 @@
     renderTable();
     var idx = window.__index || {};
     var meta = [];
-    if (idx.corpus_revision) meta.push("corpus " + idx.corpus_revision.slice(0, 19) + "…");
+    if (idx.corpus_revision) meta.push("corpus revision " + idx.corpus_revision);
     if (idx.key_id) meta.push("signing key " + idx.key_id);
     var build = document.body.getAttribute("data-build");
     if (build) meta.push("site build " + build);

@@ -12,7 +12,7 @@
   --fail: #dc2626;
   --high: #ea580c;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-ui: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --font-display: "Oxygen", "Inter", -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -36,7 +36,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 15px/1.55 var(--font-ui);
+  font: 14.5px/1.55 var(--font-ui);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -163,12 +163,12 @@ select, .minstars input {
   font-weight: 600;
 }
 .table td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
-.table tbody tr { cursor: pointer; transition: background 0.12s; }
-.table tbody tr:hover, .table tbody tr:focus-visible { background: var(--accent-soft); outline: none; }
+.table tbody tr { transition: background 0.12s; }
+.table tbody tr:hover { background: var(--accent-soft); }
 .table tbody tr:last-child td { border-bottom: 0; }
-.th-actions { width: 180px; }
+.th-actions { width: 235px; }
 
-.th-findings .fh { display: inline-grid; grid-template-columns: repeat(3, 30px); gap: 2px; margin-left: 8px; vertical-align: middle; }
+.th-findings .fh { display: grid; grid-template-columns: repeat(3, 30px); gap: 2px; margin-top: 5px; }
 .th-findings .fh span { text-align: center; font-size: 10px; border-radius: 4px; padding: 1px 0; font-family: var(--font-mono); }
 .fh-c { background: color-mix(in srgb, var(--fail) 16%, transparent); color: var(--fail); }
 .fh-h { background: color-mix(in srgb, var(--high) 16%, transparent); color: var(--high); }
@@ -215,17 +215,25 @@ select, .minstars input {
 
 .stars { font-variant-numeric: tabular-nums; white-space: nowrap; cursor: help; }
 .stars b { color: var(--warn); }
-.row-actions { display: flex; gap: 6px; white-space: nowrap; }
+.row-actions { display: flex; gap: 5px; white-space: nowrap; }
 .row-btn {
-  font-size: 12.5px; border: 1px solid var(--border); background: var(--card); color: var(--text);
-  border-radius: 6px; padding: 3px 9px; cursor: pointer; transition: all 0.12s;
+  font-size: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text);
+  border-radius: 6px; padding: 3px 8px; cursor: pointer; transition: all 0.12s;
 }
 .row-btn:hover { border-color: var(--accent); color: var(--accent); }
 .row-btn.contest { color: var(--warn); }
 .row-btn.contest:hover { border-color: var(--warn); }
 
 .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
-.pager { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 14px; flex-wrap: wrap; }
+.pager {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 14px 16px; flex-wrap: wrap; border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.pager-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pager-info { color: var(--muted); font-variant-numeric: tabular-nums; }
+.pager-size { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.pager-size select { padding: 5px 8px; }
 .pager button {
   min-width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
   background: var(--card); color: var(--text); cursor: pointer; font-size: 13.5px; transition: all 0.12s;
