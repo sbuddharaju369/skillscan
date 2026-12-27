@@ -110,6 +110,25 @@ capabilities, per-finding evidence (file:line + snippet), a canonical
 `sha256` digest over the report body, and the verdict. The signature is a
 detached Ed25519 signature over the report file.
 
+## CI integration (GitHub Action)
+
+One step in any skill repo's workflow audits every push and gates the
+build on the label:
+
+```yaml
+- uses: sbuddharaju369/skillscan/.github/actions/audit@main
+  with:
+    path: .            # skill directory or SKILL.md
+    fail-on: fail      # fail | warn | never
+    policy: ""         # optional policy file to gate like an install
+```
+
+The step outputs the `verdict`, writes `skillscan.label.json` into the
+workspace (upload it as an artifact or commit it), and fails the job when
+the verdict crosses your threshold. Add the standard workflow badge to
+your README and your skill's label updates itself on every push. The
+action is self-tested in this repo's CI on every change.
+
 ## Registry, policy engine, and install
 
 The published corpus *is* the registry — a static, signed, reproducible feed:

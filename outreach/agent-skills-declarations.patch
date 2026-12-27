@@ -1,0 +1,40 @@
+--- a/skills/autoreview/SKILL.md
++++ b/skills/autoreview/SKILL.md
+@@ -1,6 +1,7 @@
+ ---
+ name: autoreview
+ description: "Structured code review when explicitly requested, preferring OpenAI/Codex before Claude."
++capabilities: [auth, filesystem-write, secrets, shell]
+ ---
+ 
+ # Auto Review
+--- a/skills/beam/SKILL.md
++++ b/skills/beam/SKILL.md
+@@ -1,6 +1,7 @@
+ ---
+ name: beam
+ description: "Share a redacted coding session or hand its logical conversation to an authenticated OpenClaw Gateway."
++capabilities: [shell]
+ ---
+ 
+ # Beam
+--- a/skills/session-viewer/SKILL.md
++++ b/skills/session-viewer/SKILL.md
+@@ -1,6 +1,7 @@
+ ---
+ name: session-viewer
+ description: "Render Codex, Claude Code, OpenClaw, or Pi session JSONL transcripts as a searchable, shareable single-file HTML viewer."
++capabilities: [filesystem-write, network, shell]
+ ---
+ 
+ # Session Viewer
+--- a/skills/team-handoff/SKILL.md
++++ b/skills/team-handoff/SKILL.md
+@@ -1,6 +1,7 @@
+ ---
+ name: team-handoff
+ description: "Hand local work to a shared OpenClaw Gateway: start a worktree session there as yourself in one request, seeded with a handoff, and get the session URL back."
++capabilities: [network, secrets]
+ ---
+ 
+ # Team Handoff

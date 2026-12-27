@@ -5,7 +5,7 @@
     "shell": 1
   },
   "declared_capabilities": [],
-  "digest": "sha256:8fc46b09da66941d78aafa785456ab95d6d4d1146ef0e73027e5fc54e5717fda",
+  "digest": "sha256:8b8bde82cef9dcffeb73ad14d058f953fca17947a9a384fb2c06efa8399579ff",
   "engine": "skillscan 0.1.0",
   "files_scanned": 16,
   "findings": [
@@ -94,7 +94,7 @@
       "snippet": ""
     }
   ],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "\"Render Codex, Claude Code, OpenClaw, or Pi session JSONL transcripts as a searchable, shareable single-file HTML viewer.\"",

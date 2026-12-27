@@ -79,6 +79,22 @@ class TestAnalyzer(unittest.TestCase):
         self.assertTrue(criticals)
         self.assertEqual(analyzer.verdict(analysis["findings"]), "FAIL")
 
+    def test_verdict_ignores_test_findings(self):
+        findings = [
+            {
+                "severity": "high",
+                "in_tests": True,
+                "capability": "secrets",
+                "message": "reads/handles credentials or secrets",
+                "file": "fixture.test.ts",
+                "line": 7,
+                "snippet": "",
+            }
+        ]
+        self.assertEqual(analyzer.verdict(findings), "PASS")
+        findings[0]["in_tests"] = False
+        self.assertEqual(analyzer.verdict(findings), "WARN")
+
     def test_benign_skill_passes(self):
         load_result = loader.load(str(BENIGN))
         analysis = analyzer.analyze(str(BENIGN), load_result)

@@ -1,0 +1,36 @@
+name: action-selftest
+
+on:
+  push:
+    paths:
+      - ".github/actions/audit/**"
+      - ".github/workflows/action-selftest.yml"
+      - "skillscan/**"
+      - "tests/fixtures/**"
+  workflow_dispatch:
+
+jobs:
+  benign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/audit
+        id: audit
+        with:
+          path: tests/fixtures/benign_skill
+      - name: Assert PASS
+        run: test "${{ steps.audit.outputs.verdict }}" = "PASS"
+
+  suspicious:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/audit
+        id: audit
+        with:
+          path: tests/fixtures/sample_skill
+          fail-on: never
+      - name: Assert FAIL verdict without failing the job
+        run: test "${{ steps.audit.outputs.verdict }}" = "FAIL"
+      - name: Label artifact check
+        run: test -f skillscan.label.json

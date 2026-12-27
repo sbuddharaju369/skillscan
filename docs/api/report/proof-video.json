@@ -1,11 +1,11 @@
 {
   "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:5f3d1f1853960f692658308b1f393f81a02d3daa3b36a4df9f09f297b7c44994",
+  "digest": "sha256:d303142811087289f50699180a31977e96e4cb8244c4a5237f1e2fdf60a91b57",
   "engine": "skillscan 0.1.0",
   "files_scanned": 5,
   "findings": [],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "Annotate measured screenshots and render captioned PR videos from web or native captures.",

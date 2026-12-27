@@ -1,11 +1,11 @@
 {
   "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:cf7b3b0d7dea83543f3677581e19416cf5e797e305db520b497cf4d2e22a1a6c",
+  "digest": "sha256:0b103cc813556b3f0223b4f9faca66a3602cba0679b7029d0a6a1dad9e9971b7",
   "engine": "skillscan 0.1.0",
   "files_scanned": 6,
   "findings": [],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "\"Crabbox/Testbox remote proof: portable provider routing, untrusted isolation, Linux/macOS/Windows/WSL2, live E2E, diagnostics, cleanup.\"",

@@ -3,7 +3,7 @@
     "shell": 4
   },
   "declared_capabilities": [],
-  "digest": "sha256:35b47e229048533e3e0a53bb5c33b4b0de3ba63140b2d5682525b7a0b64e7e12",
+  "digest": "sha256:c7ac02a48bc14ee4680ff07051ebddfcc1da1c3751e07299c91890380e599609",
   "engine": "skillscan 0.1.0",
   "files_scanned": 12,
   "findings": [
@@ -76,7 +76,7 @@
       "snippet": ""
     }
   ],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "\"Share a redacted coding session or hand its logical conversation to an authenticated OpenClaw Gateway.\"",

@@ -113,7 +113,7 @@ def analyze(root: str, load_result: dict) -> dict:
 
 
 def verdict(findings: list) -> str:
-    severities = {f["severity"] for f in findings}
+    severities = {f["severity"] for f in findings if not f.get("in_tests")}
     if "critical" in severities:
         return "FAIL"
     if severities & {"high", "medium", "low"}:

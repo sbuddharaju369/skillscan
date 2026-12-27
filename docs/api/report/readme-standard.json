@@ -1,11 +1,11 @@
 {
   "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:36c22b326284644db5b180cd1f91c758340c7de71c0bd930cd402ac1e05b7a4f",
+  "digest": "sha256:a022f7abd76a1e025332a413c0bf00d0fb2807852d827939d47dd5c2cfba456d",
   "engine": "skillscan 0.1.0",
   "files_scanned": 1,
   "findings": [],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "\"House README standard: structure, badge row, tone, per-archetype templates, and verification gates for steipete/openclaw repos.\"",

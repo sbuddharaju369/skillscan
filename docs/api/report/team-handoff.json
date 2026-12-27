@@ -4,7 +4,7 @@
     "secrets": 1
   },
   "declared_capabilities": [],
-  "digest": "sha256:3815783abe1fef8794ca8403cc39fc5c088a378a97d2cf32313ee4182f1b9cf9",
+  "digest": "sha256:e2e295765d5717693c2877242719436f0217aa85ff6ebcc23043d58074452193",
   "engine": "skillscan 0.1.0",
   "files_scanned": 2,
   "findings": [
@@ -53,7 +53,7 @@
       "snippet": ""
     }
   ],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "\"Hand local work to a shared OpenClaw Gateway: start a worktree session there as yourself in one request, seeded with a handoff, and get the session URL back.\"",

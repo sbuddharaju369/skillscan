@@ -1,0 +1,56 @@
+name: "skillscan audit"
+description: "Audit an agent skill / MCP server in CI and gate the build on its signed nutrition label"
+inputs:
+  path:
+    description: "Path to the skill directory (or SKILL.md), relative to the workspace"
+    default: "."
+  policy:
+    description: "Optional policy file (deny/allow capability lists) to gate like an install would"
+    default: ""
+  fail-on:
+    description: "Fail the job on this verdict or worse: fail | warn | never"
+    default: "fail"
+outputs:
+  verdict:
+    description: "Audit verdict: PASS, WARN, or FAIL"
+    value: ${{ steps.audit.outputs.verdict }}
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Audit skill
+      id: audit
+      shell: bash
+      run: |
+        git clone --depth 1 https://github.com/sbuddharaju369/skillscan "$RUNNER_TEMP/skillscan"
+        SKILL_PATH="${GITHUB_WORKSPACE%/}/${{ inputs.path }}"
+        LABEL="$RUNNER_TEMP/label.skillscan.json"
+        cd "$RUNNER_TEMP/skillscan"
+        code=0
+        python3 -m skillscan audit "$SKILL_PATH" --out "$LABEL" || code=$?
+        case "$code" in
+          0) verdict=PASS ;;
+          1) verdict=WARN ;;
+          2) verdict=FAIL ;;
+          *) echo "skillscan audit failed with exit code $code"; verdict=ERROR ;;
+        esac
+        echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+        cp "$LABEL" "$GITHUB_WORKSPACE/skillscan.label.json"
+        if [ "$verdict" = "ERROR" ]; then exit 2; fi
+        threshold="${{ inputs.fail-on }}"
+        case "$threshold" in
+          fail)
+            [ "$verdict" = "FAIL" ] && exit 2 ;;
+          warn)
+            { [ "$verdict" = "FAIL" ] || [ "$verdict" = "WARN" ]; } && exit 2 ;;
+          never) ;;
+          *)
+            echo "invalid fail-on value: $threshold" ; exit 2 ;;
+        esac
+        if [ -n "${{ inputs.policy }}" ]; then
+          python3 -m skillscan check "$LABEL" --policy "${GITHUB_WORKSPACE%/}/${{ inputs.policy }}" || exit 2
+        fi

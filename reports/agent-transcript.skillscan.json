@@ -1,7 +1,7 @@
 {
   "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:e2da1b5c8e86a8664866bfcafd4c1527c784bbece575374480b8d912196dd8c1",
+  "digest": "sha256:8e462635187fc75b6da8ef221c5d9141ace3df33452c01e1c43a813e0fabb100",
   "engine": "skillscan 0.1.0",
   "files_scanned": 3,
   "findings": [
@@ -16,7 +16,7 @@
       "snippet": "text: \"Use /Users/ahmed/project, email person@example.com, and header Bearer abcdefghijklmnopqrstuvwxyz123456.\","
     }
   ],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "\"Requested GitHub PR/issue agent transcripts: redact, trim, preview, and insert safely.\"",
@@ -28,5 +28,5 @@
   "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [],
-  "verdict": "WARN"
+  "verdict": "PASS"
 }

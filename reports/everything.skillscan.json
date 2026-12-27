@@ -4,7 +4,7 @@
     "secrets": 2
   },
   "declared_capabilities": [],
-  "digest": "sha256:0b4a55f0821ef2bd9398ed72ed57976b4b6b8af844ad56ba7c3542fa85c882d1",
+  "digest": "sha256:1b36fe05df9462e87d6300cb5ca91d2be0ab76661e8638a6043cc6a9d8e5a3dd",
   "engine": "skillscan 0.1.0",
   "files_scanned": 120,
   "findings": [
@@ -333,7 +333,7 @@
       "snippet": ""
     }
   ],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "MCP server that exercises all the features of the MCP protocol",

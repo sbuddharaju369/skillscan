@@ -3,7 +3,7 @@
     "network": 1
   },
   "declared_capabilities": [],
-  "digest": "sha256:d09391efc367cfe2fd479a820a4a4760270b5c3f047662ba518484cf83add665",
+  "digest": "sha256:457760b2062b185beeec536497cef3656d58f7c0494739ae4249cbc12d3f6e9b",
   "engine": "skillscan 0.1.0",
   "files_scanned": 23,
   "findings": [
@@ -46,7 +46,7 @@
       "snippet": ""
     }
   ],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "MCP server for sequential thinking and problem solving",

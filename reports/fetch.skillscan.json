@@ -5,7 +5,7 @@
     "shell": 18
   },
   "declared_capabilities": [],
-  "digest": "sha256:5e2da414ad57cdbb9ba1960f0400ef6a14f8591e2bb25606884b5d79aafe5907",
+  "digest": "sha256:4eb1e49f6a0855bc7eb8a0376febedf4c07000d15986e4d29de8a8f069b65756",
   "engine": "skillscan 0.1.0",
   "files_scanned": 48,
   "findings": [
@@ -454,7 +454,7 @@
       "snippet": ""
     }
   ],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "A Model Context Protocol server providing tools to fetch and convert web content for usage by LLMs",

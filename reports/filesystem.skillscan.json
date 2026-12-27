@@ -4,7 +4,7 @@
     "network": 2
   },
   "declared_capabilities": [],
-  "digest": "sha256:e898c7ce298a7dcbcae6ec8af9ddb5d0b5d290311c80821e3aea547dea72e913",
+  "digest": "sha256:cadb44bdc4707150d50661ed7de6ac8cf39af38fee53a3de0bc71ec90343e7bb",
   "engine": "skillscan 0.1.0",
   "files_scanned": 85,
   "findings": [
@@ -625,7 +625,7 @@
       "snippet": ""
     }
   ],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "MCP server for filesystem access",

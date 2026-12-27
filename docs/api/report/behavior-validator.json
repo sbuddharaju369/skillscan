@@ -1,11 +1,11 @@
 {
   "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:a6f3f0fb21de4aef0f691fd4346fb8f195380f29ae914f525ba6054613c43803",
+  "digest": "sha256:6179f70a2e262c692dac305591d025d8c74a13a808e4bb1f7300937809d5bef0",
   "engine": "skillscan 0.1.0",
   "files_scanned": 4,
   "findings": [],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "\"Source-blind user behavior validation against a prewritten contract for apps, CLIs, APIs, and generated artifacts.\"",

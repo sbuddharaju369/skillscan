@@ -9,6 +9,24 @@ Reports are stamped with `engine` and `rules_version` so any label can be
 traced to the exact rule set that produced it, and re-verified by re-running
 the same engine against the pinned `source_commit`.
 
+## Rules v4 — 2026-12-26 (verdict excludes test-file findings)
+
+**Evidence found while preparing upstream declaration PRs:** `beam`, after
+declaring its real capability (`shell`), still audited WARN — the verdict
+was held up by a **fake Bearer token inside a test fixture**
+(`typescript-sensitive-literals.ts`), demoted to medium but still counted.
+Test findings were always meant to be *visible, never verdict-driving*;
+the demotion changed their severity but not their influence.
+
+- **Change:** `verdict()` now computes from non-test findings only.
+  Test-file findings remain in the report at demoted severity, tagged
+  `[in tests]` — evidence preserved, verdict honest.
+- **Effect on the corpus:** verdicts unchanged (existing WARNs/FAILs are
+  all driven by runtime findings); the improvement shows *after
+  declaration* — a skill whose only noise was test fixtures now audits
+  PASS when it declares its real capabilities. The point of the label is
+  to reward honest manifests; it must actually do so.
+
 ## Rules v3 — 2026-12-26 (verdict semantics redesign)
 
 **Motivating critique (external review):** "All failures so far are skills

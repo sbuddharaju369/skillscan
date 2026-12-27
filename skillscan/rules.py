@@ -1,6 +1,6 @@
 import re
 
-RULES_VERSION = 3
+RULES_VERSION = 4
 
 CODE_SUFFIXES = {".py", ".js", ".ts", ".jsx", ".tsx", ".mjs", ".cjs", ".sh", ".bash", ".rb", ".go"}
 DOC_SUFFIXES = {".md", ".txt", ".rst"}
@@ -102,6 +102,8 @@ COMBINATION_RULES = [
 CAPABILITY_ORDER = ["network", "shell", "filesystem-write", "auth", "secrets", "eval"]
 
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+
+VERDICT_EXCLUDES_TESTS = True
 
 
 def rules_for(suffix: str) -> list:

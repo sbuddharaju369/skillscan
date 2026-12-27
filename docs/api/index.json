@@ -1,5 +1,5 @@
 {
-  "corpus_revision": "sha256:2616d054bdbcfc01ca3eb48d253cf4165eaf147a2e42fa97bff7b9ed73d59552",
+  "corpus_revision": "sha256:953cdb89da7881ab7b02f57e94fc6603e66a4ec637dfaa9132d9a59426e2739e",
   "key_id": "sha256:2f5107ac95bae9412dcd208c890bbd15",
   "key_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/keys/signing-key.pub.pem",
   "registry": "skillscan",
@@ -9,7 +9,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "\"Requested GitHub PR/issue agent transcripts: redact, trim, preview, and insert safely.\"",
-      "digest": "sha256:e2da1b5c8e86a8664866bfcafd4c1527c784bbece575374480b8d912196dd8c1",
+      "digest": "sha256:8e462635187fc75b6da8ef221c5d9141ace3df33452c01e1c43a813e0fabb100",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -23,7 +23,7 @@
         "stars": 1142
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/agent-transcript.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/agent-transcript.skillscan.json.sig",
       "slug": "agent-transcript",
       "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
@@ -31,7 +31,7 @@
       "source_subdir": "skills/agent-transcript",
       "type": "skill",
       "undeclared_capabilities": [],
-      "verdict": "WARN",
+      "verdict": "PASS",
       "version": ""
     },
     {
@@ -44,7 +44,7 @@
       },
       "declared_capabilities": [],
       "description": "\"Structured code review when explicitly requested, preferring OpenAI/Codex before Claude.\"",
-      "digest": "sha256:6b7619bbcb1fd7d47e4fad2c7b8506273b8d7e92c6b5c5accc123993e54687d2",
+      "digest": "sha256:17e3e6969b84af2069655a08a3f3981ec7b7651882d8620af952ead9100c35a1",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -58,7 +58,7 @@
         "stars": 1142
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/autoreview.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/autoreview.skillscan.json.sig",
       "slug": "autoreview",
       "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
@@ -81,7 +81,7 @@
       },
       "declared_capabilities": [],
       "description": "\"Share a redacted coding session or hand its logical conversation to an authenticated OpenClaw Gateway.\"",
-      "digest": "sha256:35b47e229048533e3e0a53bb5c33b4b0de3ba63140b2d5682525b7a0b64e7e12",
+      "digest": "sha256:c7ac02a48bc14ee4680ff07051ebddfcc1da1c3751e07299c91890380e599609",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -95,7 +95,7 @@
         "stars": 1142
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/beam.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/beam.skillscan.json.sig",
       "slug": "beam",
       "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
@@ -113,7 +113,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "\"Source-blind user behavior validation against a prewritten contract for apps, CLIs, APIs, and generated artifacts.\"",
-      "digest": "sha256:a6f3f0fb21de4aef0f691fd4346fb8f195380f29ae914f525ba6054613c43803",
+      "digest": "sha256:6179f70a2e262c692dac305591d025d8c74a13a808e4bb1f7300937809d5bef0",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -127,7 +127,7 @@
         "stars": 1142
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/behavior-validator.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/behavior-validator.skillscan.json.sig",
       "slug": "behavior-validator",
       "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
@@ -143,7 +143,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "\"Crabbox/Testbox remote proof: portable provider routing, untrusted isolation, Linux/macOS/Windows/WSL2, live E2E, diagnostics, cleanup.\"",
-      "digest": "sha256:cf7b3b0d7dea83543f3677581e19416cf5e797e305db520b497cf4d2e22a1a6c",
+      "digest": "sha256:0b103cc813556b3f0223b4f9faca66a3602cba0679b7029d0a6a1dad9e9971b7",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -157,7 +157,7 @@
         "stars": 1142
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/crabbox.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/crabbox.skillscan.json.sig",
       "slug": "crabbox",
       "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
@@ -176,7 +176,7 @@
       },
       "declared_capabilities": [],
       "description": "MCP server that exercises all the features of the MCP protocol",
-      "digest": "sha256:0b4a55f0821ef2bd9398ed72ed57976b4b6b8af844ad56ba7c3542fa85c882d1",
+      "digest": "sha256:1b36fe05df9462e87d6300cb5ca91d2be0ab76661e8638a6043cc6a9d8e5a3dd",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 1,
@@ -185,12 +185,12 @@
       },
       "name": "@modelcontextprotocol/server-everything",
       "repo_stats": {
-        "forks": 12094,
-        "open_issues": 15,
-        "stars": 93229
+        "forks": 12095,
+        "open_issues": 16,
+        "stars": 93232
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/everything.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/everything.skillscan.json.sig",
       "slug": "everything",
       "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
@@ -213,7 +213,7 @@
       },
       "declared_capabilities": [],
       "description": "A Model Context Protocol server providing tools to fetch and convert web content for usage by LLMs",
-      "digest": "sha256:5e2da414ad57cdbb9ba1960f0400ef6a14f8591e2bb25606884b5d79aafe5907",
+      "digest": "sha256:4eb1e49f6a0855bc7eb8a0376febedf4c07000d15986e4d29de8a8f069b65756",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -222,12 +222,12 @@
       },
       "name": "mcp-server-fetch",
       "repo_stats": {
-        "forks": 12094,
-        "open_issues": 15,
-        "stars": 93229
+        "forks": 12095,
+        "open_issues": 16,
+        "stars": 93232
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/fetch.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/fetch.skillscan.json.sig",
       "slug": "fetch",
       "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
@@ -250,7 +250,7 @@
       },
       "declared_capabilities": [],
       "description": "MCP server for filesystem access",
-      "digest": "sha256:e898c7ce298a7dcbcae6ec8af9ddb5d0b5d290311c80821e3aea547dea72e913",
+      "digest": "sha256:cadb44bdc4707150d50661ed7de6ac8cf39af38fee53a3de0bc71ec90343e7bb",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -259,12 +259,12 @@
       },
       "name": "@modelcontextprotocol/server-filesystem",
       "repo_stats": {
-        "forks": 12094,
-        "open_issues": 15,
-        "stars": 93229
+        "forks": 12095,
+        "open_issues": 16,
+        "stars": 93232
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/filesystem.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/filesystem.skillscan.json.sig",
       "slug": "filesystem",
       "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
@@ -286,7 +286,7 @@
       },
       "declared_capabilities": [],
       "description": "A Model Context Protocol server providing tools to read, search, and manipulate Git repositories programmatically via LLMs",
-      "digest": "sha256:5d710319b3f507ecbe4ca313f072fb4a1686b6f503d9c7b142c47e18f2ed164e",
+      "digest": "sha256:ce950a52b11f96eace5a9c48b1e7362017dc6785f1992950a810bebae11469f9",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -295,12 +295,12 @@
       },
       "name": "mcp-server-git",
       "repo_stats": {
-        "forks": 12094,
-        "open_issues": 15,
-        "stars": 93229
+        "forks": 12095,
+        "open_issues": 16,
+        "stars": 93232
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/git.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/git.skillscan.json.sig",
       "slug": "git",
       "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
@@ -319,7 +319,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "\"Clipboard-ready handoff prompt for another agent to investigate or continue a task.\"",
-      "digest": "sha256:6cdc2d5d682dd19a60a9eeacb9687c6e136ee1d5786fbdef183feb91f76dffb3",
+      "digest": "sha256:826dd82710e3b0d55f0afd7a3302628db491ed258f12601524c01d70b6d212aa",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -333,7 +333,7 @@
         "stars": 1142
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/handoff.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/handoff.skillscan.json.sig",
       "slug": "handoff",
       "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
@@ -352,7 +352,7 @@
       },
       "declared_capabilities": [],
       "description": "MCP server for enabling memory for Claude through a knowledge graph",
-      "digest": "sha256:035672ab9c59a3a37954875063a39c09cd85c3ce796abde88c56cde33f7a40d7",
+      "digest": "sha256:1b81758ab965df9adcfc8059359ac573aa220937c057dc80d96acdbe45ee7a4e",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -361,12 +361,12 @@
       },
       "name": "@modelcontextprotocol/server-memory",
       "repo_stats": {
-        "forks": 12094,
-        "open_issues": 15,
-        "stars": 93229
+        "forks": 12095,
+        "open_issues": 16,
+        "stars": 93232
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/memory.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/memory.skillscan.json.sig",
       "slug": "memory",
       "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
@@ -385,7 +385,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "Annotate measured screenshots and render captioned PR videos from web or native captures.",
-      "digest": "sha256:5f3d1f1853960f692658308b1f393f81a02d3daa3b36a4df9f09f297b7c44994",
+      "digest": "sha256:d303142811087289f50699180a31977e96e4cb8244c4a5237f1e2fdf60a91b57",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -399,7 +399,7 @@
         "stars": 1142
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/proof-video.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/proof-video.skillscan.json.sig",
       "slug": "proof-video",
       "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
@@ -415,7 +415,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "\"House README standard: structure, badge row, tone, per-archetype templates, and verification gates for steipete/openclaw repos.\"",
-      "digest": "sha256:36c22b326284644db5b180cd1f91c758340c7de71c0bd930cd402ac1e05b7a4f",
+      "digest": "sha256:a022f7abd76a1e025332a413c0bf00d0fb2807852d827939d47dd5c2cfba456d",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -429,7 +429,7 @@
         "stars": 1142
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/readme-standard.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/readme-standard.skillscan.json.sig",
       "slug": "readme-standard",
       "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
@@ -447,7 +447,7 @@
       },
       "declared_capabilities": [],
       "description": "MCP server for sequential thinking and problem solving",
-      "digest": "sha256:d09391efc367cfe2fd479a820a4a4760270b5c3f047662ba518484cf83add665",
+      "digest": "sha256:457760b2062b185beeec536497cef3656d58f7c0494739ae4249cbc12d3f6e9b",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -456,12 +456,12 @@
       },
       "name": "@modelcontextprotocol/server-sequential-thinking",
       "repo_stats": {
-        "forks": 12094,
-        "open_issues": 15,
-        "stars": 93229
+        "forks": 12095,
+        "open_issues": 16,
+        "stars": 93232
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/sequentialthinking.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/sequentialthinking.skillscan.json.sig",
       "slug": "sequentialthinking",
       "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
@@ -483,7 +483,7 @@
       },
       "declared_capabilities": [],
       "description": "\"Render Codex, Claude Code, OpenClaw, or Pi session JSONL transcripts as a searchable, shareable single-file HTML viewer.\"",
-      "digest": "sha256:8fc46b09da66941d78aafa785456ab95d6d4d1146ef0e73027e5fc54e5717fda",
+      "digest": "sha256:8b8bde82cef9dcffeb73ad14d058f953fca17947a9a384fb2c06efa8399579ff",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -497,7 +497,7 @@
         "stars": 1142
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/session-viewer.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/session-viewer.skillscan.json.sig",
       "slug": "session-viewer",
       "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
@@ -520,7 +520,7 @@
       },
       "declared_capabilities": [],
       "description": "\"Hand local work to a shared OpenClaw Gateway: start a worktree session there as yourself in one request, seeded with a handoff, and get the session URL back.\"",
-      "digest": "sha256:3815783abe1fef8794ca8403cc39fc5c088a378a97d2cf32313ee4182f1b9cf9",
+      "digest": "sha256:e2e295765d5717693c2877242719436f0217aa85ff6ebcc23043d58074452193",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 1,
@@ -534,7 +534,7 @@
         "stars": 1142
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/team-handoff.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/team-handoff.skillscan.json.sig",
       "slug": "team-handoff",
       "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
@@ -555,7 +555,7 @@
       },
       "declared_capabilities": [],
       "description": "A Model Context Protocol server providing tools for time queries and timezone conversions for LLMs",
-      "digest": "sha256:97497aeffddf24be25d39e5b831d92b811db7d6d81d04c07201ae495f4988d43",
+      "digest": "sha256:84fb02cd3a7b1debb7f7a464757c87f8c582885041854f1d22a1ba268dc512e8",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -564,12 +564,12 @@
       },
       "name": "mcp-server-time",
       "repo_stats": {
-        "forks": 12094,
-        "open_issues": 15,
-        "stars": 93229
+        "forks": 12095,
+        "open_issues": 16,
+        "stars": 93232
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/time.skillscan.json",
-      "rules_version": 3,
+      "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/time.skillscan.json.sig",
       "slug": "time",
       "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",

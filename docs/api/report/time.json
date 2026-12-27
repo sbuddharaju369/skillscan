@@ -3,7 +3,7 @@
     "network": 1
   },
   "declared_capabilities": [],
-  "digest": "sha256:97497aeffddf24be25d39e5b831d92b811db7d6d81d04c07201ae495f4988d43",
+  "digest": "sha256:84fb02cd3a7b1debb7f7a464757c87f8c582885041854f1d22a1ba268dc512e8",
   "engine": "skillscan 0.1.0",
   "files_scanned": 12,
   "findings": [
@@ -36,7 +36,7 @@
       "snippet": ""
     }
   ],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "A Model Context Protocol server providing tools for time queries and timezone conversions for LLMs",

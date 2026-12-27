@@ -4,7 +4,7 @@
     "network": 1
   },
   "declared_capabilities": [],
-  "digest": "sha256:035672ab9c59a3a37954875063a39c09cd85c3ce796abde88c56cde33f7a40d7",
+  "digest": "sha256:1b81758ab965df9adcfc8059359ac573aa220937c057dc80d96acdbe45ee7a4e",
   "engine": "skillscan 0.1.0",
   "files_scanned": 42,
   "findings": [
@@ -285,7 +285,7 @@
       "snippet": ""
     }
   ],
-  "rules_version": 3,
+  "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
     "description": "MCP server for enabling memory for Claude through a knowledge graph",
