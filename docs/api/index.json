@@ -23,7 +23,7 @@
       },
       "name": "autoreview",
       "repo_stats": {
-        "forks": 138,
+        "forks": 137,
         "open_issues": 6,
         "stars": 1142
       },
@@ -60,7 +60,7 @@
       },
       "name": "beam",
       "repo_stats": {
-        "forks": 138,
+        "forks": 137,
         "open_issues": 6,
         "stars": 1142
       },
@@ -92,7 +92,7 @@
       },
       "name": "crabbox",
       "repo_stats": {
-        "forks": 138,
+        "forks": 137,
         "open_issues": 6,
         "stars": 1142
       },
@@ -125,9 +125,9 @@
       },
       "name": "@modelcontextprotocol/server-everything",
       "repo_stats": {
-        "forks": 12092,
+        "forks": 12094,
         "open_issues": 14,
-        "stars": 93200
+        "stars": 93210
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/everything.skillscan.json",
       "rules_version": 3,
@@ -162,9 +162,9 @@
       },
       "name": "mcp-server-fetch",
       "repo_stats": {
-        "forks": 12092,
+        "forks": 12094,
         "open_issues": 14,
-        "stars": 93200
+        "stars": 93210
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/fetch.skillscan.json",
       "rules_version": 3,
@@ -199,9 +199,9 @@
       },
       "name": "@modelcontextprotocol/server-filesystem",
       "repo_stats": {
-        "forks": 12092,
+        "forks": 12094,
         "open_issues": 14,
-        "stars": 93200
+        "stars": 93210
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/filesystem.skillscan.json",
       "rules_version": 3,
@@ -235,9 +235,9 @@
       },
       "name": "mcp-server-git",
       "repo_stats": {
-        "forks": 12092,
+        "forks": 12094,
         "open_issues": 14,
-        "stars": 93200
+        "stars": 93210
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/git.skillscan.json",
       "rules_version": 3,
@@ -268,7 +268,7 @@
       },
       "name": "handoff",
       "repo_stats": {
-        "forks": 138,
+        "forks": 137,
         "open_issues": 6,
         "stars": 1142
       },
@@ -301,9 +301,9 @@
       },
       "name": "@modelcontextprotocol/server-memory",
       "repo_stats": {
-        "forks": 12092,
+        "forks": 12094,
         "open_issues": 14,
-        "stars": 93200
+        "stars": 93210
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/memory.skillscan.json",
       "rules_version": 3,
@@ -334,7 +334,7 @@
       },
       "name": "proof-video",
       "repo_stats": {
-        "forks": 138,
+        "forks": 137,
         "open_issues": 6,
         "stars": 1142
       },
