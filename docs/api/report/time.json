@@ -1,0 +1,54 @@
+{
+  "capabilities": {
+    "network": 1
+  },
+  "declared_capabilities": [],
+  "digest": "sha256:97497aeffddf24be25d39e5b831d92b811db7d6d81d04c07201ae495f4988d43",
+  "engine": "skillscan 0.1.0",
+  "files_scanned": 12,
+  "findings": [
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/time/src/mcp_server_time/transport.py",
+      "hits": 1,
+      "in_tests": false,
+      "line": 19,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "from urllib.parse import urlsplit"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/mcp-servers/src/time/tests/test_http.py",
+      "hits": 6,
+      "in_tests": true,
+      "line": 56,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "yield f\"http://127.0.0.1:{port}/mcp\""
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'network' not declared",
+      "severity": "medium",
+      "snippet": ""
+    }
+  ],
+  "rules_version": 3,
+  "schema": "skillscan.report/v1",
+  "skill": {
+    "description": "A Model Context Protocol server providing tools for time queries and timezone conversions for LLMs",
+    "name": "mcp-server-time",
+    "type": "code",
+    "version": "2026.12.25"
+  },
+  "source": ".corpus/mcp-servers/src/time",
+  "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+  "source_remote": "https://github.com/modelcontextprotocol/servers",
+  "undeclared_capabilities": [
+    "network"
+  ],
+  "verdict": "WARN"
+}

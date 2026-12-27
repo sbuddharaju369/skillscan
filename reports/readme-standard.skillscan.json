@@ -1,0 +1,21 @@
+{
+  "capabilities": {},
+  "declared_capabilities": [],
+  "digest": "sha256:36c22b326284644db5b180cd1f91c758340c7de71c0bd930cd402ac1e05b7a4f",
+  "engine": "skillscan 0.1.0",
+  "files_scanned": 1,
+  "findings": [],
+  "rules_version": 3,
+  "schema": "skillscan.report/v1",
+  "skill": {
+    "description": "\"House README standard: structure, badge row, tone, per-archetype templates, and verification gates for steipete/openclaw repos.\"",
+    "name": "readme-standard",
+    "type": "skill",
+    "version": ""
+  },
+  "source": ".corpus/agent-skills/skills/readme-standard",
+  "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+  "source_remote": "https://github.com/openclaw/agent-skills",
+  "undeclared_capabilities": [],
+  "verdict": "PASS"
+}

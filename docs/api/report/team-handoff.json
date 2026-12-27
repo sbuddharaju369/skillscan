@@ -1,0 +1,72 @@
+{
+  "capabilities": {
+    "network": 1,
+    "secrets": 1
+  },
+  "declared_capabilities": [],
+  "digest": "sha256:3815783abe1fef8794ca8403cc39fc5c088a378a97d2cf32313ee4182f1b9cf9",
+  "engine": "skillscan 0.1.0",
+  "files_scanned": 2,
+  "findings": [
+    {
+      "capability": "network+secrets",
+      "file": "",
+      "line": 0,
+      "message": "credential exfiltration shape: reads credentials and has network access",
+      "severity": "critical",
+      "snippet": ""
+    },
+    {
+      "capability": "secrets",
+      "file": ".corpus/agent-skills/skills/team-handoff/scripts/team-handoff.sh",
+      "hits": 1,
+      "in_tests": false,
+      "line": 43,
+      "message": "reads/handles credentials or secrets",
+      "severity": "high",
+      "snippet": "Config: ${XDG_CONFIG_HOME:-~/.config}/openclaw/team-handoff.env (OPENCLAW_HANDOFF_URL, _AGENT,"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/agent-skills/skills/team-handoff/scripts/team-handoff.sh",
+      "hits": 1,
+      "in_tests": false,
+      "line": 53,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "printf '%s' \"$URL\" | sed -e 's#^https://#wss://#' -e 's#^http://#ws://#'"
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'network' not declared",
+      "severity": "medium",
+      "snippet": ""
+    },
+    {
+      "capability": "secrets",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'secrets' not declared",
+      "severity": "medium",
+      "snippet": ""
+    }
+  ],
+  "rules_version": 3,
+  "schema": "skillscan.report/v1",
+  "skill": {
+    "description": "\"Hand local work to a shared OpenClaw Gateway: start a worktree session there as yourself in one request, seeded with a handoff, and get the session URL back.\"",
+    "name": "team-handoff",
+    "type": "skill",
+    "version": ""
+  },
+  "source": ".corpus/agent-skills/skills/team-handoff",
+  "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+  "source_remote": "https://github.com/openclaw/agent-skills",
+  "undeclared_capabilities": [
+    "network",
+    "secrets"
+  ],
+  "verdict": "FAIL"
+}

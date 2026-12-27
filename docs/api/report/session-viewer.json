@@ -1,0 +1,114 @@
+{
+  "capabilities": {
+    "filesystem-write": 2,
+    "network": 1,
+    "shell": 1
+  },
+  "declared_capabilities": [],
+  "digest": "sha256:8fc46b09da66941d78aafa785456ab95d6d4d1146ef0e73027e5fc54e5717fda",
+  "engine": "skillscan 0.1.0",
+  "files_scanned": 16,
+  "findings": [
+    {
+      "capability": "network",
+      "file": ".corpus/agent-skills/skills/session-viewer/scripts/session-viewer.test.ts",
+      "hits": 8,
+      "in_tests": true,
+      "line": 644,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "MediaUrls: [\"https://example.com/photo.png\"],"
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/session-viewer/scripts/session-viewer.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 2,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "import { execFile } from \"node:child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/session-viewer/scripts/session-viewer.test.ts",
+      "hits": 7,
+      "in_tests": true,
+      "line": 802,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile("
+    },
+    {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/session-viewer/scripts/session-viewer.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 1,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "import { spawn } from \"node:child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/session-viewer/scripts/session-viewer.ts",
+      "hits": 2,
+      "in_tests": false,
+      "line": 124,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(outputPath, html, \"utf8\");"
+    },
+    {
+      "capability": "network",
+      "file": ".corpus/agent-skills/skills/session-viewer/scripts/styles.ts",
+      "hits": 1,
+      "in_tests": false,
+      "line": 132,
+      "message": "network access",
+      "severity": "medium",
+      "snippet": "background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 "
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'filesystem-write' not declared",
+      "severity": "medium",
+      "snippet": ""
+    },
+    {
+      "capability": "network",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'network' not declared",
+      "severity": "medium",
+      "snippet": ""
+    },
+    {
+      "capability": "shell",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'shell' not declared",
+      "severity": "medium",
+      "snippet": ""
+    }
+  ],
+  "rules_version": 3,
+  "schema": "skillscan.report/v1",
+  "skill": {
+    "description": "\"Render Codex, Claude Code, OpenClaw, or Pi session JSONL transcripts as a searchable, shareable single-file HTML viewer.\"",
+    "name": "session-viewer",
+    "type": "skill",
+    "version": ""
+  },
+  "source": ".corpus/agent-skills/skills/session-viewer",
+  "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+  "source_remote": "https://github.com/openclaw/agent-skills",
+  "undeclared_capabilities": [
+    "filesystem-write",
+    "network",
+    "shell"
+  ],
+  "verdict": "WARN"
+}

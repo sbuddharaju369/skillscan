@@ -25,11 +25,11 @@ audit() {
 fetch_repo https://github.com/modelcontextprotocol/servers mcp-servers
 fetch_repo https://github.com/openclaw/agent-skills agent-skills
 
-for s in filesystem fetch git everything memory; do
+for s in filesystem fetch git everything memory sequentialthinking time; do
   audit "mcp-servers/src/$s" "$s"
 done
 
-for s in autoreview handoff crabbox beam proof-video; do
+for s in autoreview handoff crabbox beam proof-video agent-transcript behavior-validator readme-standard session-viewer team-handoff; do
   audit "agent-skills/skills/$s" "$s"
 done
 
