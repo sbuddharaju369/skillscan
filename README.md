@@ -142,6 +142,28 @@ for reproducibility, like package-lock.json. Preset paths
 `opencode` → `~/.config/opencode/skill`) follow each harness's conventions —
 adjust to your setup or pass any directory.
 
+## Private registries (enterprise, self-hostable)
+
+The same verify-then-install pipeline runs against private registries — a
+directory (internal git repo, S3 bucket, file share) initialized with its
+**own signing key**:
+
+```bash
+skillscan registry init ./acme-registry          # keypair + empty index
+skillscan publish ./my-skill --registry ./acme-registry
+skillscan install my-skill --from ./acme-registry --to openclaw --yes
+```
+
+`publish` audits the skill, signs the report with the *registry's* key,
+copies the package (or pins its git commit), and updates the index.
+`install` verifies against that registry's published public key and applies
+your policy — so an organization controls both what enters its registry and
+what reaches employee machines. Named registries live in
+`skillscan.config.json` (`{"registries": {"acme": "/srv/registry"}}`);
+`skillscan registry list` shows them. Hosted/managed registries with SSO
+and billing are the commercial next step — the protocol is already the one
+this public registry speaks.
+
 ## Transpiler: write once, run on any boss
 
 Author in a neutral manifest (`skillscan.manifest/v1`); compile to each
@@ -158,8 +180,15 @@ skillscan build my-skill/skill.manifest.json --target mcp   # server.py + config
   derives their real capabilities from code (via the same analyzer), and
   emits an honest manifest — the whole ecosystem can be re-labeled and
   re-targeted.
-- `build --target mcp` emits a FastMCP server wrapping the manifest's tools,
-  plus an `mcp-config.json` client snippet.
+- `build --target mcp` emits a FastMCP server wrapping the manifest's tools
+  **with MCP tool annotations derived from declared capabilities**
+  (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) —
+  the permission translation layer in action — plus an `mcp-config.json`
+  client snippet.
+- `build --target appintents` emits a Swift **App Intents scaffold** (one
+  `AppIntent` per tool, ready for Xcode/Shortcuts) and a README carrying
+  the manifest-capability → iOS-expectation translation table (network →
+  entitlements, secrets/auth → Keychain, shell/eval → move to runtime).
 - A skill built from a declared manifest audits back **PASS** — honest by
   construction.
 
@@ -207,14 +236,15 @@ This is **Step 1 (the auditor)** of a three-step plan:
 1. **Auditor** *(this repo)* — trust reports for any skill format, no
    permissions or partnerships needed. **Done.**
 2. **Registry** — host audited, signed skills; `skillscan install --to=openclaw`.
-   Free public, paid private/enterprise (the npm model). **MVP shipped**
-   (static feed + verified install + policy engine); private/enterprise
-   registry hosting is the next increment.
+   Free public, paid private/enterprise (the npm model). **Public feed +
+   verified install + policy engine + self-hostable private registries
+   shipped**; hosted private registries (SSO, billing) are the revenue step.
 3. **Transpiler** — author once in a neutral manifest, compile to every boss's
    native format (OpenClaw plugin, Claude/opencode skill, MCP server wrapper,
    App Intents binding). Bosses adopt nothing; authors get reach; the format
-   becomes the source of truth. **MVP shipped**; App Intents binding and
-   permission-model translation are the next increments.
+   becomes the source of truth. **Skill-folder + MCP (with capability-derived
+   tool annotations) + App Intents scaffold shipped**; Xcode-integrated
+   intent testing and deeper permission translation are next.
 
 Later: dynamic sandboxed execution traces (`sandbox-exec` / containers),
 behavioral baselines across versions, and an aggregator feed (the "CVE
