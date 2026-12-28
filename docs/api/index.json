@@ -17,11 +17,7 @@
         "medium": 0
       },
       "name": "agent-transcript",
-      "repo_stats": {
-        "forks": 137,
-        "open_issues": 6,
-        "stars": 1142
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/agent-transcript.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/agent-transcript.skillscan.json.sig",
@@ -52,11 +48,7 @@
         "medium": 48
       },
       "name": "autoreview",
-      "repo_stats": {
-        "forks": 137,
-        "open_issues": 6,
-        "stars": 1142
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/autoreview.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/autoreview.skillscan.json.sig",
@@ -89,11 +81,7 @@
         "medium": 6
       },
       "name": "beam",
-      "repo_stats": {
-        "forks": 137,
-        "open_issues": 6,
-        "stars": 1142
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/beam.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/beam.skillscan.json.sig",
@@ -121,11 +109,7 @@
         "medium": 0
       },
       "name": "behavior-validator",
-      "repo_stats": {
-        "forks": 137,
-        "open_issues": 6,
-        "stars": 1142
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/behavior-validator.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/behavior-validator.skillscan.json.sig",
@@ -151,11 +135,7 @@
         "medium": 0
       },
       "name": "crabbox",
-      "repo_stats": {
-        "forks": 137,
-        "open_issues": 6,
-        "stars": 1142
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/crabbox.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/crabbox.skillscan.json.sig",
@@ -184,11 +164,7 @@
         "medium": 29
       },
       "name": "@modelcontextprotocol/server-everything",
-      "repo_stats": {
-        "forks": 12095,
-        "open_issues": 16,
-        "stars": 93232
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/everything.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/everything.skillscan.json.sig",
@@ -221,11 +197,7 @@
         "medium": 45
       },
       "name": "mcp-server-fetch",
-      "repo_stats": {
-        "forks": 12095,
-        "open_issues": 16,
-        "stars": 93232
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/fetch.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/fetch.skillscan.json.sig",
@@ -258,11 +230,7 @@
         "medium": 61
       },
       "name": "@modelcontextprotocol/server-filesystem",
-      "repo_stats": {
-        "forks": 12095,
-        "open_issues": 16,
-        "stars": 93232
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/filesystem.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/filesystem.skillscan.json.sig",
@@ -294,11 +262,7 @@
         "medium": 21
       },
       "name": "mcp-server-git",
-      "repo_stats": {
-        "forks": 12095,
-        "open_issues": 16,
-        "stars": 93232
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/git.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/git.skillscan.json.sig",
@@ -327,11 +291,7 @@
         "medium": 0
       },
       "name": "handoff",
-      "repo_stats": {
-        "forks": 137,
-        "open_issues": 6,
-        "stars": 1142
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/handoff.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/handoff.skillscan.json.sig",
@@ -360,11 +320,7 @@
         "medium": 27
       },
       "name": "@modelcontextprotocol/server-memory",
-      "repo_stats": {
-        "forks": 12095,
-        "open_issues": 16,
-        "stars": 93232
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/memory.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/memory.skillscan.json.sig",
@@ -393,11 +349,7 @@
         "medium": 0
       },
       "name": "proof-video",
-      "repo_stats": {
-        "forks": 137,
-        "open_issues": 6,
-        "stars": 1142
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/proof-video.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/proof-video.skillscan.json.sig",
@@ -423,11 +375,7 @@
         "medium": 0
       },
       "name": "readme-standard",
-      "repo_stats": {
-        "forks": 137,
-        "open_issues": 6,
-        "stars": 1142
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/readme-standard.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/readme-standard.skillscan.json.sig",
@@ -455,11 +403,7 @@
         "medium": 4
       },
       "name": "@modelcontextprotocol/server-sequential-thinking",
-      "repo_stats": {
-        "forks": 12095,
-        "open_issues": 16,
-        "stars": 93232
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/sequentialthinking.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/sequentialthinking.skillscan.json.sig",
@@ -491,11 +435,7 @@
         "medium": 9
       },
       "name": "session-viewer",
-      "repo_stats": {
-        "forks": 137,
-        "open_issues": 6,
-        "stars": 1142
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/session-viewer.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/session-viewer.skillscan.json.sig",
@@ -528,11 +468,7 @@
         "medium": 3
       },
       "name": "team-handoff",
-      "repo_stats": {
-        "forks": 137,
-        "open_issues": 6,
-        "stars": 1142
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/team-handoff.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/team-handoff.skillscan.json.sig",
@@ -563,11 +499,7 @@
         "medium": 3
       },
       "name": "mcp-server-time",
-      "repo_stats": {
-        "forks": 12095,
-        "open_issues": 16,
-        "stars": 93232
-      },
+      "repo_stats": null,
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/time.skillscan.json",
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/time.skillscan.json.sig",
