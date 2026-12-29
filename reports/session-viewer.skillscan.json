@@ -5,7 +5,7 @@
     "shell": 1
   },
   "declared_capabilities": [],
-  "digest": "sha256:8b8bde82cef9dcffeb73ad14d058f953fca17947a9a384fb2c06efa8399579ff",
+  "digest": "sha256:303956a6a99e74e481b74657f5bbdd438f74974fa856c305ff3d07d2a9452fb2",
   "engine": "skillscan 0.1.0",
   "files_scanned": 16,
   "findings": [
@@ -103,7 +103,7 @@
     "version": ""
   },
   "source": ".corpus/agent-skills/skills/session-viewer",
-  "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+  "source_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [
     "filesystem-write",

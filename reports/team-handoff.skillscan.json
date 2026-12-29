@@ -1,12 +1,14 @@
 {
   "capabilities": {
+    "filesystem-write": 2,
     "network": 1,
-    "secrets": 1
+    "secrets": 1,
+    "shell": 1
   },
   "declared_capabilities": [],
-  "digest": "sha256:e2e295765d5717693c2877242719436f0217aa85ff6ebcc23043d58074452193",
+  "digest": "sha256:2f7b4131c0e2426027f0511c8c06acb0b931b43b7480c2c2ad69efb2db8da4c2",
   "engine": "skillscan 0.1.0",
-  "files_scanned": 2,
+  "files_scanned": 7,
   "findings": [
     {
       "capability": "network+secrets",
@@ -27,6 +29,26 @@
       "snippet": "Config: ${XDG_CONFIG_HOME:-~/.config}/openclaw/team-handoff.env (OPENCLAW_HANDOFF_URL, _AGENT,"
     },
     {
+      "capability": "shell",
+      "file": ".corpus/agent-skills/skills/team-handoff/scripts/team-handoff.mjs",
+      "hits": 1,
+      "in_tests": false,
+      "line": 6,
+      "message": "spawns shell processes",
+      "severity": "medium",
+      "snippet": "import { execFileSync } from \"node:child_process\";"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/agent-skills/skills/team-handoff/scripts/team-handoff.mjs",
+      "hits": 2,
+      "in_tests": false,
+      "line": 3,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "rmSync, writeFileSync,"
+    },
+    {
       "capability": "network",
       "file": ".corpus/agent-skills/skills/team-handoff/scripts/team-handoff.sh",
       "hits": 1,
@@ -35,6 +57,14 @@
       "message": "network access",
       "severity": "medium",
       "snippet": "printf '%s' \"$URL\" | sed -e 's#^https://#wss://#' -e 's#^http://#ws://#'"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'filesystem-write' not declared",
+      "severity": "medium",
+      "snippet": ""
     },
     {
       "capability": "network",
@@ -51,6 +81,14 @@
       "message": "declaration gap: capability 'secrets' not declared",
       "severity": "medium",
       "snippet": ""
+    },
+    {
+      "capability": "shell",
+      "file": "",
+      "line": 0,
+      "message": "declaration gap: capability 'shell' not declared",
+      "severity": "medium",
+      "snippet": ""
     }
   ],
   "rules_version": 4,
@@ -62,11 +100,13 @@
     "version": ""
   },
   "source": ".corpus/agent-skills/skills/team-handoff",
-  "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+  "source_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [
+    "filesystem-write",
     "network",
-    "secrets"
+    "secrets",
+    "shell"
   ],
   "verdict": "FAIL"
 }

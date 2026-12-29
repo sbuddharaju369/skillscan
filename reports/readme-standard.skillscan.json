@@ -1,7 +1,7 @@
 {
   "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:a022f7abd76a1e025332a413c0bf00d0fb2807852d827939d47dd5c2cfba456d",
+  "digest": "sha256:fb1dfaa505439d3e160d061aa9e63dd42b0b5c945dc2a4fd8ec68a6b16809d7a",
   "engine": "skillscan 0.1.0",
   "files_scanned": 1,
   "findings": [],
@@ -14,7 +14,7 @@
     "version": ""
   },
   "source": ".corpus/agent-skills/skills/readme-standard",
-  "source_commit": "d8a6b692d34ab413e21eb8e33c87abe7fc7ffcd8",
+  "source_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [],
   "verdict": "PASS"
