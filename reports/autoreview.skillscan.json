@@ -6,7 +6,7 @@
     "shell": 2
   },
   "declared_capabilities": [],
-  "digest": "sha256:72f4410add4a331bf1abc8e3dc28633f887b446834580f1db3f6f8e0cf5f0073",
+  "digest": "sha256:d47bb116a9dfac403662105c8e630899a4aac7f786ac02f2f4981ceb3f4c9c0a",
   "engine": "skillscan 0.1.0",
   "files_scanned": 36,
   "findings": [
@@ -25,7 +25,7 @@
       "file": ".corpus/agent-skills/skills/autoreview/scripts/autoreview_test.py",
       "hits": 5,
       "in_tests": true,
-      "line": 1249,
+      "line": 1250,
       "message": "reads/handles credentials or secrets",
       "severity": "high",
       "snippet": "with mock.patch.dict(os.environ, {\"AMP_API_KEY\": \"\"}, clear=False), mock.patch.object("
@@ -592,7 +592,7 @@
     "version": ""
   },
   "source": ".corpus/agent-skills/skills/autoreview",
-  "source_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
+  "source_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [
     "auth",
