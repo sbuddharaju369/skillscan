@@ -1,94 +1,21 @@
 {
-  "capabilities": {
-    "shell": 4
-  },
+  "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:5b10f7b7fa79e4da248e64f1b9cb766e29d31dbe6acbb858b84c08748417a008",
+  "digest": "sha256:4b83cc3886579f37f1e38381f65b4fb342edcf8f789c0adad4286c89616d5b9f",
   "engine": "skillscan 0.1.0",
-  "files_scanned": 12,
-  "findings": [
-    {
-      "capability": "secrets",
-      "file": ".corpus/agent-skills/skills/beam/scripts/beam.test.mjs",
-      "hits": 5,
-      "in_tests": true,
-      "line": 37,
-      "message": "reads/handles credentials or secrets",
-      "severity": "high",
-      "snippet": "env: { ...process.env, BEAM_ACCESS_TOKEN: \"\", BEAM_AUTH_TOKEN: \"\", BEAM_STATE: path.join(tempDir(), \"handoffs.sqlite\"), "
-    },
-    {
-      "capability": "shell",
-      "file": ".corpus/agent-skills/skills/beam/scripts/beam-handoff.js",
-      "hits": 1,
-      "in_tests": false,
-      "line": 4,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { execFileSync } from \"node:child_process\";"
-    },
-    {
-      "capability": "shell",
-      "file": ".corpus/agent-skills/skills/beam/scripts/beam-native.e2e.test.mjs",
-      "hits": 1,
-      "in_tests": true,
-      "line": 2,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { execFileSync, spawn } from \"node:child_process\";"
-    },
-    {
-      "capability": "shell",
-      "file": ".corpus/agent-skills/skills/beam/scripts/beam-native.js",
-      "hits": 3,
-      "in_tests": false,
-      "line": 1,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { spawnSync } from \"node:child_process\";"
-    },
-    {
-      "capability": "shell",
-      "file": ".corpus/agent-skills/skills/beam/scripts/beam-native.test.mjs",
-      "hits": 2,
-      "in_tests": true,
-      "line": 2,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { spawnSync } from \"node:child_process\";"
-    },
-    {
-      "capability": "shell",
-      "file": ".corpus/agent-skills/skills/beam/scripts/beam.test.mjs",
-      "hits": 1,
-      "in_tests": true,
-      "line": 6,
-      "message": "spawns shell processes",
-      "severity": "medium",
-      "snippet": "import { execFileSync, spawn } from \"node:child_process\";"
-    },
-    {
-      "capability": "shell",
-      "file": "",
-      "line": 0,
-      "message": "declaration gap: capability 'shell' not declared",
-      "severity": "medium",
-      "snippet": ""
-    }
-  ],
+  "files_scanned": 1,
+  "findings": [],
   "rules_version": 4,
   "schema": "skillscan.report/v1",
   "skill": {
-    "description": "\"Share a redacted coding session or hand its logical conversation to an authenticated OpenClaw Gateway.\"",
+    "description": "",
     "name": "beam",
-    "type": "skill",
+    "type": "code",
     "version": ""
   },
   "source": ".corpus/agent-skills/skills/beam",
-  "source_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+  "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
   "source_remote": "https://github.com/openclaw/agent-skills",
-  "undeclared_capabilities": [
-    "shell"
-  ],
-  "verdict": "WARN"
+  "undeclared_capabilities": [],
+  "verdict": "PASS"
 }

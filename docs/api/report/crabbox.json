@@ -1,9 +1,9 @@
 {
   "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:99d1325acb5a02dfe10598a1ae4ebee3a8270ece96ef90fb74c37986a17cab56",
+  "digest": "sha256:3418dea666fd356535ee5feb090d01fad59e0f5c269e0eba402b6cf90c0dae44",
   "engine": "skillscan 0.1.0",
-  "files_scanned": 6,
+  "files_scanned": 7,
   "findings": [],
   "rules_version": 4,
   "schema": "skillscan.report/v1",
@@ -14,7 +14,7 @@
     "version": ""
   },
   "source": ".corpus/agent-skills/skills/crabbox",
-  "source_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+  "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [],
   "verdict": "PASS"

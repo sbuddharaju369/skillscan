@@ -2,101 +2,103 @@
   "changes": [
     {
       "changed": true,
-      "from_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
+      "from_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
       "gained_capabilities": [],
       "lost_capabilities": [],
       "slug": "agent-transcript",
-      "to_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+      "to_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
       "verdict_from": "PASS",
       "verdict_to": "PASS"
     },
     {
       "changed": true,
-      "from_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
+      "from_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
       "gained_capabilities": [],
       "lost_capabilities": [],
       "slug": "autoreview",
-      "to_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+      "to_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
       "verdict_from": "WARN",
       "verdict_to": "WARN"
     },
     {
       "changed": true,
-      "from_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
+      "from_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
       "gained_capabilities": [],
-      "lost_capabilities": [],
+      "lost_capabilities": [
+        "shell"
+      ],
       "slug": "beam",
-      "to_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+      "to_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
       "verdict_from": "WARN",
-      "verdict_to": "WARN"
+      "verdict_to": "PASS"
     },
     {
       "changed": true,
-      "from_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
+      "from_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
       "gained_capabilities": [],
       "lost_capabilities": [],
       "slug": "behavior-validator",
-      "to_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+      "to_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
       "verdict_from": "PASS",
       "verdict_to": "PASS"
     },
     {
       "changed": true,
-      "from_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
+      "from_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
       "gained_capabilities": [],
       "lost_capabilities": [],
       "slug": "crabbox",
-      "to_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+      "to_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
       "verdict_from": "PASS",
       "verdict_to": "PASS"
     },
     {
       "changed": true,
-      "from_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
+      "from_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
       "gained_capabilities": [],
       "lost_capabilities": [],
       "slug": "handoff",
-      "to_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+      "to_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
       "verdict_from": "PASS",
       "verdict_to": "PASS"
     },
     {
       "changed": true,
-      "from_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
+      "from_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
       "gained_capabilities": [],
       "lost_capabilities": [],
       "slug": "proof-video",
-      "to_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+      "to_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
       "verdict_from": "PASS",
       "verdict_to": "PASS"
     },
     {
       "changed": true,
-      "from_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
+      "from_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
       "gained_capabilities": [],
       "lost_capabilities": [],
       "slug": "readme-standard",
-      "to_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+      "to_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
       "verdict_from": "PASS",
       "verdict_to": "PASS"
     },
     {
       "changed": true,
-      "from_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
+      "from_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
       "gained_capabilities": [],
       "lost_capabilities": [],
       "slug": "session-viewer",
-      "to_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+      "to_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
       "verdict_from": "WARN",
       "verdict_to": "WARN"
     },
     {
       "changed": true,
-      "from_commit": "b29b168945e131da6290f882e93fd3f6f1a0f39c",
+      "from_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
       "gained_capabilities": [],
       "lost_capabilities": [],
       "slug": "team-handoff",
-      "to_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+      "to_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
       "verdict_from": "FAIL",
       "verdict_to": "FAIL"
     }

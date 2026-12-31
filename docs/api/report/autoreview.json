@@ -6,9 +6,9 @@
     "shell": 2
   },
   "declared_capabilities": [],
-  "digest": "sha256:d47bb116a9dfac403662105c8e630899a4aac7f786ac02f2f4981ceb3f4c9c0a",
+  "digest": "sha256:3c9e0ea5dff2076e9dabb012f332bc55401a55298e436bf2ab5462b4ee89fa9e",
   "engine": "skillscan 0.1.0",
-  "files_scanned": 36,
+  "files_scanned": 37,
   "findings": [
     {
       "capability": "secrets",
@@ -592,7 +592,7 @@
     "version": ""
   },
   "source": ".corpus/agent-skills/skills/autoreview",
-  "source_commit": "e97628a46acd1e3bb60381fbde47cdbbc25c8ee2",
+  "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [
     "auth",
