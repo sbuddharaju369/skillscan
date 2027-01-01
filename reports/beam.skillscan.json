@@ -1,7 +1,7 @@
 {
   "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:4b83cc3886579f37f1e38381f65b4fb342edcf8f789c0adad4286c89616d5b9f",
+  "digest": "sha256:93a9dd2f82be597d0534363e36ff60d0c3b0142269336a2c430f191b95247734",
   "engine": "skillscan 0.1.0",
   "files_scanned": 1,
   "findings": [],
@@ -14,7 +14,7 @@
     "version": ""
   },
   "source": ".corpus/agent-skills/skills/beam",
-  "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+  "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [],
   "verdict": "PASS"

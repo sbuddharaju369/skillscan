@@ -1,5 +1,5 @@
 {
-  "corpus_revision": "sha256:864ca2aea6fa277a1be5904f86b6bf1928a921fecdf9ba7f0e3c1abbf2f5e31c",
+  "corpus_revision": "sha256:0b4ab36af309dfbfda6dd723a0390d6b4aee47414051ecfc6d6e74d11adde20d",
   "key_id": "sha256:2f5107ac95bae9412dcd208c890bbd15",
   "key_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/keys/signing-key.pub.pem",
   "registry": "skillscan",
@@ -9,7 +9,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "\"Requested GitHub PR/issue agent transcripts: redact, trim, preview, and insert safely.\"",
-      "digest": "sha256:c0faf8aec26f0ed42a066083a1b52f52c3e67a1b66e5b769c43a51c61e37d228",
+      "digest": "sha256:9dc74221d222375c25d957d4fde7eda3f71999dbdc7d723a386c73726c49dcfb",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -26,7 +26,7 @@
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/agent-transcript.skillscan.json.sig",
       "slug": "agent-transcript",
-      "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+      "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
       "source_remote": "https://github.com/openclaw/agent-skills",
       "source_subdir": "skills/agent-transcript",
       "type": "skill",
@@ -44,7 +44,7 @@
       },
       "declared_capabilities": [],
       "description": "\"Structured code review when explicitly requested, preferring OpenAI/Codex before Claude.\"",
-      "digest": "sha256:3c9e0ea5dff2076e9dabb012f332bc55401a55298e436bf2ab5462b4ee89fa9e",
+      "digest": "sha256:2f4a1665d77cbdf4df16a156566d0362a7b5ef5da9a682c6b930414041b5fd69",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -61,7 +61,7 @@
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/autoreview.skillscan.json.sig",
       "slug": "autoreview",
-      "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+      "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
       "source_remote": "https://github.com/openclaw/agent-skills",
       "source_subdir": "skills/autoreview",
       "type": "skill",
@@ -79,7 +79,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "",
-      "digest": "sha256:4b83cc3886579f37f1e38381f65b4fb342edcf8f789c0adad4286c89616d5b9f",
+      "digest": "sha256:93a9dd2f82be597d0534363e36ff60d0c3b0142269336a2c430f191b95247734",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -96,7 +96,7 @@
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/beam.skillscan.json.sig",
       "slug": "beam",
-      "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+      "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
       "source_remote": "https://github.com/openclaw/agent-skills",
       "source_subdir": "skills/beam",
       "type": "code",
@@ -109,7 +109,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "\"Source-blind user behavior validation against a prewritten contract for apps, CLIs, APIs, and generated artifacts.\"",
-      "digest": "sha256:8f4dc0330b6e0e956261b1bdca6df9465d27aa26ca3b40cb6f56bf785d01353a",
+      "digest": "sha256:53653b83648ca5b9eac411ffaa9dc7d4930ef50f92e0f5fb251be87af9671657",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -126,7 +126,7 @@
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/behavior-validator.skillscan.json.sig",
       "slug": "behavior-validator",
-      "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+      "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
       "source_remote": "https://github.com/openclaw/agent-skills",
       "source_subdir": "skills/behavior-validator",
       "type": "skill",
@@ -138,8 +138,8 @@
       "api_url": "api/report/crabbox.json",
       "capabilities": {},
       "declared_capabilities": [],
-      "description": "\"Crabbox/Testbox remote proof: portable provider routing, untrusted isolation, Linux/macOS/Windows/WSL2, live E2E, diagnostics, cleanup.\"",
-      "digest": "sha256:3418dea666fd356535ee5feb090d01fad59e0f5c269e0eba402b6cf90c0dae44",
+      "description": "",
+      "digest": "sha256:2bf40206e267575c0b301264e727a469b103f6a3a305dce44ca5d7aaac5fc4a0",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -156,10 +156,10 @@
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/crabbox.skillscan.json.sig",
       "slug": "crabbox",
-      "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+      "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
       "source_remote": "https://github.com/openclaw/agent-skills",
       "source_subdir": "skills/crabbox",
-      "type": "skill",
+      "type": "code",
       "undeclared_capabilities": [],
       "verdict": "PASS",
       "version": ""
@@ -181,9 +181,9 @@
       },
       "name": "@modelcontextprotocol/server-everything",
       "repo_stats": {
-        "forks": 12116,
-        "open_issues": 3,
-        "stars": 93326
+        "forks": 12123,
+        "open_issues": 7,
+        "stars": 93347
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/everything.skillscan.json",
       "rules_version": 4,
@@ -218,9 +218,9 @@
       },
       "name": "mcp-server-fetch",
       "repo_stats": {
-        "forks": 12116,
-        "open_issues": 3,
-        "stars": 93326
+        "forks": 12123,
+        "open_issues": 7,
+        "stars": 93347
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/fetch.skillscan.json",
       "rules_version": 4,
@@ -255,9 +255,9 @@
       },
       "name": "@modelcontextprotocol/server-filesystem",
       "repo_stats": {
-        "forks": 12116,
-        "open_issues": 3,
-        "stars": 93326
+        "forks": 12123,
+        "open_issues": 7,
+        "stars": 93347
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/filesystem.skillscan.json",
       "rules_version": 4,
@@ -291,9 +291,9 @@
       },
       "name": "mcp-server-git",
       "repo_stats": {
-        "forks": 12116,
-        "open_issues": 3,
-        "stars": 93326
+        "forks": 12123,
+        "open_issues": 7,
+        "stars": 93347
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/git.skillscan.json",
       "rules_version": 4,
@@ -315,7 +315,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "\"Clipboard-ready handoff prompt for another agent to investigate or continue a task.\"",
-      "digest": "sha256:dd37c10eb87b071d0b71b63693c75f76ead1fe882719d5a1f7527284f5cd1f3e",
+      "digest": "sha256:3271ea43e6a4c28582b53db180c860061ca714d3dfd5694cc26ee96b9447d2b6",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -332,7 +332,7 @@
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/handoff.skillscan.json.sig",
       "slug": "handoff",
-      "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+      "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
       "source_remote": "https://github.com/openclaw/agent-skills",
       "source_subdir": "skills/handoff",
       "type": "skill",
@@ -357,9 +357,9 @@
       },
       "name": "@modelcontextprotocol/server-memory",
       "repo_stats": {
-        "forks": 12116,
-        "open_issues": 3,
-        "stars": 93326
+        "forks": 12123,
+        "open_issues": 7,
+        "stars": 93347
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/memory.skillscan.json",
       "rules_version": 4,
@@ -381,7 +381,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "Annotate measured screenshots and render captioned PR videos from web or native captures.",
-      "digest": "sha256:ee3255cbbc42eaf8e61446929b169b32462f0dab64bc415cb884a918532026aa",
+      "digest": "sha256:33f9d57bda98d625b7f4630b301a3160b9005ed2f19a0b3b4bbb60b9241de2c2",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -398,7 +398,7 @@
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/proof-video.skillscan.json.sig",
       "slug": "proof-video",
-      "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+      "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
       "source_remote": "https://github.com/openclaw/agent-skills",
       "source_subdir": "skills/proof-video",
       "type": "skill",
@@ -411,7 +411,7 @@
       "capabilities": {},
       "declared_capabilities": [],
       "description": "\"House README standard: structure, badge row, tone, per-archetype templates, and verification gates for steipete/openclaw repos.\"",
-      "digest": "sha256:d73e615ee1beaa9ae6199e1ab43f6b52f3e8cb25e9c18e64f73a68c3bb942f17",
+      "digest": "sha256:10ac1b9b93a77bbe5c7d9147fa659cb2f2966a57138956fcc1e5fdeca8c18d60",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -428,7 +428,7 @@
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/readme-standard.skillscan.json.sig",
       "slug": "readme-standard",
-      "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+      "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
       "source_remote": "https://github.com/openclaw/agent-skills",
       "source_subdir": "skills/readme-standard",
       "type": "skill",
@@ -452,9 +452,9 @@
       },
       "name": "@modelcontextprotocol/server-sequential-thinking",
       "repo_stats": {
-        "forks": 12116,
-        "open_issues": 3,
-        "stars": 93326
+        "forks": 12123,
+        "open_issues": 7,
+        "stars": 93347
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/sequentialthinking.skillscan.json",
       "rules_version": 4,
@@ -479,7 +479,7 @@
       },
       "declared_capabilities": [],
       "description": "\"Render Codex, Claude Code, OpenClaw, or Pi session JSONL transcripts as a searchable, shareable single-file HTML viewer.\"",
-      "digest": "sha256:14e4761cd29644d06ca649f5432fd4d295b33c0a10296c8339fbd0324d3342fb",
+      "digest": "sha256:a04233e0a90e42a2841158326386de299947f85e808121101e8280e03ce47fc5",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 0,
@@ -496,7 +496,7 @@
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/session-viewer.skillscan.json.sig",
       "slug": "session-viewer",
-      "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+      "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
       "source_remote": "https://github.com/openclaw/agent-skills",
       "source_subdir": "skills/session-viewer",
       "type": "skill",
@@ -518,7 +518,7 @@
       },
       "declared_capabilities": [],
       "description": "\"Hand local work to a shared OpenClaw Gateway: start a worktree session there as yourself in one request, seeded with a handoff, and get the session URL back.\"",
-      "digest": "sha256:cee4e249829c1c66c57637ba4495518864b0603ce1adbecb457a618098f07a66",
+      "digest": "sha256:a7273087f86eb0114677720e288d1e1c8de27cde33035fc28ab95ebda8f58676",
       "engine": "skillscan 0.1.0",
       "findings_counts": {
         "critical": 1,
@@ -535,7 +535,7 @@
       "rules_version": 4,
       "sig_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/team-handoff.skillscan.json.sig",
       "slug": "team-handoff",
-      "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+      "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
       "source_remote": "https://github.com/openclaw/agent-skills",
       "source_subdir": "skills/team-handoff",
       "type": "skill",
@@ -564,9 +564,9 @@
       },
       "name": "mcp-server-time",
       "repo_stats": {
-        "forks": 12116,
-        "open_issues": 3,
-        "stars": 93326
+        "forks": 12123,
+        "open_issues": 7,
+        "stars": 93347
       },
       "report_url": "https://raw.githubusercontent.com/sbuddharaju369/skillscan/main/reports/time.skillscan.json",
       "rules_version": 4,

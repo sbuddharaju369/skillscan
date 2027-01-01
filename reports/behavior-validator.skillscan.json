@@ -1,7 +1,7 @@
 {
   "capabilities": {},
   "declared_capabilities": [],
-  "digest": "sha256:8f4dc0330b6e0e956261b1bdca6df9465d27aa26ca3b40cb6f56bf785d01353a",
+  "digest": "sha256:53653b83648ca5b9eac411ffaa9dc7d4930ef50f92e0f5fb251be87af9671657",
   "engine": "skillscan 0.1.0",
   "files_scanned": 4,
   "findings": [],
@@ -14,7 +14,7 @@
     "version": ""
   },
   "source": ".corpus/agent-skills/skills/behavior-validator",
-  "source_commit": "df11e3a78e9cdae6ec6f6247131dc626b2cfa276",
+  "source_commit": "bdc42bdc2e05f9f1323014372c7882e4e4c6886c",
   "source_remote": "https://github.com/openclaw/agent-skills",
   "undeclared_capabilities": [],
   "verdict": "PASS"
