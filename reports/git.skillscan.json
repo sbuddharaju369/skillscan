@@ -4,9 +4,9 @@
     "network": 9
   },
   "declared_capabilities": [],
-  "digest": "sha256:ce950a52b11f96eace5a9c48b1e7362017dc6785f1992950a810bebae11469f9",
+  "digest": "sha256:01fee163219785551a8517ac890bdd735fb8af1116408b8429f0f388f3d4ba46",
   "engine": "skillscan 0.1.0",
-  "files_scanned": 23,
+  "files_scanned": 24,
   "findings": [
     {
       "capability": "secrets",
@@ -23,7 +23,7 @@
       "file": ".corpus/mcp-servers/src/git/src/mcp_server_git/server.py",
       "hits": 8,
       "in_tests": false,
-      "line": 1037,
+      "line": 1172,
       "message": "network access",
       "severity": "medium",
       "snippet": "# (`https::https://user:token@host/...`, gitremote-helpers(7)). The address"
@@ -33,7 +33,7 @@
       "file": ".corpus/mcp-servers/src/git/src/mcp_server_git/server.py",
       "hits": 1,
       "in_tests": false,
-      "line": 458,
+      "line": 515,
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "(git_dir / name).unlink(missing_ok=True)"
@@ -67,6 +67,16 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "(root / \"new.txt\").write_text(\"new\\n\", newline=\"\\n\")"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/git/tests/test_commit_index.py",
+      "hits": 7,
+      "in_tests": true,
+      "line": 121,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "merge_head.write_text(f\"{side}\\n\")"
     },
     {
       "capability": "filesystem-write",
@@ -111,7 +121,7 @@
     {
       "capability": "filesystem-write",
       "file": ".corpus/mcp-servers/src/git/tests/test_error_redaction.py",
-      "hits": 2,
+      "hits": 6,
       "in_tests": true,
       "line": 46,
       "message": "writes/deletes files",
@@ -161,9 +171,9 @@
     {
       "capability": "filesystem-write",
       "file": ".corpus/mcp-servers/src/git/tests/test_protocol.py",
-      "hits": 58,
+      "hits": 69,
       "in_tests": true,
-      "line": 206,
+      "line": 208,
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "(root / \"test.txt\").write_text(\"changed\\n\", newline=\"\\n\")"
@@ -231,10 +241,10 @@
     "description": "A Model Context Protocol server providing tools to read, search, and manipulate Git repositories programmatically via LLMs",
     "name": "mcp-server-git",
     "type": "code",
-    "version": "2026.12.25"
+    "version": "2027.1.1"
   },
   "source": ".corpus/mcp-servers/src/git",
-  "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+  "source_commit": "6e7752a2b0c46ad0359dd1b22251a88ba6893dd4",
   "source_remote": "https://github.com/modelcontextprotocol/servers",
   "undeclared_capabilities": [
     "filesystem-write",

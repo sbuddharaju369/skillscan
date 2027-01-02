@@ -4,9 +4,9 @@
     "network": 1
   },
   "declared_capabilities": [],
-  "digest": "sha256:1b81758ab965df9adcfc8059359ac573aa220937c057dc80d96acdbe45ee7a4e",
+  "digest": "sha256:c3d4106bdba9f52f23ef12cc3c25261fe38332bbadf68d5c8e75b8f542b5ccb6",
   "engine": "skillscan 0.1.0",
-  "files_scanned": 42,
+  "files_scanned": 43,
   "findings": [
     {
       "capability": "secrets",
@@ -23,7 +23,7 @@
       "file": ".corpus/mcp-servers/src/memory/README.md",
       "hits": 1,
       "in_tests": false,
-      "line": 446,
+      "line": 447,
       "message": "destructive file command",
       "severity": "medium",
       "snippet": "-c 'rm -f /volume/*.js && cp /app/dist/*.js /volume/ && chown -R node:node /volume'"
@@ -291,10 +291,10 @@
     "description": "MCP server for enabling memory for Claude through a knowledge graph",
     "name": "@modelcontextprotocol/server-memory",
     "type": "package",
-    "version": "2.2.4"
+    "version": "2.2.5"
   },
   "source": ".corpus/mcp-servers/src/memory",
-  "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+  "source_commit": "6e7752a2b0c46ad0359dd1b22251a88ba6893dd4",
   "source_remote": "https://github.com/modelcontextprotocol/servers",
   "undeclared_capabilities": [
     "filesystem-write",

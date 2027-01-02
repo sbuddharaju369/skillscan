@@ -4,16 +4,16 @@
     "network": 2
   },
   "declared_capabilities": [],
-  "digest": "sha256:cadb44bdc4707150d50661ed7de6ac8cf39af38fee53a3de0bc71ec90343e7bb",
+  "digest": "sha256:8ace4408774cea65513be4886ed92e166870d2e626c4229320c14d1f34e537e6",
   "engine": "skillscan 0.1.0",
-  "files_scanned": 85,
+  "files_scanned": 90,
   "findings": [
     {
       "capability": "secrets",
       "file": ".corpus/mcp-servers/src/filesystem/__tests__/server-tools.test.ts",
       "hits": 5,
       "in_tests": true,
-      "line": 1447,
+      "line": 1455,
       "message": "reads/handles credentials or secrets",
       "severity": "high",
       "snippet": "await fs.writeFile(path.join(dir, \".env\"), \"\");"
@@ -153,7 +153,7 @@
       "file": ".corpus/mcp-servers/src/filesystem/__tests__/edit-mixed-line-endings.test.ts",
       "hits": 30,
       "in_tests": true,
-      "line": 58,
+      "line": 59,
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.writeFile(file, \"a\\nb\\r\\nc\\nd\\n\");"
@@ -163,7 +163,7 @@
       "file": ".corpus/mcp-servers/src/filesystem/__tests__/edit-non-utf8.test.ts",
       "hits": 7,
       "in_tests": true,
-      "line": 83,
+      "line": 84,
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.writeFile(file, bytes);"
@@ -177,6 +177,16 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.writeFile(file, \"def f():\\n    x = 1\\n    y = 2\\n\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/edit-single-diff.test.ts",
+      "hits": 1,
+      "in_tests": true,
+      "line": 42,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, before);"
     },
     {
       "capability": "filesystem-write",
@@ -251,7 +261,7 @@
     {
       "capability": "filesystem-write",
       "file": ".corpus/mcp-servers/src/filesystem/__tests__/input-descriptions.test.ts",
-      "hits": 3,
+      "hits": 4,
       "in_tests": true,
       "line": 94,
       "message": "writes/deletes files",
@@ -443,7 +453,7 @@
       "file": ".corpus/mcp-servers/src/filesystem/__tests__/read-size-limit.test.ts",
       "hits": 2,
       "in_tests": true,
-      "line": 46,
+      "line": 48,
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.writeFile(file, content);"
@@ -461,9 +471,9 @@
     {
       "capability": "filesystem-write",
       "file": ".corpus/mcp-servers/src/filesystem/__tests__/search-exclude-patterns.test.ts",
-      "hits": 1,
+      "hits": 4,
       "in_tests": true,
-      "line": 57,
+      "line": 62,
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.writeFile(path.join(dir, file), \"\");"
@@ -471,9 +481,9 @@
     {
       "capability": "filesystem-write",
       "file": ".corpus/mcp-servers/src/filesystem/__tests__/search-files-description.test.ts",
-      "hits": 4,
+      "hits": 7,
       "in_tests": true,
-      "line": 35,
+      "line": 39,
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.writeFile(path.join(dir, \"notes.md\"), \"needle\");"
@@ -543,7 +553,7 @@
       "file": ".corpus/mcp-servers/src/filesystem/__tests__/server-tools.test.ts",
       "hits": 82,
       "in_tests": true,
-      "line": 337,
+      "line": 341,
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.writeFile(path.join(dir, \"a.txt\"), \"alpha\");"
@@ -557,6 +567,16 @@
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "await fs.writeFile(file, \"\");"
+    },
+    {
+      "capability": "filesystem-write",
+      "file": ".corpus/mcp-servers/src/filesystem/__tests__/undeclared-arguments.test.ts",
+      "hits": 2,
+      "in_tests": true,
+      "line": 35,
+      "message": "writes/deletes files",
+      "severity": "medium",
+      "snippet": "await fs.writeFile(file, \"hello\\n\");"
     },
     {
       "capability": "filesystem-write",
@@ -593,7 +613,7 @@
       "file": ".corpus/mcp-servers/src/filesystem/pinned-directory.ts",
       "hits": 2,
       "in_tests": false,
-      "line": 80,
+      "line": 81,
       "message": "writes/deletes files",
       "severity": "medium",
       "snippet": "fs.writeFile(fd, content, \"utf-8\", (error) =>"
@@ -603,7 +623,7 @@
       "file": ".corpus/mcp-servers/src/filesystem/server.ts",
       "hits": 1,
       "in_tests": false,
-      "line": 68,
+      "line": 69,
       "message": "network access",
       "severity": "medium",
       "snippet": "const JSON_SCHEMA_DIALECT = \"https://json-schema.org/draft/2020-12/schema\";"
@@ -631,10 +651,10 @@
     "description": "MCP server for filesystem access",
     "name": "@modelcontextprotocol/server-filesystem",
     "type": "package",
-    "version": "2.6.0"
+    "version": "3.0.0"
   },
   "source": ".corpus/mcp-servers/src/filesystem",
-  "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+  "source_commit": "6e7752a2b0c46ad0359dd1b22251a88ba6893dd4",
   "source_remote": "https://github.com/modelcontextprotocol/servers",
   "undeclared_capabilities": [
     "filesystem-write",

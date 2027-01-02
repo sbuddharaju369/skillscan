@@ -3,7 +3,7 @@
     "network": 1
   },
   "declared_capabilities": [],
-  "digest": "sha256:457760b2062b185beeec536497cef3656d58f7c0494739ae4249cbc12d3f6e9b",
+  "digest": "sha256:6d77d908aa544fac41f2a310864063b948234ddfe94678f01fdf9a0d703656ec",
   "engine": "skillscan 0.1.0",
   "files_scanned": 23,
   "findings": [
@@ -55,7 +55,7 @@
     "version": "2.2.2"
   },
   "source": ".corpus/mcp-servers/src/sequentialthinking",
-  "source_commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+  "source_commit": "6e7752a2b0c46ad0359dd1b22251a88ba6893dd4",
   "source_remote": "https://github.com/modelcontextprotocol/servers",
   "undeclared_capabilities": [
     "network"
